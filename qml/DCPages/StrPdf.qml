@@ -156,6 +156,7 @@ Item {
         let uniqueUrl = urlPdfPut + "?t=" + Date.now();//Уникальный путь, чтоб не кешировался документ в Qml
         pdfLoader.strPdfPut = uniqueUrl;//Устанавливаем уникальный путь.
         if(urlPdfPut){//Если путь не пустая строка, то...
+            spbPdfPage.spinBox.focus = false//Фокус ввода страницы как при первом открытии (#797).
             pdfLoader.blClose = false;//Не закрываем Загрузчик.
             pdfLoader.active = true;//Активируем загрузчик, загружаем pdf документ.
         }
@@ -166,6 +167,7 @@ Item {
             pdfLoader.item.source = "qrc:///workingdata/base.pdf";//Чтоб можно было удалить предыдущий doc.pdf
             pdfLoader.blClose = true;//Закрываем Загрузчик.
             pdfLoader.active = false;//Деактивируем загрузчик, уничтожаем всё его содержимое.
+            spbPdfPage.spinBox.focus = false//Сброс фокуса ввода при закрытии, гасим клавиатуру (#797).
             Qt.callLater(fnGarbageCollector);//Принудительно вызываем сборщик мусора
             root.clickedNazad();//Сигнал нажатия кнопки Назад. А потом обнуление.
         }
