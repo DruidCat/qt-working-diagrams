@@ -38,7 +38,11 @@ int main(int argc, char *argv[])
 
     QGuiApplication app(argc, argv);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));//<-Cюда попадает автоверсия из CMakeLists.txt<-git
+#ifdef RUSTORE_ICONS
+    app.setWindowIcon(QIcon(":/icons/86x86/dc.Mentor.png"));//Иконка с шишкой (RUSTORE=ON).
+#else
     app.setWindowIcon(QIcon(":/icons/86x86/ru.Mentor.png"));//Выставляем иконку приложения.
+#endif
     //Qt5 Устанавливаем кодировку UTF-8 во всём проекте и в БД. В Qt6 UTF8 по умолчанию.
     //QTextCodec* ptxcCodec = QTextCodec::codecForName("UTF-8");
     //QTextCodec::setCodecForLocale(ptxcCodec);

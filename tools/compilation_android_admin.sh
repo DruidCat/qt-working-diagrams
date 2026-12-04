@@ -168,7 +168,8 @@ konfig() { # каталог_qt каталог_сборки abi
         -DANDROID_NDK_ROOT="$SDKDIR/ndk/$NDK_VER" \
         -DANDROID_ABI="$3" -DANDROID_PLATFORM=android-22 \
         -DQT_HOST_PATH="$QTDIR/$QT_VER/gcc_64" \
-        -DQt6_DIR="$qt/lib/cmake/Qt6"
+        -DQt6_DIR="$qt/lib/cmake/Qt6" \
+        -DRUSTORE=ON
 }
 for i in 0 1; do
     echo "--- configure + ninja: ${ABIS[$i]}"

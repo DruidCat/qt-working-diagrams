@@ -155,14 +155,17 @@ find "$APPDIR/usr/lib" -maxdepth 1 -type f | while read -r f; do
 done
 
 # Иконка и desktop-файл по конвенции AppImage.
+# RUSTORE=1 (env) — иконка с шишкой dc.Mentor (паритет с option RUSTORE в CMakeLists).
+ICON_SRC="icons/128x128/ru.Mentor.png"
+[ "${RUSTORE:-0}" = "1" ] && ICON_SRC="icons/128x128/dc.Mentor.png"
 cp "$REPO_DIR/packaging/mentor.desktop" "$APPDIR/ru.Mentor.desktop"
 cp "$REPO_DIR/packaging/mentor.desktop" "$APPDIR/usr/share/applications/ru.Mentor.desktop" \
     2>/dev/null || mkdir -p "$APPDIR/usr/share/applications" && \
     cp "$REPO_DIR/packaging/mentor.desktop" "$APPDIR/usr/share/applications/ru.Mentor.desktop"
-cp "$REPO_DIR/icons/128x128/ru.Mentor.png" "$APPDIR/ru.Mentor.png"
-cp "$REPO_DIR/icons/128x128/ru.Mentor.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/ru.Mentor.png" \
+cp "$REPO_DIR/$ICON_SRC" "$APPDIR/ru.Mentor.png"
+cp "$REPO_DIR/$ICON_SRC" "$APPDIR/usr/share/icons/hicolor/128x128/apps/ru.Mentor.png" \
     2>/dev/null || mkdir -p "$APPDIR/usr/share/icons/hicolor/128x128/apps" && \
-    cp "$REPO_DIR/icons/128x128/ru.Mentor.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/ru.Mentor.png"
+    cp "$REPO_DIR/$ICON_SRC" "$APPDIR/usr/share/icons/hicolor/128x128/apps/ru.Mentor.png"
 
 # Свой AppRun: пути через окружение, без патчинга RPATH.
 # Шаблон держим ВНЕ AppDir: linuxdeploy копирует custom-apprun в AppDir/AppRun,

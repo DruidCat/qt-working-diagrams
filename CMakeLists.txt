@@ -15,6 +15,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(RES_FILES "${PROJECT_SOURCE_DIR}/icons/ico/ru.Mentor.rc")
 
+# ==== RUSTORE: иконки приложения с шишкой (dc.Mentor) вместо штатных ====
+# ON — иконка exe Windows (иконки dc.Mentor.rc/ico), иконка окна в коде
+# (RUSTORE_ICONS в main.cpp), лаунчерные иконки Android (оверлей
+# android/ -> build с подменой res/drawable-*/icon.png; после правок в
+# android/ нужен повторный cmake). OFF — штатные ru.Mentor.
+# qmake-паритет: qmake RUSTORE=1 (rc и define; android-оверлей только в CMake).
+option(RUSTORE "Иконки приложения dc.Mentor (шишка) вместо штатных ru.Mentor" OFF)
+if(RUSTORE)
+    set(RES_FILES "${PROJECT_SOURCE_DIR}/icons/ico/dc.Mentor.rc")
+endif()
+
 # Установить Qt5 или Qt6 в зависимости от версии Qt, под которую будет собираться проект.
 find_package(QT NAMES Qt6 REQUIRED COMPONENTS Core Quick QuickControls2 Sql Pdf PdfQuick)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Quick QuickControls2 Sql Pdf PdfQuick)
@@ -161,8 +172,21 @@ install(TARGETS ${EXECUTABLE_NAME}
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
 
-set_property(	TARGET ${EXECUTABLE_NAME}
-                PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
+if(RUSTORE)
+    # Оверлей Android-пакета: копия android/ в build c подменой иконок.
+    set(RUSTORE_PKG "${CMAKE_BINARY_DIR}/android-rustore")
+    file(REMOVE_RECURSE "${RUSTORE_PKG}")
+    file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/android/" DESTINATION "${RUSTORE_PKG}")
+    foreach(_d ldpi mdpi hdpi xhdpi xxhdpi xxxhdpi)
+        file(COPY "${PROJECT_SOURCE_DIR}/icons/android-rustore/drawable-${_d}/icon.png"
+             DESTINATION "${RUSTORE_PKG}/res/drawable-${_d}")
+    endforeach()
+    set_property(	TARGET ${EXECUTABLE_NAME}
+                    PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR "${RUSTORE_PKG}")
+else()
+    set_property(	TARGET ${EXECUTABLE_NAME}
+                    PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
+endif()
 
 # Копируем qml/ директорию в build. Чтоб не было ошибок при import модуль 1.0, qmldir без ошибок.
 add_custom_target(copy_qml ALL
@@ -254,6 +278,9 @@ target_compile_definitions(${EXECUTABLE_NAME} PRIVATE
   APP_SEMVER="${APP_SEMVER}"        # например: 1.2.3
   GIT_SHA="${GIT_SHA}"              # например: 1a2b3c4
 )
+if(RUSTORE)
+    target_compile_definitions(${EXECUTABLE_NAME} PRIVATE RUSTORE_ICONS)
+endif()
 
 # Android: versionName/versionCode в манифесте из git-тега (публичные релизы).
 if(ANDROID)

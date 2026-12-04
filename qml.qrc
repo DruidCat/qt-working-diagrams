@@ -6,8 +6,14 @@
         <file>icons/128x128/ru.Mentor.png</file>
         <file>icons/172x172/ru.Mentor.png</file>
         <file>icons/86x86/ru.Mentor.png</file>
+        <file>icons/86x86/dc.Mentor.png</file>
+        <file>icons/108x108/dc.Mentor.png</file>
+        <file>icons/128x128/dc.Mentor.png</file>
+        <file>icons/172x172/dc.Mentor.png</file>
         <file>images/Qt_logo_2016.png</file>
         <file>images/ru.Mentor.png</file>
+		<file>images/ru-mentor-black-and-white.jpg</file>
+        <file>images/ru-mentor-black-and-white.svg</file>
 		<file>images/SberSBP.png</file>
         <file>images/tmk-color-1.svg</file>
         <file>images/tmk-color.svg</file>

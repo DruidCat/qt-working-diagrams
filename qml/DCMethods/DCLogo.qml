@@ -14,31 +14,19 @@ Item {
         id: imgTMK
         source: {
             if(logoImya === "mentor")
-                return "qrc:/images/tmk-color-1.svg"
-            else{
-                if(logoImya === "tmk")
-                    return "qrc:/images/tmk-color-1.svg"
-                else{
-                    if(logoImya === "tmk-ts")
-                        return "qrc:/images/ts-rus-color.svg"
-                    else{
-                        if(logoImya === "tmk-ts-o")
-                            return "qrc:/images/ts-rus-orange.svg"
-                        else{
-                            if(logoImya === "tmk-ts-o-1")
-                                return "qrc:/images/ts-rus-orange-1.svg"
-                            else{
-                                if(logoImya === "tmk-ts-bw-1")
-                                    return "qrc:/images/ts-rus-black-and-white-1.svg"
-                                else{
-                                    if(logoImya === "tmk-ts-bw-2")
-                                        return "qrc:/images/ts-rus-black-and-white-2.svg"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+                return "qrc:/images/ru-mentor-black-and-white.svg"
+            else if(logoImya === "tmk")
+                 return "qrc:/images/tmk-color-1.svg"
+            else if(logoImya === "tmk-ts")
+                 return "qrc:/images/ts-rus-color.svg"
+            else if(logoImya === "tmk-ts-o")
+                 return "qrc:/images/ts-rus-orange.svg"
+            else if(logoImya === "tmk-ts-o-1")
+                 return "qrc:/images/ts-rus-orange-1.svg"
+            else if(logoImya === "tmk-ts-bw-1")
+                 return "qrc:/images/ts-rus-black-and-white-1.svg"
+            else if(logoImya === "tmk-ts-bw-2")
+                 return "qrc:/images/ts-rus-black-and-white-2.svg"
         }
         sourceSize: Qt.size(232, 232)
         anchors.fill: root

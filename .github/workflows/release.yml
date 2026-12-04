@@ -54,8 +54,10 @@ jobs:
       - name: Сборка
         shell: bash
         run: |
+          # Конвенция артефактов GitHub: режим администратора — иконки dc.Mentor.
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-                -DCMAKE_PREFIX_PATH="$Qt6_DIR"
+                -DCMAKE_PREFIX_PATH="$Qt6_DIR" \
+                -DRUSTORE=ON
           cmake --build build
 
       - name: Упаковка (windeployqt + zip)
@@ -133,8 +135,10 @@ jobs:
 
       - name: Сборка
         run: |
+          # Конвенция артефактов GitHub: режим администратора — иконки dc.Mentor.
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-                -DCMAKE_PREFIX_PATH="$Qt6_DIR"
+                -DCMAKE_PREFIX_PATH="$Qt6_DIR" \
+                -DRUSTORE=ON
           cmake --build build
 
       - name: AppImage
@@ -187,8 +191,10 @@ jobs:
 
       - name: Сборка (arm64 + x86_64)
         run: |
+          # Конвенция артефактов GitHub: режим администратора — иконки dc.Mentor.
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
                 -DCMAKE_PREFIX_PATH="$Qt6_DIR" \
+                -DRUSTORE=ON \
                 -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
                 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
           cmake --build build

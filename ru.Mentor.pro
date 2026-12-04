@@ -33,7 +33,14 @@ CONFIG += c++17
 win32: CONFIG += windows
 
 # Ресурсный файл Windows с иконкой и свойствами (RES_FILES в CMakeLists.txt).
-win32: RC_FILE = icons/ico/ru.Mentor.rc
+# RUSTORE=1 — иконки с шишкой dc.Mentor (паритет с option RUSTORE в CMake;
+# android-оверлей res/drawable-* реализован только в CMake).
+equals(RUSTORE, 1) {
+    win32: RC_FILE = icons/ico/dc.Mentor.rc
+    DEFINES += RUSTORE_ICONS
+} else {
+    win32: RC_FILE = icons/ico/ru.Mentor.rc
+}
 
 # Предупреждения об устаревших API Qt.
 # Точные предупреждения зависят от компилятора; для жёсткого запрета устаревшего API
@@ -158,4 +165,6 @@ DISTFILES += \
     screenshots/KnopkiQML.png \
     screenshots/ru.WorkingDiagrams.png \
     icons/ico/ru.Mentor.rc \
-    icons/ico/ru.Mentor.ico
+    icons/ico/ru.Mentor.ico \
+    icons/ico/dc.Mentor.rc \
+    icons/ico/dc.Mentor.ico
