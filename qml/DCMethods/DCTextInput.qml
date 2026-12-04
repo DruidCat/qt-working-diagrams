@@ -111,9 +111,11 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: "#aaa"//Светло серый цвет по умолчанию.
-                //На Android клавиатура пишет слово в composing-буфер, и text пуст
-                //до коммита: подсказка должна прятаться и во время набора тоже.
-                visible: !txnTextInput.text && !txnTextInput.inputMethod.composing
+                //На Android экранная клавиатура набирает слово в preedit-буфер
+                //и text пуст до коммита: подсказка должна прятаться при наборе.
+                //Свойства item.inputMethod в QML не существует (ошибка движка);
+                //у TextInput preeditText есть начиная с Qt 6.7 (наша база сборок).
+                visible: !txnTextInput.text && !txnTextInput.preeditText
 				onVisibleChanged: {//Если изменилась видимость, то...
 					if(text){//(Защита от пустого текста) Если не пустой текст, то...
 						if(visible){//Если подсказка становится видимой, то...
