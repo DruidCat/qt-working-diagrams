@@ -146,6 +146,13 @@ bash tools/compilation_android_admin.sh
 bash tools/compilation_android_worker.sh
 ```
 
+Независимо от скриптов в CMake есть ключ `RUSTORE` (по умолчанию `OFF`):
+при `RUSTORE=ON` приложение собирается с иконками «шишка» (`dc.Mentor`)
+вместо штатных (`ru.Mentor`) - файл ресурсов Windows, иконка окна,
+иконки Android и иконки пакета Aurora (скрипт упаковки читает `RUSTORE=1`
+из окружения). Пример: `cmake -S . -B build -DRUSTORE=ON ...`; qmake -
+`qmake RUSTORE=1`.
+
 Дополнительно к обычным зависимостям требуются (скачать их нельзя - только
 скопировать с основной машины сборки):
 

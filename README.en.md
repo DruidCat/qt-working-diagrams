@@ -147,6 +147,13 @@ from the repository root:
 bash tools/compilation_android_worker.sh
 ```
 
+Independent of the scripts, CMake has the `RUSTORE` option (default `OFF`):
+with `RUSTORE=ON` the app builds with the cone icons (`dc.Mentor`) instead
+of the default ones (`ru.Mentor`) - the Windows resource file, the window
+icon, the Android launcher icons and the Aurora package icons (the
+packaging script reads `RUSTORE=1` from the environment) are all switched.
+Example: `cmake -S . -B build -DRUSTORE=ON ...`; qmake: `qmake RUSTORE=1`.
+
 On top of the usual dependencies it additionally requires (these cannot be
 downloaded - copy them from the main build machine):
 
