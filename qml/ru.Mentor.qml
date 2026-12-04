@@ -19,8 +19,8 @@ ApplicationWindow {
     readonly property color clrStranic: "black"
     readonly property color clrMenuText: "#F0F0F0"//Светло серый контрастен к оранжевому.
     readonly property int logoRazmer: 22//Размер Логотита в приложении.
-    //readonly property string logoImya: "tmk-ts-bw-1"//Имя логотипа в DCLogo
-    readonly property string logoImya: "mentor"//Имя логотипа в DCLogo
+    readonly property string logoImya: "tmk-ts-bw-1"//Имя логотипа в DCLogo
+    //readonly property string logoImya: "mentor"//Имя логотипа в DCLogo
     property bool pdfMentor: isAdmin ? true : false//true - включить/false - Отключить pdf просмоторщик.
     property bool appRedaktor: isAdmin ? true : false;//true - включить/false - Отключить Редактор приложения.
     property int shrift: cppqml.untShrift+1//1-мал, 2-сред, 3-большой.
@@ -316,6 +316,7 @@ ApplicationWindow {
                 tapToolbarLevi: pgStrInstrukciya.toolbarLevi; tapToolbarPravi: pgStrInstrukciya.toolbarPravi
                 isAdmin: root.isAdmin;//ПЕРЕДАЁМ ФЛАГ АМИНИСТРАТОРА В НАСТРОЙКИ.
                 isMobile: root.isMobile//Передаём флаг Мобильного приложения в настройки.
+				logoImya: root.logoImya//Передаём флаг, для того, чтоб знать это сборка для TMK или ruStore
 
                 onClickedNazad: stvStr.pop()//Назад страницу
                 onSignalZagolovok: function(strZagolovok) {//Слот сигнала signalZagolovok с новым Заголовком.

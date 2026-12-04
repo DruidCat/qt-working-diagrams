@@ -33,6 +33,11 @@ Item {
     property bool isFileDialogFailVibor: true;//true - выбор файлов, false - выбор папки
     property bool isAdmin: false;//НЕ ИЗМЕНЯТЬ ЭТОТ ФЛАГ.
     property bool isMobile: true//true - мобильная платформа.
+	property string logoImya: "mentor"//mentor - для ruStore, все остальные лого для собственных сборок.
+	property string strLogo: logoImya === "mentor" 	? "<img src = \"qrc:/images/ru-mentor-color.svg\">"
+													: "<img src = \"qrc:/images/ts-rus-color.svg\">"
+	property string strHttps: logoImya === "mentor" ? "<a href=\"https://vk.ru/druidcat\">vk.ru/druidcat</a>"
+													: "<a href=\"https://tmk-group.ru\">tmk-group.ru</a>"
     //Настройки.
 	anchors.fill: parent//Растянется по Родителю.
     focus: true;//Чтоб работали горячие клавиши.
@@ -40,6 +45,12 @@ Item {
 	signal clickedNazad();//Сигнал нажатия кнопки Назад
     signal signalZagolovok(var strZagolovok);//Сигнал, когда передаём новую надпись в Заголовок.
     //Функуции.
+	Component.onCompleted: {//Когда страница отрисовалась, то...
+        fnInstrukciya(root.strInstrukciya)//Функция загружающая заголовок и инструкцию по ключу.
+    }
+	onStrInstrukciyaChanged: {//Если переменная поменялась, то...
+        fnInstrukciya(root.strInstrukciya)//Функция загружающая заголовок и инструкцию по ключу.
+    }
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if (event.key === Qt.Key_B){//Если нажата клавиша В, то...
@@ -352,12 +363,6 @@ Item {
             border.width: root.ntCoff/4
         }
     }
-    onStrInstrukciyaChanged: {//Если переменная поменялась, то...
-        fnInstrukciya(root.strInstrukciya)//Функция загружающая заголовок и инструкцию по ключу.
-    }
-    Component.onCompleted: {//Когда страница отрисовалась, то...
-        fnInstrukciya(root.strInstrukciya)//Функция загружающая заголовок и инструкцию по ключу.
-    }
     function fnInstrukciya(strKluch){//Функция загружающая заголовок и инструкцию по ключу.
 		cppqml.strDebug = "";//Делаем пустую строку в Toolbar.
         root.strInstrukciya = strKluch
@@ -385,14 +390,14 @@ Item {
 			txdZona.text = qsTr("
 				<html>
 					<body>
-<p><center><font color=\"black\">.<img src = \"/images/ts-rus-color.svg\">.</font></center></p>
+<p><center><font color=\"black\">.") + root.strLogo + qsTr(".</font></center></p>
 <p><center>Приложение: <b>Ментор</b></center></p>
 <p><center>Версия: <b>")+ Qt.application.version +qsTr("</b></center></p>")
                 + (cppqml.kodUstroystva.length > 0
                    ? qsTr("<p><center>Код устройства: <a href=\"copy\"><b>") + cppqml.kodUstroystva
                          + qsTr("</b></a></center></p>")
                    : "")
-                + qsTr("<p><center>Сайт: <a href=\"https://tmk-group.ru\">tmk-group.ru</a></center></p>
+                + qsTr("<p><center>Сайт: ") + root.strHttps +qsTr("</center></p>
 <p><center>Приложение скомпилированно с <b>Qt версии ") + cppqml.qtVersion + qsTr("</b></center></p>
 <p><center>Лицензия: <b>GPLv3</b></center></p>
 <p><center>Git URL: <a href=\"https://github.com/DruidCat/qt-working-diagrams\">\
