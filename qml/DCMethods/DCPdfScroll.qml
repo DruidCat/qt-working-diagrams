@@ -12,6 +12,12 @@ Item {
     readonly property real viewHeight: flickable ? flickable.height : 0//Высота видимой области
     property bool blDovodIdet: false//true - движок доводит страницу до начала, клавиши игнорируются.
     readonly property int ntDovodIdleMs: 120//Сколько мс contentX/contentY стоят неподвижно: довод окончен.
+    //Слушатели движущегося контента через биндинг-свойства: Connections с поздним
+    //var-target печатает ложное предупреждение движка (issue #792), здесь его нет.
+    readonly property real fkContentX: flickable ? flickable.contentX : 0//Зеркало contentX скрытого вида.
+    readonly property real fkContentY: flickable ? flickable.contentY : 0//Зеркало contentY скрытого вида.
+    onFkContentXChanged: { if(blDovodIdet) tmrDovodIdle.restart() }//Движение - взводим сторожа.
+    onFkContentYChanged: { if(blDovodIdet) tmrDovodIdle.restart() }//Движение - взводим сторожа.
     //Сигналы.
     signal sgnGoToPage(int ntStranica)//Просьба перейти на страницу (вместо присваивания currentPage).
     //Настройки
@@ -95,11 +101,5 @@ Item {
         id: tmrDovodIdle
         interval: root.ntDovodIdleMs; running: false; repeat: false
         onTriggered: root.blDovodIdet = false//Довод окончен, клавиши снова работают.
-    }
-    Connections {//Во время довода движок сам двигает контент: на каждое движение взводим сторожа.
-        target: root.flickable
-        enabled: !!root.flickable
-        function onContentXChanged(){ if(root.blDovodIdet) tmrDovodIdle.restart() }
-        function onContentYChanged(){ if(root.blDovodIdet) tmrDovodIdle.restart() }
     }
 }
