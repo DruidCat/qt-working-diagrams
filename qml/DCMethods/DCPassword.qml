@@ -1,15 +1,16 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //DCPassword - ШАБЛОН ДЛЯ РАБОТЫ С ВВОДОМ ПАРОЛЕЙ.
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства
     property alias password: txnTextInput.text //Текст
 	property alias textInput: txnTextInput//Передаём в виде свойства весь объект TextInput
     property alias radius: rctTextInput.radius//Радиус рабочей зоны
-    property alias clrFona: rctPassword.color //цвет текста
-    property alias clrFonaPass: rctTextInput.color //цвет текста
+    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
+    property color clrFonaPass: "transparent"//Цвет фона поля (плотность rlOpacity).
     property bool passTrue: true;//false - пароль неверный.
     property color clrTexta: "black"//цвет текста
     property color clrKnopki: "yellow"//цвет Кнопок
@@ -28,7 +29,7 @@ Item {
 	Rectangle {
 		id: rctPassword
 		anchors.fill: root
-        color: "transparent"
+        color: Qt.alpha(root.clrFona, root.rlOpacity)//Фон с плотностью rlOpacity.
         radius: root.ntCoff/2
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
@@ -44,6 +45,7 @@ Item {
 			}
 		}			
         DCKnopkaZakrit {//Кнопка Отмены удаления.
+            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaOtmena
             ntWidth: root.ntWidth
             ntCoff: root.ntCoff
@@ -60,7 +62,7 @@ Item {
             anchors.left: knopkaOtmena.right
             anchors.right: knopkaOk.left
 
-			color: "transparent"//Текст фона прозрачный.
+			color: Qt.alpha(root.clrFonaPass, root.rlOpacity)//Фон с плотностью rlOpacity.
 			border.color: root.clrBorder
             border.width: root.ntCoff/8
             radius: root.ntCoff/2

@@ -1,14 +1,15 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCVopros.qml - Задаёт вопрос и предлагает его подтвердить или отменить.
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias radius: rctVopros.radius//Радиус зоны отображения удаляемого документа.
-    property alias clrFona: rctVopros.color//цвет фона
+    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
     property alias clrTexta: txtVopros.color//цвет текста
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
@@ -28,7 +29,7 @@ Item {
     Rectangle {//Основной прямоугольник.
         id: rctVopros
         anchors.fill: root
-        color: "transparent"
+        color: Qt.alpha(root.clrFona, root.rlOpacity)//Фон с плотностью rlOpacity.
         radius: root.ntCoff/2
         visible: {
             if(root.visible){//Если виджет видимый, то...
@@ -49,6 +50,7 @@ Item {
             //console.log(event.key);
         }
         DCKnopkaZakrit {//Кнопка Отмены.
+            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaOtmena
             ntWidth: root.ntWidth
             ntCoff: root.ntCoff

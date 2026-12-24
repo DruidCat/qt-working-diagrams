@@ -1,8 +1,9 @@
-﻿import QtQuick
+import QtQuick
 import DCMethods 1.0//Импортируем методы написанные мной. Для DCScrollbar
 //DCTextEdit - ШАБЛОН РАБОТЫ С ТЕКСТОМ НА СТРАНИЦЕ (ЛИСТАТЬ, РЕДАКТИРОВАТЬ, ВЫДЕЛЯТЬ).
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Публичный API
     property alias text: txdTextEdit.text//Текст
     property alias readOnly: txdTextEdit.readOnly//читать Только текст. (false - можно изменять)
@@ -56,6 +57,7 @@ Item {
     Rectangle {
         id: rctTextEdit
         anchors.fill: parent
+        opacity: root.rlOpacity//Прозрачность задаёт приложение извне.
         color: root.clrFona
         Flickable {//Перелистывание
             id: flcListat

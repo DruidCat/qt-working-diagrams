@@ -1,9 +1,10 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //DCSpinBox - ШАБЛОН ДЛЯ РАБОТЫ С ЧИСЛАМИ И ИХ УВЕЛИЧЕНИЕМ И УМЕНЬШЕНИЕМ КНОПКАМИ [+] И [-].
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства
 	property alias spinBox: txnSpinBox//Передаём в виде свойства весь объект TextInput
     property alias radius: rctSpinBox.radius//Радиус рабочей зоны
@@ -177,6 +178,7 @@ Item {
     Rectangle {
         id: rctSpinBox
         anchors.fill: root
+        opacity: root.rlOpacity//Прозрачность задаёт приложение извне.
         color: root.clrFonaPassive
         DCKnopkaMinus{//Кнопка минус.
 			id: knopkaMinus
@@ -184,6 +186,7 @@ Item {
             anchors.verticalCenter: rctSpinBox.verticalCenter; anchors.left:rctSpinBox.left
             clrKnopki: root.clrTexta
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapKnopkaMinus
+            enabled: root.value > root.from//Активна только выше минимума (наследуя enabled предков).
             onClicked: fnClickedMinus()//Функция нажатия Минус.
 		}
 		Rectangle {
@@ -273,6 +276,7 @@ Item {
             anchors.verticalCenter: rctSpinBox.verticalCenter; anchors.right:rctSpinBox.right
             clrKnopki: root.clrTexta
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapKnopkaPlus
+            enabled: root.value < root.to//Активна только ниже максимума (наследуя enabled предков).
             onClicked: fnClickedPlus()//Функция нажатия Плюс.
 		}
     }

@@ -1,4 +1,4 @@
-﻿//DCTabButton.qml
+//DCTabButton.qml
 import QtQuick
 import QtQuick.Controls
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -24,6 +24,7 @@ TabButton {
     readonly property color clrBorder:		clrTexta//Цвет оконтовки вкладки.
     //Настройки
     hoverEnabled: false//Выкл отслеживание наведения мыши на кнопку в ПК.
+	opacity: 1
     //Методы
     background: Rectangle {//Фон вкладки Прямоугольник.
         radius: root.radius//радиус

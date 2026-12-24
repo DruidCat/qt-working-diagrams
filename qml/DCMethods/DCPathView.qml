@@ -386,8 +386,14 @@ Item {
                         mouse.accepted = false
                 }
                 onClicked: {
-                    if(!drhSvaip.active)
+                    if(!drhSvaip.active) {
+                        //Клик по элементу не двигал PathView.currentIndex (его двигал
+                        //только свайп/колесо) - обработчик страницы после клика читал
+                        //старый индекс. Наводим текущий на кликнутый элемент, потом
+                        //извещаем страницу; onCurrentIndexChanged синхронизирует root.
+                        pvwKarusel.currentIndex = index;
                         root.clicked(spisok)
+                    }
                }
             }
         }

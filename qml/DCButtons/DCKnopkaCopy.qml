@@ -15,6 +15,7 @@ Item{
     //Настройки.
     height: tapHeight
     width: tapWidth
+    opacity: 1
     //Сигналы.
     signal clicked();
     //Функции.

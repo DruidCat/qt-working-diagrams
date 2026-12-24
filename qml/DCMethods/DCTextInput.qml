@@ -1,12 +1,13 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 //DCTextInput - ШАБЛОН ДЛЯ РАБОТЫ СО СТРОКОЙ ТЕКСТА. (33 БУКВЫ, работает ESCAPE и ENTER)
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property alias text: txnTextInput.text //Текст
 	property alias textInput: txnTextInput//Передаём в виде свойства весь объект TextInput
     property alias radius: rctTextInput.radius//Радиус рабочей зоны
-    property alias clrFona: rctTextInput.color //цвет текста
+    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
     property alias clrTexta: txnTextInput.color //цвет текста
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
@@ -15,6 +16,8 @@ Item {
     property int ntCoff: 8
     property alias placeholderText: txtTextInput.text//Текст в строке, подсказывающий, что нужно вводить юзеру
     property alias placeholderColor: txtTextInput.color//Цвет текста подсказки
+    //Максимальная длина ввода текста (по умолчанию 33, как было зашито).
+    property int maximumLength: 33
     //Настройки.
     anchors.fill: parent
     //Сигналы.
@@ -27,6 +30,7 @@ Item {
         txnTextInput.focus = false//Убрать фокус.
         txnTextInput.text = strText//Вставить текст.
         Qt.callLater(function() {//Пауза в такт.
+            if (!rctTextInput || !txnTextInput) return;//Объект уничтожен (страница закрыта).
             txnTextInput.focus = true//Установить фокус.
             Qt.inputMethod.reset();//Сбросить виртуальную клавиатуру, чтоб при удалении обновлялся текст.
         })
@@ -34,7 +38,8 @@ Item {
     Rectangle {
         id: rctTextInput
 		anchors.fill: root
-		color: "transparent"//Текст фона прозрачный.
+		//Фон с плотностью rlOpacity (текст поля не гасится).
+		color: Qt.alpha(root.clrFona, root.rlOpacity)
 		clip: true//Обрезаем текст, который выходит за границы этогопрямоугольника.
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
@@ -76,7 +81,7 @@ Item {
 			//font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
             //inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
             //cursorPosition: text.length;//Курсор в конец текста
-            maximumLength: 33//Максимальная длина ввода текста.
+            maximumLength: root.maximumLength//Максимальная длина ввода текста.
 			readOnly: true//нельзя редактировать. 
             focus: false//Фокус не на TextInput
 			selectByMouse: true//пользователь может использовать мышь/палец для выделения текста.
@@ -227,6 +232,7 @@ Item {
 	}
 	onTextChanged: {//Если изменилcя вводимый текст, то...
         Qt.callLater(function() {//Чтоб успела посчитаться длина строки вставленного текста.
+            if (!rctTextInput || !txnTextInput) return;//Объект уничтожен (страница закрыта).
             if(txnTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
                 if(txnTextInput.visible){//Если текст становится видимым, то...
 					if (!rctTextInput || !txnTextInput) return;//Если объект уничтожен, выходим
@@ -260,7 +266,10 @@ Item {
             if(root.visible){//Если виджет видимый, то...
                 var vrX = point.position.x//Координата клика по X в виджете.
                 var vrSeredina = root.width/2//Считаем середину клика
-                txnTextInput.focus = true;//Делаем фокус на вводимом текста, чтоб появился курсор
+                //Свойство focus уже истинно (выставлено императивно при создании),
+                //поэтому повторная запись focus = true - no-op и фокус не переходил.
+                //forceActiveFocus передаёт активный фокус надёжно в любом состоянии.
+                txnTextInput.forceActiveFocus(Qt.MouseFocusReason);
                 if(vrSeredina < vrX)//Если координата клика больше середины, то...
                     txnTextInput.cursorPosition = txnTextInput.text.length;//Курсор в конец текста
                 else//Если меньше середины, то...

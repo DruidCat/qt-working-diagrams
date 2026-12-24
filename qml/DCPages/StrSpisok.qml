@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import "qrc:/js/jsJSON.js" as JSZona
 import DCButtons 1.0//Импортируем кнопки
@@ -367,6 +367,7 @@ Item {
                 clrLogo: root.clrTexta; clrFona: root.clrFona
             }
             DCListView {
+				rlOpacity: 0.95//Как в старой версии: просвечивает водяной знак.
                 id: lsvSpisok
                 //Свойства
                 property bool isPereimenovatVibor: false//Выбрать элемент пеименования, если true

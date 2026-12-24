@@ -1,15 +1,16 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCPoisk.qml - состоит из области, которая показывает искать в pdf документе.
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias radius: rctPoisk.radius//Радиус зоны отображения виджета поиска.
     property bool enabled: true;//true - активны кнопки вверх и вниз, false - не активны.
-    property alias clrFona: rctPoisk.color//цвет фона
+    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
     property alias clrTexta: txtPoisk.color//цвет текста
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
@@ -57,7 +58,7 @@ Item {
     Rectangle {//Основной прямоугольник.
         id: rctPoisk
         anchors.fill: root
-        color: "transparent"
+        color: Qt.alpha(root.clrFona, root.rlOpacity)//Фон с плотностью rlOpacity.
         radius: root.ntCoff/2
         visible: {
             if(root.visible){//Если видимый виджет, то...
@@ -79,6 +80,7 @@ Item {
 			//console.log(event.key);
 		}
         DCKnopkaZakrit {//Кнопка Отмены поиска.
+            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaZakrit
             ntWidth: root.ntWidth
             ntCoff: root.ntCoff
@@ -89,6 +91,7 @@ Item {
             onClicked: fnClickedZakrit();//Функция закрытия виджета.
         }
         DCKnopkaVidelit {//Кнопка Выделить/Заахватить pdf.
+            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaVidelit
 			isVidelit: root.isMobile ? true : false//По умолчанию Захватить документ, на мобилке выключен.
 			enabled: root.isMobile ? false : true//На мобилке деактивирована кнопка.

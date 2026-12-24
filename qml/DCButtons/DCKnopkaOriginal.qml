@@ -1,4 +1,5 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
+import QtQuick.Layouts//Для проверки родителя instanceof Row/Column/GridLayout.
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item {
@@ -17,17 +18,38 @@ Item {
     property bool enabled: true//true - активирована, false - деактивированна кнопка.
     property bool pressed: tphKnopkaOriginal.pressed//true - нажали false - не нажали
     property bool pressedTmr550: false//true - нажали false - не нажали
+    property real opacityKnopki: 1//Прозрачность прямоугольника кнопки (Ментор).
+    property real opacityTexta: 1//Прозрачность текста кнопки (Ментор).
     //property bool pressed: maKnopkaOriginal.pressed//true - нажали false - не нажали
-    property real opacityKnopki: 1
-    property real opacityTexta: 1
     //Настройки.
     height: ntHeight*ntCoff+ntCoff
+	opacity: 1
 	//Длина кнопки расчитывается автоматически в слоте onCompleted в конце файла.
-    //Сигналы.
+    //Максимальная ширина: для узких контейнеров (кнопка не должна вылезать за рамку).
+    property int ntMaxShirina: 100000
+	//Сигналы.
 	signal clicked();
     //Функции. 
+	//В layout binding ширины разрывается менеджером и размер берётся из
+	//implicitWidth: задаём его без родителя (иначе цикл связывания с Flow).
+	//Сжатие в layout обеспечивает Layout.minimumWidth у инстансов.
+	implicitWidth: Math.min(text.length*height, ntMaxShirina)
+	implicitHeight: ntHeight*ntCoff
 	Component.onCompleted: {//Слот обрабатывает данные, когда сомпонет полностью отрисовался.
-        root.width = txtText.text.length*root.height;//Расчёт длины строки (кол-во символов на высоту кнопки).
+        //В Row/Column/GridLayout ширину отдаём менеджеру: binding ширины
+        //перезаписывает слот layout и ломает распределение строк.
+        var v = root.parent
+        var vVnutri = v && (v instanceof RowLayout || v instanceof ColumnLayout
+            || v instanceof GridLayout)
+        if (!vVnutri) {
+            //Живая привязка: пересчёт при смене текста и при изменении ntMaxShirina.
+            root.width = Qt.binding(function(){
+                //Резиновая кнопка: не шире родителя (иначе вылезает за Flow/окно).
+                var ntRoditel = root.parent ? root.parent.width : 100000
+                return Math.min(text.length*height,
+                    Math.min(root.ntMaxShirina, Math.max(60, ntRoditel)));
+            });
+        }
 	}
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
     TapHandler {//Обработка нажатия, замена MouseArea с Qt5.10
@@ -150,6 +172,11 @@ Item {
 	onHeightChanged: {//Если изменился ntHeight или ntCoff (размер шрифта), то...
 		if (!rctKnopka || !txtText) return;//Если объект уничтожен, выходим
 		if (rctKnopka.height <= 0) return; //от отрицательного или нулевого размера
+		// Как в Менторе шрифт наследует высоту (font.pixelSize: root.height - ntCoff),
+		// но onTextChanged/imperative цикл снимают это связывание. Восстанавливаем
+		// формулу при каждой смене высоты: иначе при «средний -> маленький» высота
+		// падает, текст в ширину влезает и цикл его не уменьшал (баг 18.12).
+		txtText.font.pixelSize = rctKnopka.height - root.ntCoff
         if(rctKnopka.width > txtText.width){//Если длина строки больше длины текста, то...
             for(var ltShag=txtText.font.pixelSize; ltShag<rctKnopka.height-root.ntCoff; ltShag++){
                 if(txtText.width < rctKnopka.width){//Если длина текста меньше динны строки

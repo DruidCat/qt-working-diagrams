@@ -1,14 +1,15 @@
-﻿import QtQuick //2.15
+import QtQuick //2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCTextUdalit.qml - состоит из области, которая показывает текст удалённого документа.
 Item {
     id: root
+	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias radius: rctTextUdalit.radius//Радиус зоны отображения удаляемого документа.
-    property alias clrFona: rctTextUdalit.color//цвет фона
+    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
     property alias clrTexta: txtTextUdalit.color//цвет текста
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
@@ -29,7 +30,7 @@ Item {
     Rectangle {//Основной прямоугольник.
         id: rctTextUdalit
         anchors.fill: root
-        color: "transparent"
+        color: Qt.alpha(root.clrFona, root.rlOpacity)//Фон с плотностью rlOpacity.
         radius: root.ntCoff/2
         visible: {
             if(root.visible){//Если виджет видимый, то...
@@ -50,6 +51,7 @@ Item {
             //console.log(event.key);
         }
         DCKnopkaZakrit {//Кнопка Отмены удаления.
+            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaOtmena
             ntWidth: root.ntWidth
             ntCoff: root.ntCoff
