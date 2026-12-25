@@ -3,7 +3,6 @@ import DCMethods 1.0//Импортируем методы написанные �
 //DCTextEdit - ШАБЛОН РАБОТЫ С ТЕКСТОМ НА СТРАНИЦЕ (ЛИСТАТЬ, РЕДАКТИРОВАТЬ, ВЫДЕЛЯТЬ).
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Публичный API
     property alias text: txdTextEdit.text//Текст
     property alias readOnly: txdTextEdit.readOnly//читать Только текст. (false - можно изменять)
@@ -57,7 +56,6 @@ Item {
     Rectangle {
         id: rctTextEdit
         anchors.fill: parent
-        opacity: root.rlOpacity//Прозрачность задаёт приложение извне.
         color: root.clrFona
         Flickable {//Перелистывание
             id: flcListat
@@ -81,11 +79,11 @@ Item {
                     [Qt.Key_Up]: () => scrollBy(-root.pixelSize * 1.2),
                     [Qt.Key_K]: () => scrollBy(-root.pixelSize * 1.2),
                     [1042]: () => scrollBy(-root.pixelSize * 1.2),  // В
-                    
+
                     [Qt.Key_Down]: () => scrollBy(root.pixelSize * 1.2),
                     [Qt.Key_J]: () => scrollBy(root.pixelSize * 1.2),
                     [1053]: () => scrollBy(root.pixelSize * 1.2),  // Н
-                    
+
                     [Qt.Key_PageUp]: () => scrollBy(-flcListat.height),
                     [Qt.Key_PageDown]: () => scrollBy(flcListat.height)
                 }
@@ -99,7 +97,7 @@ Item {
                     contentX = cursor.x
                 else if (contentX + width <= cursor.x + cursor.width)
                     contentX = cursor.x + cursor.width - width
-                
+
                 if (contentY >= cursor.y)
                     contentY = cursor.y
                 else if (contentY + height <= cursor.y + cursor.height)
@@ -117,7 +115,7 @@ Item {
                 wrapMode: TextEdit.Wrap//Текст в конце строки переносим на новую строку.
 				persistentSelection: true//Для больших HTML текстов
                 textMargin: 2//Для больших HTML текстов
-                readOnly: true//true - Запрещено редактировать. 
+                readOnly: true//true - Запрещено редактировать.
                 focus: !root.readOnly
                 selectByMouse: true//пользователь может использовать мышь/палец для выделения текста.
                 Text {//ПЛЕЙСХОЛДЕР, подсказка пользователю (Отображается когда текст пустой)
@@ -177,7 +175,7 @@ Item {
         id: autoScrollTimer
         interval: 2000
         onTriggered: _userScrolled = false
-    } 
+    }
 }
 //Любые пробелы и табы в тексте отобразятся в приложении.
 //<html>Корневой элемент, содержащий весь контент страницы.</html>

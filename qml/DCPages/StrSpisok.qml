@@ -367,7 +367,7 @@ Item {
                 clrLogo: root.clrTexta; clrFona: root.clrFona
             }
             DCListView {
-				rlOpacity: 0.95//Как в старой версии: просвечивает водяной знак.
+				opacity: 0.95//Как в старой версии: просвечивает водяной знак.
                 id: lsvSpisok
                 //Свойства
                 property bool isPereimenovatVibor: false//Выбрать элемент пеименования, если true

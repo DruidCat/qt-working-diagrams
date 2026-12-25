@@ -2,7 +2,6 @@ import QtQuick //2.15
 //DCListView -
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
@@ -151,7 +150,6 @@ Item {
                 //Настройки
                 width: ListView.view ? ListView.view.width : 0//Длина делегата берётся из ListView
                 height: root.ntWidth*root.ntCoff + root.ntCoff//Высоту делегата считаем.
-                opacity: root.rlOpacity//Прозрачность поверх водяного знака страницы.
                 clip: true
                 color: (ListView.isCurrentItem || tphItem.active || drhDrag.active)
                        ? Qt.darker(root.clrFona, 1.3) : root.clrFona

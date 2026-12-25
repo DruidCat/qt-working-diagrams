@@ -2,12 +2,11 @@ import QtQuick //2.15
 //DCTextInput - ШАБЛОН ДЛЯ РАБОТЫ СО СТРОКОЙ ТЕКСТА. (33 БУКВЫ, работает ESCAPE и ENTER)
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property alias text: txnTextInput.text //Текст
 	property alias textInput: txnTextInput//Передаём в виде свойства весь объект TextInput
     property alias radius: rctTextInput.radius//Радиус рабочей зоны
-    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
+    property color clrFona: "transparent"//Цвет фона.
     property alias clrTexta: txnTextInput.color //цвет текста
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
@@ -38,8 +37,8 @@ Item {
     Rectangle {
         id: rctTextInput
 		anchors.fill: root
-		//Фон с плотностью rlOpacity (текст поля не гасится).
-		color: Qt.alpha(root.clrFona, root.rlOpacity)
+		//Цвет фона поля.
+		color: root.clrFona//Цвет фона.
 		clip: true//Обрезаем текст, который выходит за границы этогопрямоугольника.
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
@@ -61,7 +60,7 @@ Item {
             color: "black"//цвет текста
 			horizontalAlignment: TextInput.AlignHCenter
 			verticalAlignment: TextInput.AlignVCenter
-			
+
 			//TODO Qt6 интерфейс. Закоментировать не нужный.
 
 			validator: RegularExpressionValidator {//Чтоб не было SQL инъекции, запрещены символы ';*%_?\
@@ -82,7 +81,7 @@ Item {
             //inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
             //cursorPosition: text.length;//Курсор в конец текста
             maximumLength: root.maximumLength//Максимальная длина ввода текста.
-			readOnly: true//нельзя редактировать. 
+			readOnly: true//нельзя редактировать.
             focus: false//Фокус не на TextInput
 			selectByMouse: true//пользователь может использовать мышь/палец для выделения текста.
 			cursorVisible: true//Курсор сделать видимым
@@ -107,7 +106,7 @@ Item {
                     }
                 }
                 //console.log(event.key);
-            } 
+            }
             Text {//Текст, подсказывающий пользователю, что нужно вводить.
                 id: txtTextInput
                 anchors.centerIn: txnTextInput//Обязательно по центру, иначе масштабирование не будет работать
@@ -147,7 +146,7 @@ Item {
 							}
 						}
 					}
-				}	
+				}
             }
         }
     }

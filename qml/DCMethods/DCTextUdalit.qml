@@ -4,12 +4,11 @@ import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCTextUdalit.qml - состоит из области, которая показывает текст удалённого документа.
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства.
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias radius: rctTextUdalit.radius//Радиус зоны отображения удаляемого документа.
-    property color clrFona: "transparent"//Цвет фона (плотность rlOpacity наложенная).
+    property color clrFona: "transparent"//Цвет фона.
     property alias clrTexta: txtTextUdalit.color//цвет текста
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
@@ -30,7 +29,7 @@ Item {
     Rectangle {//Основной прямоугольник.
         id: rctTextUdalit
         anchors.fill: root
-        color: Qt.alpha(root.clrFona, root.rlOpacity)//Фон с плотностью rlOpacity.
+        color: root.clrFona//Цвет фона.
         radius: root.ntCoff/2
         visible: {
             if(root.visible){//Если виджет видимый, то...
@@ -51,7 +50,6 @@ Item {
             //console.log(event.key);
         }
         DCKnopkaZakrit {//Кнопка Отмены удаления.
-            opacity: root.rlOpacity//Кнопка гасится вместе с контейнером.
             id: knopkaOtmena
             ntWidth: root.ntWidth
             ntCoff: root.ntCoff
@@ -122,7 +120,7 @@ Item {
 					}
 				}
 				else{//Если длина строки меньше длины текста, то...
-					for(let ltShag = txtTextUdalit.font.pixelSize; ltShag > 0; ltShag--){//Цикл уменьшения 
+					for(let ltShag = txtTextUdalit.font.pixelSize; ltShag > 0; ltShag--){//Цикл уменьшения
 						if(txtTextUdalit.width > rctText.width)//Если текст дилиннее строки, то...
 							txtTextUdalit.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 						else break;//Для выхода из цикла, как только условие выполнено

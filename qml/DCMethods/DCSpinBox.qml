@@ -4,7 +4,6 @@ import DCButtons 1.0//Импортируем кнопки
 //DCSpinBox - ШАБЛОН ДЛЯ РАБОТЫ С ЧИСЛАМИ И ИХ УВЕЛИЧЕНИЕМ И УМЕНЬШЕНИЕМ КНОПКАМИ [+] И [-].
 Item {
     id: root
-	property real rlOpacity: 1//Сквозная прозрачность виджета (приложение задаёт извне).
     //Свойства
 	property alias spinBox: txnSpinBox//Передаём в виде свойства весь объект TextInput
     property alias radius: rctSpinBox.radius//Радиус рабочей зоны
@@ -156,7 +155,7 @@ Item {
 		}
 		else{//Если пустая строка, то...
 			fnClickedEscape();//Эмулируем нажатия Escape. Выставляем прежнее значение.
-		}	
+		}
     }
 	function fnClickedPlus(){//Функция нажатиякнопки плюс.
 		if(txnSpinBox.text){//Если не пустая строка, то...
@@ -178,7 +177,6 @@ Item {
     Rectangle {
         id: rctSpinBox
         anchors.fill: root
-        opacity: root.rlOpacity//Прозрачность задаёт приложение извне.
         color: root.clrFonaPassive
         DCKnopkaMinus{//Кнопка минус.
 			id: knopkaMinus
@@ -210,7 +208,7 @@ Item {
                 inputMethodHints: Qt.ImhDigitsOnly//Подсказка для клавиатуры, чтобы показывать только цифры
                 text: root.value
                 font.pixelSize: root.ntWidth*root.ntCoff//размер шрифта текста.
-				readOnly: false//Можно редактировать. 
+				readOnly: false//Можно редактировать.
 				selectByMouse: true//пользователь может использовать мышь/палец для выделения текста.
                 cursorPosition: text.length;//Курсор в конец текста
 				cursorVisible: true//Курсор сделать видимым

@@ -343,7 +343,7 @@ Item {
                 clrLogo: tmElement.clrTexta; clrFona: tmElement.clrFona
             }
             DCListView {
-				rlOpacity: 0.95//Как в старой версии: просвечивает водяной знак.
+				opacity: 0.95//Как в старой версии: просвечивает водяной знак.
                 id: lsvDannie
                 //Свойства
                 property bool isPereimenovatVibor: false//Выбрать элемент для переименования, если true
