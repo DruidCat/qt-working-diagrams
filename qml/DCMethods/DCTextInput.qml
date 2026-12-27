@@ -26,11 +26,16 @@ Item {
     signal sgnDebug(string strDebug);//Сигнал, излучающий ошибку из виджета.
     //Функции.
 	function ustText (strText){//Функция вставления текста, нужна для Android и обновления вирт клавиатуры.
+        var blBylFokus = txnTextInput.activeFocus//Запоминаем, был ли фокус активен (issue #373).
         txnTextInput.focus = false//Убрать фокус.
         txnTextInput.text = strText//Вставить текст.
         Qt.callLater(function() {//Пауза в такт.
             if (!rctTextInput || !txnTextInput) return;//Объект уничтожен (страница закрыта).
-            txnTextInput.focus = true//Установить фокус.
+            //Фокус возвращаем только если он был: иначе заполнение формы значениями
+            //само тянет активный фокус на последнее поле и на мобильном раскрывает
+            //вирт клавиатуру поверх страницы (issue #373).
+            if (blBylFokus)
+                txnTextInput.focus = true//Установить фокус.
             Qt.inputMethod.reset();//Сбросить виртуальную клавиатуру, чтоб при удалении обновлялся текст.
         })
 	}
@@ -43,8 +48,12 @@ Item {
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
 				txnTextInput.readOnly = false;//Можно редактировать.
-				txnTextInput.focus = true;//Фокусируемся.
-				txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
+				//Автозахват фокуса при видимости только на ПК: на мобильном он сам
+				//раскрывает вирт клавиатуру поверх страницы (issue #373).
+				if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
+					txnTextInput.focus = true;//Фокусируемся.
+					txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
+				}
 				return true;//Видимый
 			}
 			else{//Если невидимый виджет, то...

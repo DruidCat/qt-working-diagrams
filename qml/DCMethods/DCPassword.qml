@@ -33,8 +33,12 @@ Item {
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
 				txnTextInput.readOnly = false;//Можно редактировать.
-				txnTextInput.focus = true;//Фокусируемся.
-				txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
+				//Автозахват фокуса при видимости только на ПК: на мобильном поле
+				//должно само быть нажато пальцем (issue #373).
+				if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
+					txnTextInput.focus = true;//Фокусируемся.
+					txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
+				}
 				return true;//Видимый
 			}
 			else{//Если невидимый виджет, то...
