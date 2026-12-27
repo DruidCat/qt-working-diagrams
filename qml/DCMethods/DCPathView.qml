@@ -351,6 +351,9 @@ Item {
                 Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться высота!
 					if (!rctStroka || !txtText) return;//Если объект уничтожен, выходим
 					if (rctStroka.height <= 0) return; //от отрицательного или нулевого размера
+                    //Сброс на новый масштаб перед подгонкой (issue #382):
+                    //иначе уменьшение шрифта не доходило до строк карусели.
+                    txtText.font.pixelSize = rctStroka.height-ltCoff;
                     if(rctStroka.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize;ltShag<rctStroka.height-ltCoff;ltShag++){
                             if(txtText.width < rctStroka.width){//Если длина текста меньше динны строки
