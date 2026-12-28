@@ -1,9 +1,10 @@
-"""Генерация адаптивной иконки Android (large + прозрачный фон).
+"""Генерация адаптивной иконки Android (large + светлый фон).
 
 AOSP Launcher3 (Android 8+) bitmap без адаптивных ресурсов уменьшает и
-кладёт на непрозрачную плашку. Адаптивная иконка с фоном #00000000
-рисуется на весь тайл без подложки. Foreground - арт на весь канвас
-(дизайн иконки сам является плашкой), источник - готовый AA-мастер
+кладёт на непрозрачную плашку. Прозрачный фон (#00000000) этот лаунчер
+композитит в чёрный — поэтому фон белый: на светлом ящике приложений
+это выглядит прозрачно. Foreground - арт 66% канваса (безопасная зона
+лаунчера, артефакты не обрезаются маской), источник - готовый AA-мастер
 icons/172x172/ru.Mentor.png (flat-арт, LANCZOS-апскейл без потерь).
 
 Запуск из корня репозитория: python3 tools/rebuild_android_icon.py
@@ -16,9 +17,8 @@ SRC = "icons/172x172/ru.Mentor.png"
 CANVAS = 432  # плотность xxxhdpi адаптивной иконки (108dp * 4)
 
 ADAPTIVE_XML = """<?xml version="1.0" encoding="utf-8"?>
-<!-- Адаптивная иконка: фон прозрачный, artwork на весь канвас.
-     Legacy-битмапы Launcher3 ужимает и подкладывает плашку - этот вариант
-     рисуется крупно без подложки. -->
+<!-- Адаптивная иконка: фон белый (прозрачный композитится лаунчером в
+     чёрный), artwork 66% канваса (безопасная зона). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/icon_background"/>
     <foreground android:drawable="@drawable/ic_launcher_foreground"/>
@@ -27,7 +27,7 @@ ADAPTIVE_XML = """<?xml version="1.0" encoding="utf-8"?>
 
 COLORS_XML = """<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <color name="icon_background">#00000000</color>
+    <color name="icon_background">#FFFFFFFF</color>
 </resources>
 """
 
@@ -35,7 +35,10 @@ COLORS_XML = """<?xml version='1.0' encoding='utf-8'?>
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     art = Image.open(os.path.join(root, SRC)).convert("RGBA")
-    fg = art.resize((CANVAS, CANVAS), Image.Resampling.LANCZOS)
+    fg = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+    side = int(CANVAS * 0.66)
+    fg.alpha_composite(art.resize((side, side), Image.Resampling.LANCZOS),
+                       ((CANVAS - side) // 2, (CANVAS - side) // 2))
     res = os.path.join(root, "android", "res")
     nodpi = os.path.join(res, "drawable-nodpi")
     anydpi = os.path.join(res, "drawable-anydpi-v26")

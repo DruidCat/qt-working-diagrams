@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Адаптивная иконка: фон прозрачный, artwork на весь канвас.
-     Legacy-битмапы Launcher3 ужимает и подкладывает плашку - этот вариант
-     рисуется крупно без подложки. -->
+<!-- Адаптивная иконка: фон белый (прозрачный композитится лаунчером в
+     чёрный), artwork 66% канваса (безопасная зона). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/icon_background"/>
     <foreground android:drawable="@drawable/ic_launcher_foreground"/>
