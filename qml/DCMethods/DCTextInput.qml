@@ -39,7 +39,56 @@ Item {
             Qt.inputMethod.reset();//Сбросить виртуальную клавиатуру, чтоб при удалении обновлялся текст.
         })
 	}
-    Rectangle {
+	// Issue #444: onTextChanged/onWidthChanged экземпляра (привязка текста к
+	// полям бэкенда в формах Предприятие/Контрагенты) перезаписывает
+	// однотипные обработчики root и автомасштаб молча отключался. Connections
+	// внутреннему TextInput экземпляром не перезаписывается - масштабирование
+	// живёт здесь при любом обработчике текста на экземпляре.
+	Connections {
+		target: txnTextInput
+		//callLater - чтоб успела пересчитаться ширина вставленного текста.
+		function onTextChanged() { Qt.callLater(fnAvtoMasshtab) }
+		function onWidthChanged() { Qt.callLater(fnAvtoMasshtab) }
+	}
+	Connections {
+		target: rctTextInput
+		//Смена высоты поля (зум шрифта) меняет базовый размер шрифта значения.
+		function onHeightChanged() { Qt.callLater(fnAvtoMasshtab) }
+	}
+	// Защита от рекурсии: смена pixelSize меняет implicitWidth текста и
+	// повторно дёргает onWidthChanged, пока цикл масштабирования не завершён.
+	property bool blMasshtabiruem: false
+	// Приводит размер шрифта значения к ширине поля: длинное значение
+	// уменьшает шрифт, освободившееся место - возвращает к базовому размеру.
+	function fnAvtoMasshtab() {
+		if (!rctTextInput || !txnTextInput) return//Объект уничтожен (страница закрыта).
+		if (blMasshtabiruem) return//Не входить повторно из onWidthChanged.
+		if (rctTextInput.height <= 0) return//Защита от нулевого или отрицательного размера.
+		blMasshtabiruem = true
+		var ntBaza = rctTextInput.height - root.ntCoff//Базовый размер шрифта поля.
+		if (!txnTextInput.text) {//Пустое поле возвращаем к базовому размеру.
+			txnTextInput.font.pixelSize = ntBaza
+			blMasshtabiruem = false
+			return
+		}
+		if (txnTextInput.width > rctTextInput.width) {//Текст длиннее поля: уменьшаем.
+			for (let ltShag = txnTextInput.font.pixelSize; ltShag > 0; ltShag--) {
+				txnTextInput.font.pixelSize = ltShag
+				if (txnTextInput.width <= rctTextInput.width) break
+			}
+		}
+		else if (txnTextInput.font.pixelSize < ntBaza) {//Места хватает: растим к базовому.
+			for (var ltShag = txnTextInput.font.pixelSize + 1; ltShag <= ntBaza; ltShag++) {
+				txnTextInput.font.pixelSize = ltShag
+				if (txnTextInput.width > rctTextInput.width) {
+					txnTextInput.font.pixelSize--
+					break
+				}
+			}
+		}
+		blMasshtabiruem = false
+	}
+	Rectangle {
         id: rctTextInput
 		anchors.fill: root
 		//Цвет фона поля.
