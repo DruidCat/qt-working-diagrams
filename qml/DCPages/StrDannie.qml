@@ -296,6 +296,7 @@ Item {
 			anchors.rightMargin: root.ntCoff/2
             DCTextInput {
 				id: txnZagolovok
+				blAvtoFokusNaMob: true//Явный ввод: на мобильном фокус и клавиатура сразу.
 				ntWidth: root.ntWidth
 				ntCoff: root.ntCoff
 				anchors.fill: tmTextInput

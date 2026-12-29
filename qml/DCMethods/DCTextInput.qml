@@ -10,7 +10,8 @@ Item {
     property alias clrTexta: txnTextInput.color //цвет текста
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
-	property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
+		property bool blAvtoFokusNaMob: false//Мобильный автозахват фокуса при явном вызове ввода.
+property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias placeholderText: txtTextInput.text//Текст в строке, подсказывающий, что нужно вводить юзеру
@@ -97,11 +98,19 @@ Item {
 		visible: {
 			if(root.visible){//Если видимый виджет, то...
 				txnTextInput.readOnly = false;//Можно редактировать.
-				//Автозахват фокуса при видимости только на ПК: на мобильном он сам
-				//раскрывает вирт клавиатуру поверх страницы (issue #373).
+				//Автозахват фокуса при видимости только на ПК: при открытии страницы на
+				//мобильном вирт клавиатура раскрывается поверх и поле не видно (#373).
+				//Но когда ввод явно вызвал пользователь (blAvtoFokusNaMob), фокус берём
+				//и на мобильном, с паузой, чтобы клавиатура успела развернуться.
 				if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
 					txnTextInput.focus = true;//Фокусируемся.
 					txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
+				}
+				else if (root.blAvtoFokusNaMob) {//Мобильный с явным вызовом ввода...
+					Qt.callLater(function() {//Пауза в такт, чтоб отрисовался виджет.
+						if (root.visible && !txnTextInput.readOnly)
+							txnTextInput.forceActiveFocus();//Форсируем фокус, развернёт клавиатуру.
+					});
 				}
 				return true;//Видимый
 			}
