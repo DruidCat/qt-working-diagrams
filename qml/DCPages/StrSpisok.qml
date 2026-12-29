@@ -333,7 +333,6 @@ Item {
                 //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
                 //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
                 textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
-                onlyUpper: true//Текст поля всегда заглавный, maliit обход (#821).
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...

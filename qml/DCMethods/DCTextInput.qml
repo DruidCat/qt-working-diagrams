@@ -11,7 +11,6 @@ Item {
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
 		property bool mobileFocus: false//Мобильный автозахват фокуса при явном вызове ввода.
-	property bool onlyUpper: false//true - введённый текст всегда в верхнем регистре (#821).
 property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
     property int  ntWidth: 2
     property int ntCoff: 8
@@ -56,21 +55,6 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 		target: rctTextInput
 		//Смена высоты поля (зум шрифта) меняет базовый размер шрифта значения.
 		function onHeightChanged() { Qt.callLater(fnAvtoMasshtab) }
-	}
-	Connections {
-		target: txnTextInput
-		//Режим только заглавных букв (#821): на Авроре maliit поднимает в верхний
-		//регистр только первую букву, несмотря на ImhUppercaseOnly. Приводим
-		//введённый текст к верхнему регистру сами, не трогая текст в наборе.
-		function onTextChanged() {
-			if (!root.onlyUpper) return//Режим выключен - выходим.
-			if (txnTextInput.inputMethodComposing) return//Текст в наборе - не трогаем.
-			let strNovi = txnTextInput.text.toUpperCase()
-			if (strNovi === txnTextInput.text) return//Уже все заглавные - выходим.
-			let ntKursor = txnTextInput.cursorPosition
-			txnTextInput.text = strNovi//Заглавный вариант текста.
-			txnTextInput.cursorPosition = ntKursor//Курсор на место.
-		}
 	}
 	// Защита от рекурсии: смена pixelSize меняет implicitWidth текста и
 	// повторно дёргает onWidthChanged, пока цикл масштабирования не завершён.
