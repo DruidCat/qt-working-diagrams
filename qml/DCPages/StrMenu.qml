@@ -403,8 +403,9 @@ Item {
                 }
                 DCKnopkaOriginal {
                     id: knopkaKatalog
-                    //В режиме Работника кнопка недоступна и невидима (#820).
-                    visible: root.isAdmin && !root.isMobile ? true : false
+                    //В режиме Работника кнопка недоступна и невидима (#820), на
+                    //мобильной платформе Администратора отображается и работает (#822).
+                    visible: root.isAdmin
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: knopkaQt.bottom
                     anchors.left: rctZona.left; anchors.right: rctZona.right

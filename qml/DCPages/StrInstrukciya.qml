@@ -242,9 +242,11 @@ Item {
                     readonly property color clrRow: (index % 2 === 0)
                                                     ? root.clrFona
                                                     : Qt.tint(root.clrFona, Qt.rgba(1, 1, 1, 0.22))
+                    //В режиме Работника админские инструкции не видны и свёрнуты (#823).
+                    visible: root.isAdmin || !model.blAdmin
                     //Настройки
                     width: lsvInstrukcii.width - (srbVertical.visible ? srbVertical.width : 0)
-                    height: txtInstrukciya.font.pixelSize + root.ntCoff
+                    height: visible ? txtInstrukciya.font.pixelSize + root.ntCoff : 0
                     color: (lsvInstrukcii.currentIndex === index) ? root.clrPolzunka : clrRow
                     Text {
                         id: txtInstrukciya
@@ -280,14 +282,25 @@ Item {
                             }
                             event.accepted = true
                         } else if (event.key === Qt.Key_Up){//Если нажата стрелка вниз, то...
-                            decrementCurrentIndex();//Убавляем от индекса.
+                            fnStepCurrent(-1);//Переход к предыдущей видимой строке (#823).
                             event.accepted = true
                         } else if (event.key === Qt.Key_Down){//Если нажата стрелка вверх, то...
-                            incrementCurrentIndex()//Прибавляем к индексу.
+                            fnStepCurrent(1)//Переход к следующей видимой строке (#823).
                             event.accepted = true
                         } else if (event.key === Qt.Key_F1){//Если нажата F1, то...
                             fnClickedSidebar();//Функция открытия/закрытия боковой панели.
                             event.accepted = true
+                        }
+                    }
+                }
+                function fnStepCurrent(ntNaprv){//Перематывает currentIndex на видимую строку в направлении.
+                    let ntStart = currentIndex < 0 ? (ntNaprv > 0 ? -1 : 0) : currentIndex
+                    for (let vrShag = 1; vrShag <= mdlInstrukcii.count; ++vrShag) {
+                        let ntIdx = (ntStart + ntNaprv * vrShag + mdlInstrukcii.count * vrShag)
+                                    % mdlInstrukcii.count
+                        if (root.isAdmin || !mdlInstrukcii.get(ntIdx).blAdmin) {
+                            currentIndex = ntIdx//Останавливаемся на первой видимой строке.
+                            return
                         }
                     }
                 }
@@ -298,23 +311,23 @@ Item {
             }
             ListModel {//Список всех инструкций: ключ, название, заголовок)
                 id: mdlInstrukcii
-				ListElement { key: "hotkey"; title: qsTr("Горячие клавиши");
+				ListElement { key: "hotkey"; blAdmin: false; title: qsTr("Горячие клавиши");
 												zagolovok: qsTr("ГОРЯЧИЕ КЛАВИШИ") }
-				ListElement { key: "pdf"; title: qsTr("менторPDF");
+				ListElement { key: "pdf"; blAdmin: true; title: qsTr("менторPDF");
 												zagolovok: qsTr("ИНСТРУКЦИЯ ПО МЕНТОРPDF") }
-				ListElement { key: "menu"; title: qsTr("Меню");
+				ListElement { key: "menu"; blAdmin: false; title: qsTr("Меню");
 												zagolovok: qsTr("ОПИСАНИЕ НАСТРОЕК МЕНЮ") }
-				ListElement { key: "oprilojenii"; title: qsTr("О приложении");
+				ListElement { key: "oprilojenii"; blAdmin: false; title: qsTr("О приложении");
 												zagolovok: qsTr("О ПРИЛОЖЕНИИ") }
-				ListElement { key: "oqt"; title: qsTr("О Qt");
+				ListElement { key: "oqt"; blAdmin: false; title: qsTr("О Qt");
 												zagolovok: qsTr("О QT") }
-				ListElement { key: "filedialog"; title: qsTr("Проводник");
+				ListElement { key: "filedialog"; blAdmin: true; title: qsTr("Проводник");
 												zagolovok: qsTr("ИНСТРУКЦИЯ ПО ПРОВОДНИКУ") }
-                ListElement { key: "katalog"; title: qsTr("Каталог документов");
+                ListElement { key: "katalog"; blAdmin: true; title: qsTr("Каталог документов");
                                                 zagolovok: qsTr("ИНСТРУКЦИЯ ПО СОЗДАНИЮ КАТАЛОГА ДОКУМЕНТОВ")}
-				ListElement { key: "jurnal"; title: qsTr("Журнал");
+				ListElement { key: "jurnal"; blAdmin: true; title: qsTr("Журнал");
 												zagolovok: qsTr("ИНСТРУКЦИЯ ПО ЖУРНАЛУ") }
-				ListElement { key: "animaciya"; title: qsTr("Анимация");
+				ListElement { key: "animaciya"; blAdmin: true; title: qsTr("Анимация");
 												zagolovok: qsTr("ИНСТРУКЦИЯ ПО АНИМАЦИИ") }
             }
         }
@@ -623,10 +636,13 @@ qsTr("<p><b>редактор</b></p>
 <p>- [вкл] включен редактор создания каталогов.</p>
 <p>- [выкл] выключен редактор создания каталогов.</p>
 <p><b>создание каталога документов</b></p>
-<p>- в папке [") + cppqml.strKatalogPut + qsTr("] создаётся каталог со всеми документами из приложения.</p>
+<p>- в папке [") + cppqml.strKatalogPut + qsTr("] создаётся каталог со всеми документами из приложения.</p>"))
++ qsTr("<p><b>язык</b></p>
+<p>- [русский] интерфейс приложения на русском языке.</p>
+<p>- [английский] интерфейс приложения на английском языке.</p>
                     </body>
                 </html>"
-            ));
+            );
         } else if(strKluch === "katalog"){
             txdZona.text = qsTr("
                 <html>
