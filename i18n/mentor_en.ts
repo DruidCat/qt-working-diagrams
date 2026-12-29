@@ -4,111 +4,111 @@
 <context>
     <name>DCCppQml</name>
     <message>
-        <location filename="../src/cppqml.cpp" line="195"/>
+        <location filename="../src/cppqml.cpp" line="214"/>
         <source>DataDannie::DataDannie: ошибка перехода в созданную папку хранения документов!</source>
         <translation>DataDannie::DataDannie: failed to enter the created documents storage folder!</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="199"/>
+        <location filename="../src/cppqml.cpp" line="218"/>
         <source>DataDannie::DataDannie: ошибка создания папки хранения документов.</source>
         <translation>DataDannie::DataDannie: failed to create the documents storage folder.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="461"/>
+        <location filename="../src/cppqml.cpp" line="481"/>
         <source>Размер шрифта имеет неверное значение.</source>
         <translation>Invalid font size value.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="479"/>
+        <location filename="../src/cppqml.cpp" line="499"/>
         <source>Путь к сохранению каталога документов пустой.</source>
         <translation>The documents catalog save path is empty.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="531"/>
+        <location filename="../src/cppqml.cpp" line="551"/>
         <source>Переименован титул: </source>
         <translation>Title renamed: </translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="553"/>
+        <location filename="../src/cppqml.cpp" line="573"/>
         <source>Новая запись в описании заголовка.</source>
         <translation>New entry in the header description.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="584"/>
-        <location filename="../src/cppqml.cpp" line="739"/>
+        <location filename="../src/cppqml.cpp" line="604"/>
+        <location filename="../src/cppqml.cpp" line="759"/>
         <source>Ошибка удаления элемента.</source>
         <translation>Failed to delete the element.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="589"/>
-        <location filename="../src/cppqml.cpp" line="742"/>
+        <location filename="../src/cppqml.cpp" line="609"/>
+        <location filename="../src/cppqml.cpp" line="762"/>
         <source>Ошибка удаления таблицы выбранного элемента.</source>
         <translation>Failed to delete the table of the selected element.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="594"/>
-        <location filename="../src/cppqml.cpp" line="745"/>
+        <location filename="../src/cppqml.cpp" line="614"/>
+        <location filename="../src/cppqml.cpp" line="765"/>
         <source>Ошибка удаления данных выбранного элемента.</source>
         <translation>Failed to delete the data of the selected element.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="605"/>
+        <location filename="../src/cppqml.cpp" line="625"/>
         <source>Ошибка удаления списка.</source>
         <translation>Failed to delete the list.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="629"/>
-        <location filename="../src/cppqml.cpp" line="651"/>
+        <location filename="../src/cppqml.cpp" line="649"/>
+        <location filename="../src/cppqml.cpp" line="671"/>
         <source>Список с таким именем уже существует.</source>
         <translation>A list with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="634"/>
+        <location filename="../src/cppqml.cpp" line="654"/>
         <source>Создан список: </source>
         <translation>List created: </translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="767"/>
-        <location filename="../src/cppqml.cpp" line="789"/>
+        <location filename="../src/cppqml.cpp" line="787"/>
+        <location filename="../src/cppqml.cpp" line="809"/>
         <source>Элемент с таким именем уже существует.</source>
         <translation>An element with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="772"/>
+        <location filename="../src/cppqml.cpp" line="792"/>
         <source>Создан элемент: </source>
         <translation>Element created: </translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="841"/>
+        <location filename="../src/cppqml.cpp" line="861"/>
         <source>Новая запись в описании элемента.</source>
         <translation>New entry in the element description.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="892"/>
-        <location filename="../src/cppqml.cpp" line="916"/>
+        <location filename="../src/cppqml.cpp" line="912"/>
+        <location filename="../src/cppqml.cpp" line="936"/>
         <source>Нельзя сохранить пустые данные.</source>
         <translation>Cannot save empty data.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="901"/>
-        <location filename="../src/cppqml.cpp" line="923"/>
-        <location filename="../src/cppqml.cpp" line="946"/>
+        <location filename="../src/cppqml.cpp" line="921"/>
+        <location filename="../src/cppqml.cpp" line="943"/>
+        <location filename="../src/cppqml.cpp" line="966"/>
         <source>Документ с таким именем уже существует.</source>
         <translation>A document with this name already exists.</translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="908"/>
-        <location filename="../src/cppqml.cpp" line="929"/>
+        <location filename="../src/cppqml.cpp" line="928"/>
+        <location filename="../src/cppqml.cpp" line="949"/>
         <source>Добавлен документ: </source>
         <translation>Document added: </translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="1121"/>
+        <location filename="../src/cppqml.cpp" line="1141"/>
         <source>Добавлен план: </source>
         <translation>Plan added: </translation>
     </message>
     <message>
-        <location filename="../src/cppqml.cpp" line="1180"/>
+        <location filename="../src/cppqml.cpp" line="1200"/>
         <source>Код устройства скопирован в буфер обмена.</source>
         <translation>Device code copied to clipboard.</translation>
     </message>
@@ -1228,7 +1228,7 @@
         <translation type="vanished">DCPdfPoisk: unsupported URL scheme:</translation>
     </message>
     <message>
-        <location filename="../qml/DCMethods/DCPdfPoisk.qml" line="138"/>
+        <location filename="../qml/DCMethods/DCPdfPoisk.qml" line="140"/>
         <source>  Ничего не найдено</source>
         <translation>  Nothing found</translation>
     </message>
@@ -1783,17 +1783,17 @@
         <translation>Failed to delete the document: </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrDannie.qml" line="369"/>
+        <location filename="../qml/DCPages/StrDannie.qml" line="370"/>
         <source>Режим редактора выключен.</source>
         <translation>Editor mode is off.</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrDannie.qml" line="375"/>
+        <location filename="../qml/DCPages/StrDannie.qml" line="376"/>
         <source>Переименуйте выбранный документ.</source>
         <translation>Rename the selected document.</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrDannie.qml" line="387"/>
+        <location filename="../qml/DCPages/StrDannie.qml" line="388"/>
         <source>Открывается документ: </source>
         <translation>Opening document: </translation>
     </message>
@@ -1847,12 +1847,12 @@
         <translation>Failed to delete the element: </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrElement.qml" line="365"/>
+        <location filename="../qml/DCPages/StrElement.qml" line="366"/>
         <source>Режим редактора выключен.</source>
         <translation>Editor mode is off.</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrElement.qml" line="371"/>
+        <location filename="../qml/DCPages/StrElement.qml" line="372"/>
         <source>Переименуйте выбранный элемент.</source>
         <translation>Rename the selected element.</translation>
     </message>
@@ -1875,102 +1875,102 @@
 <context>
     <name>StrInstrukciya</name>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="205"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="217"/>
         <source>Список инструкций</source>
         <translation>Instructions list</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="285"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="297"/>
         <source>Горячие клавиши</source>
         <translation>hotkeys</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="286"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="298"/>
         <source>ГОРЯЧИЕ КЛАВИШИ</source>
         <translation>HOTKEYS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="287"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="299"/>
         <source>менторPDF</source>
         <translation>mentorPDF</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="288"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="300"/>
         <source>ИНСТРУКЦИЯ ПО МЕНТОРPDF</source>
         <translation>MENTORPDF INSTRUCTIONS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="289"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="301"/>
         <source>Меню</source>
         <translation>menu</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="290"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="302"/>
         <source>ОПИСАНИЕ НАСТРОЕК МЕНЮ</source>
         <translation>MENU SETTINGS DESCRIPTION</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="291"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="303"/>
         <source>О приложении</source>
         <translation>about the application</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="292"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="304"/>
         <source>О ПРИЛОЖЕНИИ</source>
         <translation>ABOUT THE APPLICATION</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="293"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="305"/>
         <source>О Qt</source>
         <translation>about Qt</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="294"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="306"/>
         <source>О QT</source>
         <translation>ABOUT QT</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="295"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="307"/>
         <source>Проводник</source>
         <translation>file explorer</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="296"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="308"/>
         <source>ИНСТРУКЦИЯ ПО ПРОВОДНИКУ</source>
         <translation>FILE EXPLORER INSTRUCTIONS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="297"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="309"/>
         <source>Каталог документов</source>
         <translation>documents catalog</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="298"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="310"/>
         <source>ИНСТРУКЦИЯ ПО СОЗДАНИЮ КАТАЛОГА ДОКУМЕНТОВ</source>
         <translation>DOCUMENTS CATALOG CREATION INSTRUCTIONS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="299"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="311"/>
         <source>Журнал</source>
         <translation>journal</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="300"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="312"/>
         <source>ИНСТРУКЦИЯ ПО ЖУРНАЛУ</source>
         <translation>JOURNAL INSTRUCTIONS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="301"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="313"/>
         <source>Анимация</source>
         <translation>animation</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="302"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="314"/>
         <source>ИНСТРУКЦИЯ ПО АНИМАЦИИ</source>
         <translation>ANIMATION INSTRUCTIONS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="374"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="381"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -1985,14 +1985,119 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="383"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="390"/>
+        <source>
+				&lt;html&gt;
+					&lt;body&gt;
+&lt;p&gt;&lt;center&gt;&lt;font color=&quot;black&quot;&gt;.</source>
+        <translation>
+				&lt;html&gt;
+					&lt;body&gt;
+&lt;p&gt;&lt;center&gt;&lt;font color=&quot;black&quot;&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="393"/>
+        <source>.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Приложение: &lt;b&gt;Ментор&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Версия: &lt;b&gt;</source>
+        <translation>.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Application: &lt;b&gt;Mentor&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Version: &lt;b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="400"/>
+        <source>&lt;p&gt;&lt;center&gt;Сайт: </source>
+        <translation>&lt;p&gt;&lt;center&gt;Website: </translation>
+    </message>
+    <message>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="400"/>
+        <source>&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Приложение скомпилированно с &lt;b&gt;Qt версии </source>
+        <translation>&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Compiled with &lt;b&gt;Qt version </translation>
+    </message>
+    <message>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="401"/>
+        <source>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Лицензия: &lt;b&gt;GPLv3&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Git URL: &lt;a href=&quot;https://github.com/DruidCat/qt-working-diagrams&quot;&gt;github.com/DruidCat/qt-working-diagrams&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Адресс электронной почты: &lt;a href=&quot;mailto:druidcat@yandex.ru&quot;&gt;druidcat@yandex.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&amp;copy;2026. Разработчик &lt;b&gt;Синебрюхов Сергей Владимирович&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;b&gt;Хорошая идея может отличаться от плохой всего одним словом: Удобно!&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Здравствуйте! Идея создания приложения пришла мне на работе, когда возникла нехватка рабочего персонала на других участках. И встала острая необходимость иметь под рукой полный набор документации на всё оборудование здесь и сейчас. Мной было принято решение разработать универсальное приложение для смартфона и персонального компьютера, где можно будет создавать каталоги документов и в удобном виде просматривать их. Что позволило сократить адаптацию на новых участках работы и более эффективно выполнять свои должностные обязанности.&lt;/p&gt;
+&lt;p&gt;От разработки и создания данного приложения мной было получено огромное удовольствие. Надеюсь оно вам понравится, и принесёт пользу.&lt;/p&gt;
+&lt;p&gt;Если вам приложение было полезно и вы хотите меня отблагодарить, можете это сделать по QR-коду через СБП.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Видеопрезентация о Менторе: &lt;a href=&quot;https://vkvideo.ru/video88518815_456239822?t=12m27s&quot;&gt;vkvideo.ru/video88518815_456239822&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;font color=&quot;white&quot;&gt;.&lt;img src = &quot;qrc:/images/SberSBP.png&quot;&gt;.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
+					&lt;/body&gt;
+                &lt;/html&gt;</source>
+        <translation>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;License: &lt;b&gt;GPLv3&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Git URL: &lt;a href=&quot;https://github.com/DruidCat/qt-working-diagrams&quot;&gt;github.com/DruidCat/qt-working-diagrams&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Email: &lt;a href=&quot;mailto:druidcat@yandex.ru&quot;&gt;druidcat@yandex.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&amp;copy;2026. Developer &lt;b&gt;Sinebryukhov Sergey Vladimirovich&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;b&gt;A good idea may differ from a bad one by just one word: Convenient!&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Hello! The idea of creating the application came to me at work, when there was a shortage of staff at other sites. There arose an urgent need to have a full set of documentation for all equipment at hand, here and now. I decided to develop a universal application for a smartphone and a personal computer, where one could create documents catalogs and view them in a convenient way. That shortened the adaptation at new work sites and made job duties more effective.&lt;/p&gt;
+&lt;p&gt;Developing and creating this application gave me great pleasure. I hope you like it and it brings you benefit.&lt;/p&gt;
+&lt;p&gt;If the application was useful and you wish to reward me, you can do it by QR code via SBP.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;Video presentation about Mentor: &lt;a href=&quot;https://vkvideo.ru/video88518815_456239822?t=12m27s&quot;&gt;vkvideo.ru/video88518815_456239822&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;&lt;font color=&quot;white&quot;&gt;.&lt;img src = &quot;qrc:/images/SberSBP.png&quot;&gt;.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
+					&lt;/body&gt;
+                &lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="426"/>
+        <source>
+                &lt;html&gt;
+                    &lt;body&gt;
+&lt;p&gt;В Проводнике выбирайте PDF документы, которые хотите добавить или открыть в приложение.&lt;/p&gt;
+&lt;p&gt;Навигация в проводнике возможна в пределах вашей домашней директории. Если документы расположены в другой директории или на другом накопителе, то заранее переместите их в домашнюю директорию.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;ФУНКЦИОНАЛ:&lt;/b&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaNazad.png&quot;&gt; - Вернуться в предыдущую папку.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaZakrit.png&quot;&gt; - Закрыть ваш проводник.&lt;/p&gt;
+&lt;ol&gt;
+&lt;p&gt;или&lt;/p&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaOk.png&quot;&gt; - Выбрать папку.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaNastroiki.png&quot;&gt; - Меню вашего проводника.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaInfo.png&quot;&gt; - Инструкция по проводнику.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;[..]&lt;/b&gt; - Вернуться в предыдущую папку.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;[папка]&lt;/b&gt; - Квадратными скобками обозначаются папки.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;док.pdf&lt;/b&gt; - Документ который можно добавить или открыть в приложение.&lt;/p&gt;
+&lt;/ol&gt;
+                    &lt;/body&gt;
+                &lt;/html&gt;</source>
+        <translation>
+                &lt;html&gt;
+                    &lt;body&gt;
+&lt;p&gt;In the File explorer, select the PDF documents you want to add or open in the application.&lt;/p&gt;
+&lt;p&gt;Navigation in the explorer is limited to your home directory. If the documents are in another directory or on another drive, move them to the home directory first.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;FUNCTIONS:&lt;/b&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaNazad.png&quot;&gt; - Return to the previous folder.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaZakrit.png&quot;&gt; - Close your explorer.&lt;/p&gt;
+&lt;ol&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaOk.png&quot;&gt; - Select a folder.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaNastroiki.png&quot;&gt; - Your explorer menu.&lt;/p&gt;
+&lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaInfo.png&quot;&gt; - Explorer instructions.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;[..]&lt;/b&gt; - Return to the previous folder.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;[folder]&lt;/b&gt; - Folders are marked with square brackets.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;doc.pdf&lt;/b&gt; - A document that can be added or opened in the application.&lt;/p&gt;
+&lt;/ol&gt;
+                    &lt;/body&gt;
+                &lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>
 				&lt;html&gt;
 					&lt;body&gt;
 &lt;p&gt;&lt;center&gt;&lt;font color=&quot;black&quot;&gt;.&lt;img src = &quot;/images/ts-rus-color.svg&quot;&gt;.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Приложение: &lt;b&gt;Ментор&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Версия: &lt;b&gt;</source>
-        <translation>
+        <translation type="vanished">
 				&lt;html&gt;
 					&lt;body&gt;
 &lt;p&gt;&lt;center&gt;&lt;font color=&quot;black&quot;&gt;.&lt;img src = &quot;/images/ts-rus-color.svg&quot;&gt;.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
@@ -2000,17 +2105,17 @@
 &lt;p&gt;&lt;center&gt;Version: &lt;b&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="388"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="395"/>
         <source>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;</source>
         <translation>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="390"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="397"/>
         <source>&lt;p&gt;&lt;center&gt;Код устройства: &lt;a href=&quot;copy&quot;&gt;&lt;b&gt;</source>
         <translation>&lt;p&gt;&lt;center&gt;Device code: &lt;a href=&quot;copy&quot;&gt;&lt;b&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="391"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="398"/>
         <source>&lt;/b&gt;&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;</source>
         <translation>&lt;/b&gt;&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;</translation>
     </message>
@@ -2019,10 +2124,9 @@
         <translation type="vanished">&lt;p&gt;&lt;center&gt;Device code: &lt;b&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="393"/>
         <source>&lt;p&gt;&lt;center&gt;Сайт: &lt;a href=&quot;https://tmk-group.ru&quot;&gt;tmk-group.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Приложение скомпилированно с &lt;b&gt;Qt версии </source>
-        <translation>&lt;p&gt;&lt;center&gt;Website: &lt;a href=&quot;https://tmk-group.ru&quot;&gt;tmk-group.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
+        <translation type="vanished">&lt;p&gt;&lt;center&gt;Website: &lt;a href=&quot;https://tmk-group.ru&quot;&gt;tmk-group.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Compiled with &lt;b&gt;Qt version </translation>
     </message>
     <message>
@@ -2034,7 +2138,6 @@
 &lt;p&gt;&lt;center&gt;Compiled with &lt;b&gt;Qt version </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="394"/>
         <source>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Лицензия: &lt;b&gt;GPLv3&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Git URL: &lt;a href=&quot;https://github.com/DruidCat/qt-working-diagrams&quot;&gt;github.com/DruidCat/qt-working-diagrams&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
@@ -2047,7 +2150,7 @@
 &lt;p&gt;&lt;center&gt;&lt;font color=&quot;white&quot;&gt;.&lt;img src = &quot;qrc:/images/SberSBP.png&quot;&gt;.&lt;/font&gt;&lt;/center&gt;&lt;/p&gt;
 					&lt;/body&gt;
                 &lt;/html&gt;</source>
-        <translation>&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
+        <translation type="vanished">&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;License: &lt;b&gt;GPLv3&lt;/b&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Git URL: &lt;a href=&quot;https://github.com/DruidCat/qt-working-diagrams&quot;&gt;github.com/DruidCat/qt-working-diagrams&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
 &lt;p&gt;&lt;center&gt;Email: &lt;a href=&quot;mailto:druidcat@yandex.ru&quot;&gt;druidcat@yandex.ru&lt;/a&gt;&lt;/center&gt;&lt;/p&gt;
@@ -2139,7 +2242,6 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="416"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2161,7 +2263,7 @@
 &lt;/ol&gt;
                     &lt;/body&gt;
                 &lt;/html&gt;</source>
-        <translation>
+        <translation type="vanished">
                 &lt;html&gt;
                     &lt;body&gt;
 &lt;p&gt;In the File explorer, select the PDF documents you want to add or open in the application.&lt;/p&gt;
@@ -2184,7 +2286,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="440"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="450"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2197,7 +2299,7 @@
 &lt;p&gt;This program uses Qt version </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="464"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="474"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2262,7 +2364,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="499"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="509"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2377,7 +2479,7 @@
 &lt;p&gt;&lt;b&gt;[PgDn]&lt;/b&gt; - Page down.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="556"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="566"/>
         <source>&lt;/ol&gt;
 &lt;p&gt;&lt;b&gt;АНИМАЦИЯ:&lt;/b&gt;&lt;/p&gt;
 &lt;ol&gt;
@@ -2428,7 +2530,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="582"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="592"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;</source>
@@ -2437,7 +2539,7 @@
                     &lt;body&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="586"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="596"/>
         <source>&lt;p&gt;&lt;b&gt;менторPDF&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- [вкл] включен встроенный просмотщик pdf.&lt;/p&gt;
 &lt;p&gt;- [выкл] включен внешний просмотщик pdf.&lt;/p&gt;</source>
@@ -2446,7 +2548,7 @@
 &lt;p&gt;- [off] an external pdf viewer is used.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="589"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="599"/>
         <source>&lt;p&gt;&lt;b&gt;горячие клавиши&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- описание всех горячих клавиш в приложении.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;шрифт&lt;/b&gt;&lt;/p&gt;
@@ -2461,7 +2563,7 @@
 &lt;p&gt;- [large] font size.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="596"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="606"/>
         <source>&lt;p&gt;&lt;b&gt;анимация&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- создание и воспроизведение анимационной заставки для видео роликов.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;журнал&lt;/b&gt;&lt;/p&gt;
@@ -2472,7 +2574,7 @@
 &lt;p&gt;- all messages, warnings and errors from the application are recorded on this page.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="600"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="610"/>
         <source>&lt;p&gt;&lt;b&gt;о приложении&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- краткая информация о приложении и его создатиле.&lt;/p&gt;
 &lt;p&gt;&lt;b&gt;о Qt&lt;/b&gt;&lt;/p&gt;
@@ -2483,7 +2585,7 @@
 &lt;p&gt;- information about the framework the application is written with.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="605"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="615"/>
         <source>&lt;p&gt;&lt;b&gt;редактор&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- [вкл] включен редактор создания каталогов.&lt;/p&gt;
 &lt;p&gt;- [выкл] выключен редактор создания каталогов.&lt;/p&gt;
@@ -2496,7 +2598,7 @@
 &lt;p&gt;- in the folder [</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="609"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="619"/>
         <source>] создаётся каталог со всеми документами из приложения.&lt;/p&gt;
                     &lt;/body&gt;
                 &lt;/html&gt;</source>
@@ -2505,7 +2607,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="614"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="624"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2536,7 +2638,7 @@
 &lt;p&gt;- [</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="627"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="637"/>
         <source>].&lt;/p&gt;
 &lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaInfo.png&quot;&gt; - Инструкция по созданию каталога документов.&lt;/p&gt;
 &lt;p&gt;&lt;img src = &quot;/images/DCButtons/24x24/DCKnopkaNastroiki.png&quot;&gt; - Меню создания каталогов.&lt;/p&gt;
@@ -2567,7 +2669,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="643"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="653"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2634,7 +2736,7 @@
                 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrInstrukciya.qml" line="678"/>
+        <location filename="../qml/DCPages/StrInstrukciya.qml" line="688"/>
         <source>
                 &lt;html&gt;
                     &lt;body&gt;
@@ -2897,37 +2999,37 @@
 <context>
     <name>StrPdf</name>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="259"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="261"/>
         <source>ПУСТОЙ ПОИСКОВЫЙ ЗАПРОС</source>
         <translation>EMPTY SEARCH QUERY</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="272"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="274"/>
         <source>В ЗАПРОСЕ МЕНЕЕ ТРЁХ СИМВОЛОВ</source>
         <translation>QUERY HAS FEWER THAN THREE CHARACTERS</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="300"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="302"/>
         <source>ВВЕДИТЕ ПОИСКОВЫЙ ЗАПРОС</source>
         <translation>ENTER A SEARCH QUERY</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="535"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="538"/>
         <source>ВВЕДИТЕ ПАРОЛЬ ДОКУМЕНТА</source>
         <translation>ENTER THE DOCUMENT PASSWORD</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="536"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="539"/>
         <source>НЕВЕРНЫЙ ПАРОЛЬ ДОКУМЕНТА</source>
         <translation>WRONG DOCUMENT PASSWORD</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="773"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="776"/>
         <source>страница </source>
         <translation>page </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrPdf.qml" line="775"/>
+        <location filename="../qml/DCPages/StrPdf.qml" line="778"/>
         <source>найдено: </source>
         <translation>found: </translation>
     </message>
@@ -2991,12 +3093,12 @@
         <translation>Failed to delete the list: </translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrSpisok.qml" line="393"/>
+        <location filename="../qml/DCPages/StrSpisok.qml" line="394"/>
         <source>Режим редактора выключен.</source>
         <translation>Editor mode is off.</translation>
     </message>
     <message>
-        <location filename="../qml/DCPages/StrSpisok.qml" line="399"/>
+        <location filename="../qml/DCPages/StrSpisok.qml" line="400"/>
         <source>Переименуйте выбранный список.</source>
         <translation>Rename the selected list.</translation>
     </message>
@@ -3081,84 +3183,84 @@
 <context>
     <name>ru.Mentor</name>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="41"/>
+        <location filename="../qml/ru.Mentor.qml" line="42"/>
         <source>Ментор от druidcat@yandex.ru</source>
         <translation>Mentor by druidcat@yandex.ru</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="152"/>
+        <location filename="../qml/ru.Mentor.qml" line="153"/>
         <source>МЕНЮ</source>
         <translation>MENU</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="224"/>
+        <location filename="../qml/ru.Mentor.qml" line="225"/>
         <source>АНИМАЦИЯ</source>
         <translation>ANIMATION</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="261"/>
+        <location filename="../qml/ru.Mentor.qml" line="262"/>
         <source>ЖУРНАЛ</source>
         <translation>JOURNAL</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="333"/>
+        <location filename="../qml/ru.Mentor.qml" line="335"/>
         <source>СОЗДАНИЕ КАТАЛОГА ДОКУМЕНТОВ</source>
         <translation>CREATING A DOCUMENTS CATALOG</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="361"/>
+        <location filename="../qml/ru.Mentor.qml" line="363"/>
         <source>Выберите документ для просмотра.</source>
         <translation>Select a document to view.</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="369"/>
+        <location filename="../qml/ru.Mentor.qml" line="371"/>
         <source>&lt;- Выберите папку сохранения и нажмите Ок.</source>
         <translation>&lt;- Select the save folder and press Ok.</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="519"/>
-        <location filename="../qml/ru.Mentor.qml" line="784"/>
+        <location filename="../qml/ru.Mentor.qml" line="521"/>
+        <location filename="../qml/ru.Mentor.qml" line="786"/>
         <source>Выберите PDF документ для добавления.</source>
         <translation>Select a PDF document to add.</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="623"/>
-        <location filename="../qml/ru.Mentor.qml" line="630"/>
-        <location filename="../qml/ru.Mentor.qml" line="661"/>
-        <location filename="../qml/ru.Mentor.qml" line="726"/>
-        <location filename="../qml/ru.Mentor.qml" line="733"/>
+        <location filename="../qml/ru.Mentor.qml" line="625"/>
+        <location filename="../qml/ru.Mentor.qml" line="632"/>
+        <location filename="../qml/ru.Mentor.qml" line="663"/>
+        <location filename="../qml/ru.Mentor.qml" line="728"/>
+        <location filename="../qml/ru.Mentor.qml" line="735"/>
         <source></source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="629"/>
-        <location filename="../qml/ru.Mentor.qml" line="732"/>
+        <location filename="../qml/ru.Mentor.qml" line="631"/>
+        <location filename="../qml/ru.Mentor.qml" line="734"/>
         <source>В стороннем приложении план: </source>
         <translation>Plan in a third-party application: </translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="632"/>
-        <location filename="../qml/ru.Mentor.qml" line="735"/>
+        <location filename="../qml/ru.Mentor.qml" line="634"/>
+        <location filename="../qml/ru.Mentor.qml" line="737"/>
         <source>Открывается план.</source>
         <translation>Opening the plan.</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="660"/>
+        <location filename="../qml/ru.Mentor.qml" line="662"/>
         <source>В стороннем приложении документ: </source>
         <translation>Document in a third-party application: </translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="663"/>
+        <location filename="../qml/ru.Mentor.qml" line="665"/>
         <source>Открывается документ: </source>
         <translation>Opening document: </translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="694"/>
+        <location filename="../qml/ru.Mentor.qml" line="696"/>
         <source>Для изменения описания нажмите иконку (+).</source>
         <translation>Press the (+) icon to change the description.</translation>
     </message>
     <message>
-        <location filename="../qml/ru.Mentor.qml" line="757"/>
+        <location filename="../qml/ru.Mentor.qml" line="759"/>
         <source>ПЛАН</source>
         <translation>PLAN</translation>
     </message>
