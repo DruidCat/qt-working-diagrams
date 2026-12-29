@@ -7,6 +7,7 @@
 #include <QDebug>
 #include <QElapsedTimer>
 #include <QStandardPaths>
+#include <QSysInfo>//Определение ОС по /etc/os-release (путь данных на Авроре).
 
 #ifdef Q_OS_ANDROID
 #include <QJniObject>
@@ -696,10 +697,20 @@ QString DCAssets::polDataPut(const QString& strImyaKataloga){//Каталог д
 #ifdef Q_OS_ANDROID
     QString strDomPut = QDir::homePath();//На Android это приватный каталог files приложения.
 #else
-    //На Авроре и десктопе — записываемый каталог данных приложения (AppDataLocation).
-    QString strDomPut = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    if(strDomPut.isEmpty())//Запасной вариант, если стандартный путь недоступен.
-        strDomPut = QDir(QDir::homePath()).filePath(".local/share/ru.druidcat.mentor");
+    QString strDomPut;
+    if(QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0){
+        //Аврора: песочница sailjail сохраняет записи только в whitelist-каталогах вида
+        //org/app. AppDataLocation без organizationName даёт ~/.local/share/ru.druidcat.mentor
+        //точечным именем - записи в нём теряются при выходе из приложения (продолжение #810).
+        //Фиксируем тот же whitelist-путь, что у dchelper (dckey.dc) и настроек (#750).
+        strDomPut = QDir(QDir::homePath()).filePath(".local/share/ru.druidcat/mentor");
+    }
+    else {
+        //Десктоп — записываемый каталог данных приложения (AppDataLocation).
+        strDomPut = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        if(strDomPut.isEmpty())//Запасной вариант, если стандартный путь недоступен.
+            strDomPut = QDir(QDir::homePath()).filePath(".local/share/ru.druidcat.mentor");
+    }
 #endif
     QDir odrPut(strDomPut);
     if(!odrPut.mkpath(strImyaKataloga))
