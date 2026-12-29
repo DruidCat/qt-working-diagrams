@@ -115,7 +115,7 @@ DCCppQml::DCCppQml(QObject* proditel) : QObject{proditel},
                                         m_untShrift(1),
                                         m_strKatalogPut(""),
                                         m_untSidebarWidth(0),
-                                        m_untInstrukciyaWidth(0),
+                                        m_rlInstrukciyaShirina(0.3),
                                         m_untNastroikiMaxLength(33),
 
 										m_strTitul(""),
@@ -346,7 +346,7 @@ void DCCppQml::ustReestr(){//Запись настроек программы
     m_pSttReestr->setValue("/katalog_put", QDir::toNativeSeparators(m_strKatalogPut));//Путь каталога
     //Запись ширины боковой панели DCPdfSidebar.qml.
     m_pSttReestr->setValue("/shirina_sidebar", m_untSidebarWidth);
-    m_pSttReestr->setValue("/shirina_instrukciya", m_untInstrukciyaWidth);//Ширина панели StrInstrukciya
+    m_pSttReestr->setValue("/shirina_instrukciya", m_rlInstrukciyaShirina);//Коэф.ширины панели StrInstrukciya
     m_pSttReestr->setValue("/yazik", m_strYazik);//язык интерфейса.
     m_pSttReestr->endGroup();//Закрываем группу /Настройки
 }
@@ -370,7 +370,12 @@ void DCCppQml::polReestr(){//Чтение настроек программы
     m_strKatalogPut = m_pSttReestr->value("/katalog_put", QDir::toNativeSeparators(m_strDomPut)).toString();
     //Ширина DCPdfSidebar,по умолчанию330.
     m_untSidebarWidth = m_pSttReestr->value("/shirina_sidebar", 330).toUInt();
-    m_untInstrukciyaWidth = m_pSttReestr->value("/shirina_instrukciya", 330).toUInt();//Ширина по умолчанию330
+    m_rlInstrukciyaShirina = m_pSttReestr->value("/shirina_instrukciya", 0.3).toDouble();
+    //Проверка прочитанного: старое приложение писало пиксели (например 330).
+    if(m_rlInstrukciyaShirina > 0.5){//Если значение больше положенного максимума, то...
+        m_rlInstrukciyaShirina = 0.5;//Ограничиваем максимумом боковой панели.
+        m_pSttReestr->setValue("/shirina_instrukciya", m_rlInstrukciyaShirina);//Пишем 0.5 в реестр.
+    }
     //Язык интерфейса. При первом запуске (ключа нет) определяем по системной
     //локали и сразу записываем в реестр: ru - если локаль русская, иначе en.
     m_strYazik = m_pSttReestr->value("/yazik", QString()).toString().toLower();//Читаем язык интерфейса.
@@ -524,15 +529,14 @@ void DCCppQml::setUntSidebarWidth(const uint &untSidebarWidth){//Изменяе�
         }
     }
 }
-void DCCppQml::setUntInstrukciyaWidth(const uint &untInstrukciyaWidth){//Изменяем размер боковой панели.
+void DCCppQml::setRlInstrukciyaShirina(const double &rlInstrukciyaShirina){//Изменяем коэф. ширины панели.
  //////////////////////////////////////////////////////////////////////////
 //---И З М Е Н Я Е М   Ш И Р И Н У   П А Н Е Л И   И Н С Т Р У К Ц И Й---//
 ///////////////////////////////////////////////////////////////////////////
-    if(untInstrukciyaWidth >= 220){//Если значение больше или равно минимальному размеру боковой панели, то...
-        if (untInstrukciyaWidth != m_untInstrukciyaWidth){//Если не равны значения, то...
-            m_untInstrukciyaWidth = untInstrukciyaWidth;//Приравниваем.
-            emit untInstrukciyaWidthChanged();//Излучаем сигнал об изменении аргумента.
-        }
+    double rlNovi = qBound(0.2, rlInstrukciyaShirina, 0.5);//Кламп коэффициента в 0.2-0.5.
+    if (rlNovi != m_rlInstrukciyaShirina){//Если не равны значения, то...
+        m_rlInstrukciyaShirina = rlNovi;//Приравниваем.
+        emit rlInstrukciyaShirinaChanged();//Излучаем сигнал об изменении аргумента.
     }
 }
 QString DCCppQml::strTitul(){//Получить имя Титула.

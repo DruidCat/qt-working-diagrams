@@ -61,10 +61,10 @@ class DCCppQml : public QObject {
                     READ untSidebarWidth
                     WRITE setUntSidebarWidth
                     NOTIFY untSidebarWidthChanged FINAL)
-    Q_PROPERTY(uint	untInstrukciyaWidth
-                    READ untInstrukciyaWidth
-                    WRITE setUntInstrukciyaWidth
-                    NOTIFY untInstrukciyaWidthChanged FINAL)
+    Q_PROPERTY(double	rlInstrukciyaShirina
+                    READ rlInstrukciyaShirina
+                    WRITE setRlInstrukciyaShirina
+                    NOTIFY rlInstrukciyaShirinaChanged FINAL)
     Q_PROPERTY(uint untNastroikiMaxLength
                     READ untNastroikiMaxLength
                     NOTIFY untNastroikiMaxLengthChanged FINAL)
@@ -220,8 +220,8 @@ public:
     void		setStrKatalogPut(const QString& strKatalogPut);//Изменяем путь сохранения каталога.
     uint 		untSidebarWidth() const { return m_untSidebarWidth; }//Возвращаем размер боковой панели.
     void		setUntSidebarWidth(const uint& untSidebarWidth);//Изменяем размер боковой панели.
-    uint 		untInstrukciyaWidth() const { return m_untInstrukciyaWidth; }//Возвращаем размер боковой панел
-    void		setUntInstrukciyaWidth(const uint& untInstrukciyaWidth);//Изменяем размер боковой панели.
+    double 		rlInstrukciyaShirina() const { return m_rlInstrukciyaShirina; }//Коэф.ширины панели инстр.
+    void		setRlInstrukciyaShirina(const double& rlInstrukciyaShirina);//Изменяем коэф. ширины.
     uint 		untNastroikiMaxLength() const { return m_untNastroikiMaxLength; }//Макс длина строки текста
     QString 	polStrYazik() const { return m_strYazik; }//Возвращаем язык интерфейса ("ru"/"en").
     void 		ustStrYazik(const QString& strYazik);//Выставляем язык интерфейса, пишем в реестр.
@@ -327,7 +327,7 @@ signals:
     void untShriftChanged();//Сигнал о том, что размер шрифта поменялся.
     void strKatalogPutChanged();//Сигнал о том, что путь размещения каталога изменён.
     void untSidebarWidthChanged();//Сигнал о том, что ширина боковой панели поменялась.
-    void untInstrukciyaWidthChanged();//Сигнал о том, что ширина боковой панели инструкции поменялась.
+    void rlInstrukciyaShirinaChanged();//Сигнал о том, что коэф. ширины панели инструкции поменялся.
     void untNastroikiMaxLengthChanged();//Сигнал о том, что максимальная длина текста изменилась.
     void strYazikChanged();//Сигнал о том, что язык интерфейса изменился.
 
@@ -396,7 +396,7 @@ private:
     uint 	m_untShrift;//Размер шрифта 0-маленький, 1-средний, 2-большой.
     QString m_strKatalogPut;//Путь сохранения каталога документов.
     uint 	m_untSidebarWidth;//Ширина боковой панели DCPdfSidebar.qml
-    uint 	m_untInstrukciyaWidth;//Ширина боковой панели StrInstrukciya.qml
+    double 	m_rlInstrukciyaShirina;//Коэф.от ширины окна: ширина панели StrInstrukciya.qml (0.2-0.5)
     uint	m_untNastroikiMaxLength;//Максимальная длина строки текста в Свойстве Q_PROPERTY
     QString m_strYazik;//язык интерфейса ("ru"/"en") из реестра /Nastroiki/yazik.
 

@@ -51,6 +51,10 @@ Item {
 	onStrInstrukciyaChanged: {//Если переменная поменялась, то...
         fnInstrukciya(root.strInstrukciya)//Функция загружающая заголовок и инструкцию по ключу.
     }
+	onWidthChanged : {//Если родительская ширина экрана меняется, то ...
+		if(!root.isMobile)//Пересчитываем ширину панели пропорционально (не на мобиле).
+			drwSidebar.sidebarWidth = root.width * cppqml.rlInstrukciyaShirina
+	}
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if (event.key === Qt.Key_B){//Если нажата клавиша В, то...
@@ -137,12 +141,12 @@ Item {
     Drawer {
         id: drwSidebar
         //Свойства
-        property int minSidebarWidth: 200//Минимум ширины боковой панели
-        property int maxSidebarWidth: root.width * 0.8//Максимум ширины боковой панели
-		property int userWidth: cppqml.untInstrukciyaWidth//Выбор пользователя.
+        property int minSidebarWidth: root.width * 0.2//Минимум ширины боковой панели
+        property int maxSidebarWidth: root.width * 0.5//Максимум ширины боковой панели
+		property int sidebarWidth: root.isMobile//Если мобила,ширина на весь экран,если нет,то данные из Реест
+        								? (parent ? parent.width : 0)
+        								: Math.max(minSidebarWidth, root.width * cppqml.rlInstrukciyaShirina)
 		property bool blSwipe: true//Свайп разрешён снаружи (fnInteractiveSidebar).
-		readonly property int sidebarWidth: isMobile ? (parent ? parent.width : 0)
-        									: Math.max(minSidebarWidth, Math.min(maxSidebarWidth, userWidth))
         //Настройки
         edge: Qt.RightEdge
         modal: false
@@ -342,14 +346,18 @@ Item {
 				}
 				onPositionChanged: (mouse) => {//Если позиция меняется, то...
 					if(!isDrag) return//Если не перетаскиваем ручку, выходим
-					drwSidebar.userWidth = Math.round(startW - mapToItem(null, mouse.x, 0).x + startGX)//Кламп
+					let ltWidth = Math.round(startW - mapToItem(null, mouse.x, 0).x + startGX)//Новый размер.
+					//Кламп нового размера в диапазон min/max ширины боковой панели.
+					ltWidth = Math.max(drwSidebar.minSidebarWidth, Math.min(drwSidebar.maxSidebarWidth, ltWidth))
+					drwSidebar.sidebarWidth = ltWidth//Изменяем ширину боковой панели на новую ширину.
 				}
 				onReleased: fnEnd()//Если отпустили кнопку мышки
 				onCanceled: fnEnd()
 				function fnEnd(){
 					if(!isDrag) return//На мобильном в реестр не пишем.
 					isDrag = false//При отпускании мыши Окончание перетаскивания
-					cppqml.untInstrukciyaWidth = drwSidebar.sidebarWidth//Записываем ширину боковой панели.
+					//Записываем в реестр коэффициент от ширины окна (0.2-0.5).
+					cppqml.rlInstrukciyaShirina = drwSidebar.sidebarWidth / root.width
 				}
             }
         }
