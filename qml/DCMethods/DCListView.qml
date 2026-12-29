@@ -162,6 +162,13 @@ Item {
                     text: modelData.imya//Добавляем данные модели в текст.
                     font.pixelSize: rctZona.height - root.ntCoff
                 }
+                //Порог активации перетаскивания по умолчанию (фиксируется в onCompleted)
+                property real ntDragPorogUmolch
+                //На тач-устройстве быстрый свайп = прокрутка списка: Flickable
+                //перехватывал жест до активации DragHandler, поэтому у верхнего
+                //элемента перетаскивание не начиналось (#802). После удержания
+                //пальца без движения (longPressed) порог понижаем - жест за элементом.
+                //Мышь не затронута (ветвление по типу устройства).
                 DragHandler {//Перетаскивание
                     id: drhDrag
                     //Настройки
@@ -200,12 +207,18 @@ Item {
 
                             vrListView.dragFromIndex = -1//Обнуляем на значение по умолчанию.
                             vrListView.interactive = true//Разрешаем Flickable листания lvsZona
+                            dragThreshold = rctZona.ntDragPorogUmolch//Сброс порога на след. жест
                         }
                     }
                 }
                 TapHandler {//Клик + временная блокировка прокрутки
                     id: tphItem
                     enabled: root.enabled
+                    onLongPressed: {//Тач: после удержания без движения открываем drag (#802)
+                        if (root.isSort && index >= root.ntSortFixed &&
+                            (point.device.type & 0x02/*PointerDevice::TouchDevices*/))
+                            drhDrag.dragThreshold = 1//Жест после удержания - за элементом
+                    }
                     onActiveChanged: {//Если Активность тапа изменилась, то...
                         var vrListView = rctZona.ListView.view//Это lsvZona
                         if (!vrListView) return//Если зона не создана, выходим.Чтоб не залезть в чужую область
@@ -214,6 +227,8 @@ Item {
                                 vrListView.interactive = false//Отключаем flickable листания lsvZona
                         }
                         else {//Если Тап не активен, то...
+                            //Порог активации перетаскивания возвращаем по умолчанию
+                            drhDrag.dragThreshold = rctZona.ntDragPorogUmolch
                             if (!drhDrag.active)//Если не происходит перемещения элемента, то...
                                 vrListView.interactive = true//Включем flickable листания lvsZona
                         }
@@ -229,6 +244,7 @@ Item {
                 }
                 Component.onCompleted:{//Когда текст отрисовался, нужно выставить размер шрифта.
 					if (!txtText || !rctZona) return;//Если объект уничтожен, просто выходим
+                    ntDragPorogUmolch = drhDrag.dragThreshold//Фиксируем порог по умолчанию
 					if (rctZona.height <= 0) return; // Защита от отрицательного или нулевого размера
                     if(rctZona.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize; ltShag<rctZona.height-root.ntCoff; ltShag++){
