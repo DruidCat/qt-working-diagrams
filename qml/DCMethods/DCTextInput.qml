@@ -152,6 +152,12 @@ Item {
                 }
                 else{
                     if((event.key === 16777220)||(event.key === 16777221)){//Код 16777220 и 16777221 - Enter
+                        //Preedit-буфер клавиатуры коммитим в поле до сигнала Enter (#805).
+                        if (txnTextInput.preeditText) {
+                            var pos = txnTextInput.cursorPosition
+                            txnTextInput.insert(pos, pos, txnTextInput.preeditText)
+                            Qt.inputMethod.reset()
+                        }
                         root.clickedEnter();//Излучаем сигнал о том, что нажат Enter.
                         event.accepted = true;//Enter не использовался в качестве сочетания клавишь с другими клав
                     }
