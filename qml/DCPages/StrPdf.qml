@@ -405,7 +405,7 @@ Item {
             anchors.topMargin: root.ntCoff/4; anchors.bottomMargin: root.ntCoff/4
             DCTextInput {
 				id: txnZagolovok
-                blAvtoFokusNaMob: true//Явный ввод: на мобильном фокус и клавиатура сразу.
+                mobileFocus: true//Явный ввод: на мобильном фокус и клавиатура сразу.
                 ntWidth: root.ntWidth; ntCoff: root.ntCoff
 				anchors.fill: tmTextInput
                 visible: false; radius: root.ntCoff/2
