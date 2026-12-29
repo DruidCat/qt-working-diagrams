@@ -220,7 +220,8 @@ Item {
                 }
                 DCKnopkaOriginal {
                     id: knopkaMentorPDF
-                    visible: root.isAdmin ? true : false;//Показать/не показать в зависимости от Админа.
+                    //В мобильной платформе пункт скрыт, просмотрщик всегда включён (#816).
+                    visible: (root.isAdmin && !root.isMobile) ? true : false;
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: rctZona.top
                     anchors.left: rctZona.left; anchors.right: rctZona.right
@@ -236,6 +237,11 @@ Item {
                     }
                     onPressedChanged: {//Если изменилось состояние Нажать, то...
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
+                    }
+                    Component.onCompleted:{//Когда отрисуется Кнопка, то...
+                        if(root.isMobile){//Если мобильная платформа, то...
+                            flcZona.kolichestvoKnopok -= 1;//Удаляем -1 кнопку идущую на менторPDF.
+                        }
                     }
                 }
                 DCKnopkaOriginal {
@@ -268,8 +274,8 @@ Item {
                     id: knopkaShrift
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: {
-                        if(root.isMobile)//Если мобильная платформа, то...
-                            return knopkaMentorPDF.bottom
+                        if(root.isMobile)//Мобильная: менторPDF скрыт (#816), кнопка идёт первой.
+                            return rctZona.top
                         else//Если не мобильная платформа, то...
                             return knopkaHotKey.bottom
                     }

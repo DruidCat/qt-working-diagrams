@@ -360,6 +360,11 @@ void DCCppQml::polReestr(){//Чтение настроек программы
     m_untY = m_pSttReestr->value("/y_okna", 0).toUInt();//Читаем Y координату окна, по умолчанию 0
     m_untX = m_pSttReestr->value("/x_okna", 0).toUInt();//Читаем X координату окна, по умолчанию 0
     m_blPdfMentor = m_pSttReestr->value("/pdf_mentor", true).toBool();//Просмотрщик документов, по умол 1
+#ifdef Q_OS_ANDROID
+    m_blPdfMentor = true;//На Android собственный просмотрщик PDF всегда включён (#816).
+#endif
+    if (QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0)
+        m_blPdfMentor = true;//На Авроре собственный просмотрщик PDF всегда включён (#816).
     m_blAppRedaktor = m_pSttReestr->value("/app_redaktor", true).toBool();//Читаем флаг редактора, по умол 1
     m_untShrift = m_pSttReestr->value("/shrift", 1).toUInt();//Читаем шрифт, по умол 1-средний
     m_strKatalogPut = m_pSttReestr->value("/katalog_put", QDir::toNativeSeparators(m_strDomPut)).toString();
