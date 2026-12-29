@@ -26,6 +26,8 @@ Item {
     property bool isVidelit: false//true - режим выделения текства в pdf
     property bool isOpenedSidebar: false//true - открыта боковая панель
     property bool nichegoNet: false//true - поиск закончен и совпадений ноль (сигнал из C++)
+    property bool isMobile: false//true - мобильная платформа (#800: на ней кнопка
+    //Выделения не нужна, прокрутку pdf на мобилке обрабатывает Qt по умолчанию).
     //Настройки
     focus: true
     //Сигналы.

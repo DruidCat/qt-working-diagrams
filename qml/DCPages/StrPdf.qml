@@ -464,6 +464,7 @@ Item {
             //Свойства
             sumPoisk: pdfLoader.item ? pdfLoader.item.searchCount : 0
             nichegoNet: cppqml.pdfPoisk.netSovpadenij//Из C++: поиск закончен, совпадений 0.
+            isMobile: root.isMobile//На мобилке кнопка Выделения в поиске прячется (#800).
             //Настройки
             anchors.top: tmZagolovok.top; anchors.bottom: tmZagolovok.bottom
             anchors.left: tmZagolovok.left; anchors.right: tmZagolovok.right
