@@ -239,9 +239,8 @@ Item {
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
                     }
                     Component.onCompleted:{//Когда отрисуется Кнопка, то...
-                        if(root.isMobile){//Если мобильная платформа, то...
-                            flcZona.kolichestvoKnopok -= 1;//Удаляем -1 кнопку идущую на менторPDF.
-                        }
+                        if(!visible)//Мобильная платформа или режим Работника (#816).
+                            flcZona.kolichestvoKnopok -= 1;//Не учитываем её в высоте листания.
                     }
                 }
                 DCKnopkaOriginal {
@@ -264,10 +263,10 @@ Item {
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка,то
                     }
                     Component.onCompleted:{//Когда отрисуется Кнопка, то...
-                        if(root.isMobile){//Если мобильная платформа, то...
-                            flcZona.kolichestvoKnopok -= 1;//Удаляем -1 кнопку идущую на Горячие клавиши.
-                            visible = false;//В мобильной платформе делаем эту кнопку невидимой.
-                        }
+                        if(root.isMobile)//В мобильной платформе делаем эту кнопку невидимой.
+                            visible = false;
+                        if(!visible)//Не учитываем невидимую кнопку в высоте листания.
+                            flcZona.kolichestvoKnopok -= 1;
                     }
                 }
                 DCKnopkaOriginal {
@@ -334,6 +333,9 @@ Item {
                     onPressedChanged: {//Если изменилось состояние Нажать, то...
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка 
                     }
+                    Component.onCompleted: {//Режим Работника: кнопка невидима (#820).
+                        if(!visible) flcZona.kolichestvoKnopok -= 1;//Не учитываем в высоте листания.
+                    }
                 }
                 DCKnopkaOriginal {
                     id: knopkaJurnal
@@ -354,6 +356,9 @@ Item {
                     }
                     onPressedChanged: {//Если изменилось состояние Нажать, то...
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
+                    }
+                    Component.onCompleted: {//Режим Работника: кнопка невидима (#820).
+                        if(!visible) flcZona.kolichestvoKnopok -= 1;//Не учитываем в высоте листания.
                     }
                 }
                 DCKnopkaOriginal {
@@ -397,8 +402,9 @@ Item {
                     }
                 }
                 DCKnopkaOriginal {
-                    id: knopkaRedaktor
-                    visible: root.isAdmin ? true : false//Показываем/не показываем в зависимости от Админа.
+                    id: knopkaKatalog
+                    //В режиме Работника кнопка недоступна и невидима (#820).
+                    visible: root.isAdmin && !root.isMobile ? true : false
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: knopkaQt.bottom
                     anchors.left: rctZona.left; anchors.right: rctZona.right
@@ -406,39 +412,10 @@ Item {
                     anchors.leftMargin: scbScrollbar.width; anchors.rightMargin: scbScrollbar.width
                     clrTexta: root.clrTexta
                     clrKnopki: (tmZona.currentIndex === 7) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
-                    text: root.appRedaktor ? qsTr("редактор: вкл") : qsTr("редактор: выкл")
-                    opacityKnopki: 0.8
-                    function fnPress(){//Функция обработчик нажатия на кнопку, ДОЛЖНА БЫТЬ В КАЖДОЙ КНОПКЕ!!!
-                        tmZona.currentIndex = 7;//При нажатии или клике присваеваем идекс активной кнопки.
-                        root.appRedaktor  = !root.appRedaktor//Инверсируем флаг.
-                    }
-                    onPressedChanged: {//Если изменилось состояние Нажать, то...
-                        if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
-                    }
-                }
-                DCKnopkaOriginal {
-                    id: knopkaKatalog
-                    visible: {
-                        if(root.isAdmin){//Если Администратор, то...
-                            if(root.isMobile)//Мобильное устройство
-                                return false;//невидимая кнопка.
-                            else//Если это ПК, то...
-                                root.appRedaktor ? true : false;//Показываем/Не_показываем кнопку из-за Редактора.
-                        }
-                        else//Если рабочий, то...
-                            return false;
-                    }
-                    ntHeight: root.ntWidth; ntCoff: root.ntCoff
-                    anchors.top: knopkaRedaktor.bottom
-                    anchors.left: rctZona.left; anchors.right: rctZona.right
-                    anchors.topMargin: root.ntWidth
-                    anchors.leftMargin: scbScrollbar.width; anchors.rightMargin: scbScrollbar.width
-                    clrTexta: root.clrTexta
-                    clrKnopki: (tmZona.currentIndex === 8) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
                     text: qsTr("создание каталога документов")
                     opacityKnopki: 0.8
                     function fnPress(){//Функция обработчик нажатия на кнопку, ДОЛЖНА БЫТЬ В КАЖДОЙ КНОПКЕ!!!
-                        tmZona.currentIndex = 8;//При нажатии или клике присваеваем идекс активной кнопки.
+                        tmZona.currentIndex = 7;//При нажатии или клике присваеваем идекс активной кнопки.
                         fnClickedEscape()//Закрываем выбор шрифта и меню открытое.
                         root.clickedKatalog();//Открываем страницу создания каталога документов.
                     }
@@ -446,24 +423,19 @@ Item {
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
                     }
                     Component.onCompleted: {
-						if(root.isMobile)//Мобильное устройство
-                            flcZona.kolichestvoKnopok -= 1;//Удаляем -1 кнопку идущую на Создание каталога.
-					}
+                        if(!visible)//Кнопка невидима (Работник или мобилка)
+                            flcZona.kolichestvoKnopok -= 1;//Не учитываем её в высоте листания.
+                    }
                 }
                 DCKnopkaOriginal {
                     id: knopkaYazik
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
-                    anchors.top: {
-						if(root.isAdmin)
-							return knopkaKatalog.bottom
-						else
-							return knopkaQt.bottom
-                    }
+                    anchors.top: knopkaKatalog.visible ? knopkaKatalog.bottom : knopkaQt.bottom
                     anchors.left: rctZona.left; anchors.right: rctZona.right
                     anchors.topMargin: root.ntWidth
                     anchors.leftMargin: scbScrollbar.width; anchors.rightMargin: scbScrollbar.width
                     clrTexta: root.clrTexta
-                    clrKnopki: (tmZona.currentIndex === 9) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
+                    clrKnopki: (tmZona.currentIndex === 8) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
                     text: {
                         let ltYazik = qsTr("язык ");//
 						if(root.strYazik === "ru")
@@ -482,7 +454,7 @@ Item {
                     }
                     opacityKnopki: 0.8
                     function fnPress(){//Функция обработчик нажатия на кнопку, ДОЛЖНА БЫТЬ В КАЖДОЙ КНОПКЕ!!!
-                        tmZona.currentIndex = 9;//При нажатии или клике присваеваем идекс активной кнопки.
+                        tmZona.currentIndex = 8;//При нажатии или клике присваеваем идекс активной кнопки.
                         if(pvYazik.visible){//Если видимый виджет, то...
                             pvYazik.visible = false//Делаем невидимым виджет
                         }
