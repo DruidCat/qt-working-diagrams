@@ -69,45 +69,61 @@ Item{
         border.width: width/8/4
         radius: width/4
 
-		//Стрелка «вперёд»: штрихи-капсулы и заострённый наконечник по методу
-		//DCKnopkaVihod из dchelper (сетка 8x8, окончания штрихов скруглены). (#811)
-		property real ntEdinitsa: width/8
-		property color clrShtrih: root.enabled
-			? (tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker)
-			   : clrKnopki)
-			: Qt.darker(clrKnopki, root.minDarker)
-		Rectangle {//Стержень стрелки: горизонтальная капсула по центру поля.
-			id: rctStrelkaSterzhen
-			width: rctKnopkaVpered.ntEdinitsa*4
-			height: rctKnopkaVpered.ntEdinitsa
-			x: rctKnopkaVpered.ntEdinitsa*2
-			y: (rctKnopkaVpered.height - height)/2
-			color: rctKnopkaVpered.clrShtrih
-			radius: height/2
+		Rectangle {
+			id: rctStrelkaVerh
+			visible: true
+			width: rctKnopkaVpered.width/4
+			height: width
+			anchors.top: rctKnopkaVpered.top
+			anchors.left: rctKnopkaVpered.left
+			anchors.leftMargin: rctKnopkaVpered.width/8*2
+			anchors.topMargin: rctKnopkaVpered.width/8
+
+            color: {
+                if(root.enabled)//Если активирована кнопка, то...
+                    tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                else//Если деактивирована кнопка, то...
+                    Qt.darker(clrKnopki, root.minDarker)
+            }
+            radius: rctKnopkaVpered.width/4
 		}
-		Canvas {//Наконечник: залитый треугольник с остриём вправо.
-			id: cvStrelkaNakonechnik
-			anchors.fill: rctKnopkaVpered
-			antialiasing: true
-			onPaint: {
-				const ctx = getContext("2d");
-				ctx.reset();
-				const ntEd = rctKnopkaVpered.ntEdinitsa;
-				const ntSer = rctKnopkaVpered.height/2;
-				ctx.fillStyle = rctKnopkaVpered.clrShtrih;
-				ctx.beginPath();
-				ctx.moveTo(ntEd*6.9, ntSer);
-				ctx.lineTo(ntEd*4.6, ntSer - ntEd*1.7);
-				ctx.lineTo(ntEd*4.6, ntSer + ntEd*1.7);
-				ctx.closePath();
-				ctx.fill();
-			}
-			Connections {
-				target: rctKnopkaVpered
-				function onClrShtrihChanged() {
-					cvStrelkaNakonechnik.requestPaint()//Перекрашиваем наконечник.
-				}
-			}
+
+		Rectangle {
+			id: rctStrelkaNiz
+			width: rctKnopkaVpered.width/4
+			height: width
+			anchors.bottom: rctKnopkaVpered.bottom
+			anchors.left: rctKnopkaVpered.left
+			anchors.leftMargin: rctKnopkaVpered.width/8*2
+			anchors.bottomMargin: rctKnopkaVpered.width/8
+
+            color: {
+                if(root.enabled)//Если активирована кнопка, то...
+                    tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                else//Если деактивирована кнопка, то...
+                    Qt.darker(clrKnopki, root.minDarker)
+            }
+            radius: rctKnopkaVpered.width/4
 		}
-	}
+
+		Rectangle {
+			id: rctStrelkaCentor
+			width: rctKnopkaVpered.width/4
+			height: width
+			anchors.left: rctKnopkaVpered.horizontalCenter
+			anchors.top: rctKnopkaVpered.top
+			anchors.topMargin: rctKnopkaVpered.width/8*3
+
+            color: {
+                if(root.enabled)//Если активирована кнопка, то...
+                    tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                else//Если деактивирована кнопка, то...
+                    Qt.darker(clrKnopki, root.minDarker)
+            }
+            radius: rctKnopkaVpered.width/4
+		} 
+	}	
 }
