@@ -47,6 +47,7 @@ Item {
 	signal clickedDannie(var strDannie);//Сигнал когда нажат один из элементов Данных.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
     signal signalZagolovok (var strZagolovok);//Сигнал излучающий имя каталога в Проводнике.
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
     //Функции
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
@@ -305,10 +306,13 @@ Item {
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
 				radius: root.ntCoff/2
 				textInput.font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
-                textInput.inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
+                //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
+                //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
+                textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
                     if(txnZagolovok.visible){//Если DCTextInput видимый, то...
                         knopkaNazad.visible = false;//Кнопка назад Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.
@@ -357,7 +361,7 @@ Item {
 				anchors.fill: rctZona
                 clrTexta: root.clrFaila; clrFona: root.clrMenuFon
                 model: JSZona.fnDannieJSON()
-                ntSortFixed: cppqml.blSpisokPervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
+                ntSortFixed: cppqml.blDanniePervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
                 //Функции
                 onSignalSort: function(jsonDannie) {//Если произошла сортировка, то...
                     //jsonDannie — это QVariantList из QVariantMap'ов ({kod, nomer}) сторона C++

@@ -38,6 +38,7 @@ Item {
     //Сигналы.
 	signal clickedNazad();//Сигнал нажатия кнопки Назад
     signal clickedInfo();//Сигнал нажатия кнопки Информация
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
     //Функции.
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
 		if (event.modifiers & Qt.ControlModifier && event.modifiers & Qt.ShiftModifier){//Если "Ctrl + Shift"
@@ -414,6 +415,7 @@ Item {
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
                     if(txnZagolovok.visible){//Если DCTextInput видимый, то...
                         knopkaNazad.visible = false;//Кнопка назад Невидимая.
                         knopkaVidelit.visible = false;//Делаем невидимым кнопку Выделить текст.
@@ -471,7 +473,9 @@ Item {
             anchors.left: tmZagolovok.left; anchors.right: tmZagolovok.right
             ntWidth: root.ntWidth; ntCoff: root.ntCoff
 			visible: false//Невидимый виджет.
-            clrFona: root.clrFona; clrTexta: root.clrPoisk; clrKnopki: root.clrPoisk; clrBorder: root.clrTexta
+			onVisibleChanged://Поиск тоже прячет надпись Заголовка (#791).
+			    root.signalTextZagolovok(!(pskPoisk.visible || txnZagolovok.visible));
+			clrFona: root.clrFona; clrTexta: root.clrPoisk; clrKnopki: root.clrPoisk; clrBorder: root.clrTexta
             tapKnopkaZakrit: 1.3; tapKnopkaVniz: 1.3; tapKnopkaVverh: 1.3
             onClickedNext: fnClickedPoiskNext()//Функция следующего номера поиска
             onClickedPrevious: fnClickedPoiskPrevious()//Функция предыдущего номера поиска

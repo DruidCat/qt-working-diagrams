@@ -40,6 +40,7 @@ Item {
     signal clickedNazad();//Сигнал нажатия кнопки Назад
     signal clickedInfo();//Сигнал  нажатия кнопки Инструкция.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
     //Функции. 
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
 		if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
@@ -333,6 +334,7 @@ Item {
                 //textInput.inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
                     if(visible){//Если DCTextInput видим, то...
                         knopkaNazad.visible = false;//Кнопка Назад Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.

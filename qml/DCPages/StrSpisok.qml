@@ -45,6 +45,7 @@ Item {
 	signal clickedSpisok(var strSpisok);//Сигнал когда нажат один из элементов Списка.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
     signal signalZagolovok(var strZagolovok);//Сигнал, когда передаём новую надпись в Заголовок.
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
     //Функции. 
 	Component.onCompleted: {//Когда страница загрузится...
 		Qt.callLater(function () {//Делаем паузу на такт, иначе не сработает фокус.
@@ -329,10 +330,13 @@ Item {
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
 				radius: root.ntCoff/2
 				textInput.font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
-                textInput.inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
+                //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
+                //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
+                textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
                     if(txnZagolovok.visible){//Если DCTextInput видим, то...
                         knopkaMenu.visible = false;//Кнопка Меню Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.

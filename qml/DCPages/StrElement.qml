@@ -43,6 +43,7 @@ Item {
 	signal clickedInfo();//Сигнал нажатия кнопки Информация
 	signal clickedElement(var strElement);//Сигнал когда нажат один из Элементов.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
     //Функции.
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
@@ -302,10 +303,13 @@ Item {
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
 				radius: root.ntCoff/2
 				textInput.font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
-                textInput.inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
+                //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
+                //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
+                textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
                     if(txnZagolovok.visible){//Если DCTextInput видимый, то...
                         knopkaNazad.visible = false;//Кнопка назад Невидимая.
                         knopkaInfo.visible = false;//Конопка Информации Невидимая.
@@ -353,7 +357,7 @@ Item {
 				anchors.fill: rctZona
 				clrTexta: root.clrTexta; clrFona: root.clrMenuFon
                 model: JSZona.fnElementJSON()
-                ntSortFixed: cppqml.blSpisokPervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
+                ntSortFixed: cppqml.blElementPervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
                 //Функции
                 onSignalSort: function(jsonElement) {//Если произошла сортировка, то...
                     //jsonElement — это QVariantList из QVariantMap'ов ({kod, nomer})сторона C++

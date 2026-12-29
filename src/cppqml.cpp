@@ -637,7 +637,11 @@ QString DCCppQml::strSpisokDB() {//Возвратить JSON строку Спи
 //---П О Л У Ч И Т Ь   J S O N   С П И С К А---//
 /////////////////////////////////////////////////
     m_strSpisokDB = m_pDataSpisok->polSpisokJSON();//Считываем строку JSON, приравниваем её к переменной.
-    m_blSpisokPervi = m_pDataSpisok->polSpisokPervi();//Первый в списке или нет? Строчка обязательна тут.
+    bool blPerviNovi = m_pDataSpisok->polSpisokPervi();//Первый в списке или нет? Строчка обязательна тут.
+    if (blPerviNovi != m_blSpisokPervi){//Флаг изменился, например создали первый элемент списка.
+        m_blSpisokPervi = blPerviNovi;//Приравниваем новый флаг.
+        emit blSpisokPerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+    }
     return m_strSpisokDB;//И только после этого возвращаем её, это важно.
 }
 void DCCppQml::setStrSpisokDB(const QString& strSpisokNovi) {//Запись элемента Списка в БД.
@@ -775,7 +779,11 @@ QString DCCppQml::strElementDB() {//Возвратить JSON строку Эл�
 //---П О Л У Ч И Т Ь   J S O N   Э Л Е М Е Н Т О В---//
 ///////////////////////////////////////////////////////
     m_strElementDB = m_pDataElement->polElementJSON(m_ullSpisokKod);//Считываем строку JSON.
-	m_blElementPervi = m_pDataElement->polElementPervi();//Первый элемент или нет? Строчка обязательна тут.
+    bool blPerviNovi = m_pDataElement->polElementPervi();//Первый элемент или нет? Строчка обязательна тут.
+    if (blPerviNovi != m_blElementPervi){//Флаг изменился, например создали первый элемент списка.
+        m_blElementPervi = blPerviNovi;//Приравниваем новый флаг.
+        emit blElementPerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+    }
     return m_strElementDB;//И только после этого возвращаем её, это важно.
 }
 void DCCppQml::setStrElementDB(const QString& strElementNovi) {//Запись Элемента в БД.
@@ -906,7 +914,11 @@ QString DCCppQml::strDannieDB() {//Возвратить JSON строку с Д�
 //---П О Л У Ч И Т Ь   J S O N   Д А Н Н Ы Е---//
 /////////////////////////////////////////////////
     m_strDannieDB = m_pDataDannie->polDannieJSON(m_ullSpisokKod, m_ullElementKod);//Считываем строку JSON.
-    m_blDanniePervi = m_pDataDannie->polDanniePervi();//Первые Данные или нет? Строчка обязательна тут.
+    bool blPerviNovi = m_pDataDannie->polDanniePervi();//Первые Данные или нет? Строчка обязательна тут.
+    if (blPerviNovi != m_blDanniePervi){//Флаг изменился, например создали первый документ.
+        m_blDanniePervi = blPerviNovi;//Приравниваем новый флаг.
+        emit blDanniePerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+    }
     return m_strDannieDB;//И только после этого возвращаем её, это важно.
 }
 void DCCppQml::setStrDannieDB(const QString& strImyaFaila) {//Запись Данных в БД.Пользуйся copyDannie(QString)

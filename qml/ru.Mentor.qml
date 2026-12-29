@@ -225,6 +225,10 @@ ApplicationWindow {
             textZagolovok: qsTr("АНИМАЦИЯ")
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrAnimaciya {
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                    pgStrAnimaciya.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
+                }
+
                 id: tmAnimaciya
                 ntWidth: pgStrAnimaciya.ntWidth; ntCoff: pgStrAnimaciya.ntCoff
                 clrTexta: pgStrAnimaciya.clrTexta; clrFona: pgStrAnimaciya.clrRabOblasti
@@ -392,6 +396,10 @@ ApplicationWindow {
             textZagolovok: cppqml.strTitul
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrSpisok {
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                    pgStrSpisok.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
+                }
+
                 id: tmSpisok
                 ntWidth: pgStrSpisok.ntWidth; ntCoff: pgStrSpisok.ntCoff
                 clrTexta: pgStrSpisok.clrTexta; clrFona: pgStrSpisok.clrRabOblasti
@@ -440,6 +448,10 @@ ApplicationWindow {
             clrFona: root.clrFona; clrTexta: root.clrKnopok; clrRabOblasti: root.clrStranic
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrElement {
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                    pgStrElement.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
+                }
+
 				id: tmElement
 				ntWidth: pgStrElement.ntWidth; ntCoff: pgStrElement.ntCoff
 				clrTexta: pgStrElement.clrTexta; clrFona: pgStrElement.clrRabOblasti
@@ -490,6 +502,10 @@ ApplicationWindow {
             clrRabOblasti: root.clrStranic
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrDannie {//Блок управления Данными, чтоб разгрузить Main.qml
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                    pgStrDannie.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
+                }
+
                 id: tmDannie//Идентификатор шаблона для аппаратной кнопки Назад Android.
 				ntWidth: pgStrDannie.ntWidth; ntCoff: pgStrDannie.ntCoff
 				clrTexta: pgStrDannie.clrTexta; clrFona: pgStrDannie.clrRabOblasti
@@ -551,6 +567,10 @@ ApplicationWindow {
             clrFona: root.clrFona; clrTexta: root.clrKnopok; clrRabOblasti: root.clrStranic
             zagolovokLevi: 3.7; zagolovokPravi: 3.7; toolbarLevi: 4.1; toolbarPravi: 5
             StrPdf {
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                    pgStrPdf.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
+                }
+
 				id: tmPdf
 				ntWidth: pgStrPdf.ntWidth; ntCoff: pgStrPdf.ntCoff
 				clrTexta: pgStrPdf.clrTexta; clrFona: pgStrPdf.clrRabOblasti; clrMenuFon: pgStrPdf.clrFona

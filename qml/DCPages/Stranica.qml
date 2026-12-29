@@ -11,6 +11,7 @@ Page {
     property color clrFaila: "yellow"
     property color clrRabOblasti: "lightblue"
 	property alias textZagolovok:  txtStrZagolovok.text
+    property bool blTextZagolovok: true//false - надпись Заголовка скрыта (открыт ввод, #791).
 	property alias textToolbar: txtStrToolbar.text
 	property alias rctStrZagolovok: rctStrZagolovok
 	property alias rctStrZona: rctStrZona
@@ -53,9 +54,10 @@ Page {
                     anchors.verticalCenter: rctStrZagolovok.verticalCenter
 					color: "transparent"
 					Text {
-                        id: txtStrZagolovok
-						anchors.centerIn: rctStrZagolovokText
-                        color: root.clrTexta
+					    id: txtStrZagolovok
+					    anchors.centerIn: rctStrZagolovokText
+					    visible: root.blTextZagolovok//При открытом вводе в Заголовке надпись скрыта (#791).
+					    color: root.clrTexta
 						text: ""
                         font.bold: true
 						font.pixelSize: rctStrZagolovokText.height
