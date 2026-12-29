@@ -11,7 +11,7 @@ Item {
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
 		property bool mobileFocus: false//Мобильный автозахват фокуса при явном вызове ввода.
-	property bool blOnlyZaglavnye: false//true - введённый текст всегда в верхнем регистре (#821).
+	property bool onlyUpper: false//true - введённый текст всегда в верхнем регистре (#821).
 property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
     property int  ntWidth: 2
     property int ntCoff: 8
@@ -63,7 +63,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 		//регистр только первую букву, несмотря на ImhUppercaseOnly. Приводим
 		//введённый текст к верхнему регистру сами, не трогая текст в наборе.
 		function onTextChanged() {
-			if (!root.blOnlyZaglavnye) return//Режим выключен - выходим.
+			if (!root.onlyUpper) return//Режим выключен - выходим.
 			if (txnTextInput.inputMethodComposing) return//Текст в наборе - не трогаем.
 			let strNovi = txnTextInput.text.toUpperCase()
 			if (strNovi === txnTextInput.text) return//Уже все заглавные - выходим.
