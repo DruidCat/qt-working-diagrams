@@ -59,12 +59,32 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 	// Защита от рекурсии: смена pixelSize меняет implicitWidth текста и
 	// повторно дёргает onWidthChanged, пока цикл масштабирования не завершён.
 	property bool blMasshtabiruem: false
+	// Issue #452 (возврат после регресса синка Mentor): width у TextInput
+	// прижимается к ширине поля, сравнение с шириной поля никогда не
+	// срабатывает и автомасштаб молча умирает. Меряем естественную ширину
+	// строки отдельным TextMetrics.
+	TextMetrics {
+		id: tmIzmerenieTeksta
+		font.family: txnTextInput.font.family
+		font.bold: txnTextInput.font.bold
+		font.italic: txnTextInput.font.italic
+		font.weight: txnTextInput.font.weight
+		// Формы Предприятие/Контрагент печатают caps - метрика обязана
+		// учитывать капитализацию, иначе измерение занижено и текст обрезан.
+		font.capitalization: txnTextInput.font.capitalization
+		text: txnTextInput.text
+	}
+	// Ширина текстовой строки при текущем кегле value (естественная, без клипа).
+	function ntShirinaTeksta(ntKeglya) {
+		tmIzmerenieTeksta.font.pixelSize = ntKeglya
+		return tmIzmerenieTeksta.width
+	}
 	// Приводит размер шрифта значения к ширине поля: длинное значение
 	// уменьшает шрифт, освободившееся место - возвращает к базовому размеру.
 	function fnAvtoMasshtab() {
 		if (!rctTextInput || !txnTextInput) return//Объект уничтожен (страница закрыта).
 		if (blMasshtabiruem) return//Не входить повторно из onWidthChanged.
-		if (rctTextInput.height <= 0) return//Защита от нулевого или отрицательного размера.
+		if (rctTextInput.height <= 0 || rctTextInput.width <= 0) return//Защита от нулевого размера.
 		blMasshtabiruem = true
 		var ntBaza = rctTextInput.height - root.ntCoff//Базовый размер шрифта поля.
 		if (!txnTextInput.text) {//Пустое поле возвращаем к базовому размеру.
@@ -72,19 +92,22 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 			blMasshtabiruem = false
 			return
 		}
-		if (txnTextInput.width > rctTextInput.width) {//Текст длиннее поля: уменьшаем.
+		if (ntShirinaTeksta(txnTextInput.font.pixelSize) > rctTextInput.width) {
+			//Текст длиннее поля: уменьшаем кегль до вмещения.
 			for (let ltShag = txnTextInput.font.pixelSize; ltShag > 0; ltShag--) {
-				txnTextInput.font.pixelSize = ltShag
-				if (txnTextInput.width <= rctTextInput.width) break
+				if (ntShirinaTeksta(ltShag) <= rctTextInput.width) {
+					txnTextInput.font.pixelSize = ltShag
+					break
+				}
 			}
 		}
 		else if (txnTextInput.font.pixelSize < ntBaza) {//Места хватает: растим к базовому.
 			for (var ltShag = txnTextInput.font.pixelSize + 1; ltShag <= ntBaza; ltShag++) {
-				txnTextInput.font.pixelSize = ltShag
-				if (txnTextInput.width > rctTextInput.width) {
-					txnTextInput.font.pixelSize--
+				if (ntShirinaTeksta(ltShag) > rctTextInput.width) {
+					txnTextInput.font.pixelSize = ltShag - 1
 					break
 				}
+				if (ltShag === ntBaza) txnTextInput.font.pixelSize = ntBaza
 			}
 		}
 		blMasshtabiruem = false
@@ -244,31 +267,6 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 					for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
 						if(txtTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
 							txtTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
-						else break;//Для выхода из цикла, как только условие выполнено
-					}
-				}
-			}
-		}
-		if(txnTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
-			if(txnTextInput.visible){//Если текст становится видимым, то...
-				if (!rctTextInput || !txnTextInput) return;//Если объект уничтожен, выходим
-				if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
-				if(rctTextInput.width > txnTextInput.width){//Если длина строки > длины текста,то
-					for(let ltShag = txnTextInput.font.pixelSize;
-									ltShag < rctTextInput.height-root.ntCoff; ltShag++){
-						if(txnTextInput.width < rctTextInput.width){//длина текста < динны строки
-							txnTextInput.font.pixelSize = ltShag;//Увеличиваем размер шрифта
-							if(txnTextInput.width > rctTextInput.width){//Но, если переборщили
-								txnTextInput.font.pixelSize--;//То уменьшаем размер шрифта и...
-								return;//Выходим из увеличения шрифта.
-							}
-						}
-					}
-				}
-				else{//Если длина строки меньше длины текста, то...
-					for(let ltShag = txnTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
-						if(txnTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
-							txnTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 						else break;//Для выхода из цикла, как только условие выполнено
 					}
 				}
