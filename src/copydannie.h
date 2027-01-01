@@ -21,4 +21,4 @@ signals:
 
 };
 
-#endif // COPYDANNIE_H
+#endif//COPYDANNIE_H

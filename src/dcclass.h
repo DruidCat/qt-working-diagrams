@@ -10,7 +10,7 @@ class DCClass : public QObject{
 public:
 	explicit DCClass(QObject* proditel = nullptr);
 	//---пустая-строчка?---//
-	bool isEmpty(QString strTekst);//если в строчке пусто, один или множество пробелов, то возвращается true. 
+	bool isEmpty(QString strTekst);//если в строчке пусто, один или множество пробелов, то возвращается true.
     //---это-папка?---//
     bool isFolder(QString strTekst);//Если это [папка], то истина.
 	//---это-папка-ярлык---//
@@ -32,7 +32,7 @@ public:
     QString sql_encode(QString strTekst);//Преобразует символы sql инъекций
 };
 
-#endif // DCCLASS_H
+#endif//DCCLASS_H
 
 /////////////////////////////
 //---И Н С Т Р У К Ц И И---//

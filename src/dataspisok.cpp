@@ -18,7 +18,7 @@ DataSpisok::DataSpisok(QString strImyaDB, QString strLoginDB, QString strParolDB
 				SIGNAL(signalDebug(QString)),
 				this,
 				SLOT(qdebug(QString)));//Связываем сигнал ошибки со слотом принимающим ошибку.
-	//qdebug(); не работает, пока конструктор cppqml поностью не создастся.
+    //qdebug; не работает, пока конструктор cppqml поностью не создастся.
     if(!m_pdbSpisok->CREATE(QStringList()<<"#Код"<<"Номер"<<"Список"<<"Описание"))//таблица не создаась, то...
 		qWarning()<<tr("DataSpisok::DataSpisok: ошибка создания таблицы список.");
     m_blSpisokPervi = false;//Не первый Список в Списке.(false)
@@ -39,7 +39,7 @@ bool DataSpisok::dbStart() {//Иннициализируем БД, и запис
 ///////////////////////////////////////////
 //---З А П И С Ы В А Е М   Д А Н Н Ы Е---//
 ///////////////////////////////////////////
-	//qdebug(); не работает, пока конструктор cppqml поностью не создастся.
+    //qdebug; не работает, пока конструктор cppqml поностью не создастся.
     return true;//Выход, успех!
 }
 QString DataSpisok::polSpisok(quint64 ullSpisokKod) {//Получить название элемента Списка по Коду.
@@ -195,7 +195,7 @@ DCDB* DataSpisok::polPDB(){//Получить указатель на БД Сп�
 /////////////////////////////////////////////////////////
     return m_pdbSpisok;//Возвращаем указатель на БД Списка.
 }
-void DataSpisok::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DataSpisok::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////

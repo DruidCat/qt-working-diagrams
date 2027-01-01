@@ -6,8 +6,8 @@ DataTitul::DataTitul(QString strImyaDB, QString strLoginDB, QString strParolDB, 
 //---К О Н С Т Р У К Т О Р---//
 ///////////////////////////////
 	m_pdcclass = new DCClass();//Мой класс с методами по работе с текстом.
-	m_strTitul.clear();//Пустой 
-	m_strOpisanie.clear();//Пустой 
+	m_strTitul.clear();//Пустой
+	m_strOpisanie.clear();//Пустой
     //Настройки соединения к БД Настроек.
     m_strImyaDB = strImyaDB;//Имя локальной базы данных.
     m_strLoginDB = strLoginDB;//Логин локальной базы данных.
@@ -90,7 +90,7 @@ DCDB* DataTitul::polPDB(){//Получить указатель на БД Тит
 /////////////////////////////////////////////////////////
     return m_pdbTitul;//Возвращаем указатель на БД Титула.
 }
-void DataTitul::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DataTitul::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////

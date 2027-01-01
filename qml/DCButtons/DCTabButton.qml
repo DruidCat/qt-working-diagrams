@@ -48,7 +48,7 @@ TabButton {
             : root.down			? root.clrTxtPressed
             : 					root.clrTxtNormal
     }
-    function fnFont(){//Функция  размера текста во вкладке
+    function fnFont(){//Функция размера текста во вкладке
 		return root.ntWidth * root.ntCoff - 2//ВНИМАНИЕ! РАЗМЕР ШРИФТА ЗАВИСИТ ОТ ВЫСОТЫ РОДИТЕЛЯ TARBAR
     }
     Component.onCompleted:	fnFont()//Когда текст отрисовался, то нужно выставить размер шрифта.

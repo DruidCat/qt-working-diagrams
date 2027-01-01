@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -136,7 +136,7 @@ Item {
             clrFona: root.clrFona
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff
             tapWidth: tapHeight*root.tapZagolovokLevi
-			onClicked: fnClickedInfo();//Функция нажатия на Информацию 
+			onClicked: fnClickedInfo();//Функция нажатия на Информацию
         }
     }
     Item {//Данные Зона
@@ -188,13 +188,13 @@ Item {
                         if(ntTip === 1){//Если это Папки, то...
                             fnClickedEscape();//Меню сворачиваем
                             cppqml.strFileDialog = strFileDialog;//Присваиваем имя папки выбранной.
-                            root.signalZagolovok(cppqml.strFileDialogPut);//Передаю путь Папки  в заголовок.`
+                            root.signalZagolovok(cppqml.strFileDialogPut);//Передаю путь Папки в заголовок.`
                         }
                         else{
                             if(ntTip === 2){//Если это file из Маски, то...
                                 cppqml.strFileDialog = strFileDialog;//Присваиваем имя выбранного файла.
                                 if(root.modeFileDialog === "plan"){//Если выбран режим сохранения Плана, то...
-                                    root.signalZagolovok(qsTr("ИДЁТ КОПИРОВАНИЕ ДОКУМЕНТА"));//
+                                    root.signalZagolovok(qsTr("ИДЁТ КОПИРОВАНИЕ ДОКУМЕНТА"));
                                     root.signalToolbar(qsTr("Копирование."));//Сообщение в Toolbar.
                                     knopkaNazad.visible= false//Делаем кнопку назад невидимой.
                                     knopkaZakrit.visible = false//Делаем кнопку закрыть невидимой.
@@ -209,7 +209,7 @@ Item {
                                 }
                                 else{
                                     if(root.modeFileDialog === "filedialog"){//Если режим Проводника, то...
-                                        root.signalZagolovok(qsTr("ИДЁТ КОПИРОВАНИЕ ДОКУМЕНТА"));//
+                                        root.signalZagolovok(qsTr("ИДЁТ КОПИРОВАНИЕ ДОКУМЕНТА"));
                                         root.signalToolbar(qsTr("Копирование."));//Сообщение в Toolbar.
                                         knopkaNazad.visible= false//Делаем кнопку назад невидимой.
                                         knopkaZakrit.visible = false//Делаем кнопку закрыть невидимой.

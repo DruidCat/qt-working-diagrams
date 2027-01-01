@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -66,7 +66,7 @@ Item {
 				}
 				else{//Если не нажата клавиша "+"
 					 if(event.key === Qt.Key_Minus){//Если нажат "-", то.
-						var ntScaleDown = pdfScale.value - 25;//-1 страница
+						var ntScaleDown = pdfScale.value - 25;//1 страница
 						if(ntScaleDown > pdfScale.from)//Если больше или равно минимальному значению, то...
 							pdfLoader.item.renderScale = ntScaleDown/100;//уменьшаем масштаб документа.
 						else{
@@ -112,7 +112,7 @@ Item {
     function ustSource(strPdfUrl) {//Передаём адрес pdf документа.
 		tmrLogo.running = true;//Запускаем таймер анимации логотипа
 		//pssPassword.passTrue = true;//Пароль верный, текс стандартный, надпись стандартная.
-		//console.error("39: Url: " + strPdfUrl);
+		//console.error("39: Url: " + strPdfUrl)
 		fnPdfSource(strPdfUrl);//Передаём путь к pdf документу и тем самым его открываем.
     }
     function fnPdfSource(urlPdfPut){//управление свойствами загруженного компонента
@@ -227,7 +227,8 @@ Item {
         Loader {//Loader динамической загрузки PDF Viewer
             id: pdfLoader
             //Свойства.
-            property string strPdfPut: ""//Путь к pdf документу, который нужно открыть или пустой путь, чтоб закрыть.
+        //Путь к pdf документу, который нужно открыть, или пустой путь, чтоб закрыть.
+        property string strPdfPut: ""
             property bool blClose: true//true - закрываем документ.
             property int pdfRotation: 0//Угол поворота (может быть: 0, 90, 180, 270)
             //Настройки.
@@ -237,7 +238,7 @@ Item {
 
             onLoaded: {
                 pdfLoader.item.currentPage = 0;//номер 1 странцы документа.
-                pdfLoader.item.source = pdfLoader.strPdfPut;// Устанавливаем путь к PDF
+                pdfLoader.item.source = pdfLoader.strPdfPut;//Устанавливаем путь к PDF
             }
         }
         Connections {//Соединение сигналов из qml файла со слотами.
@@ -312,7 +313,7 @@ Item {
             visible: root.appRedaktor ? true : false//Настройка вкл/вык Редактор приложения.
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff
             tapWidth: tapHeight*root.tapZagolovokLevi
-			onClicked: fnClickedSozdat();//Функция добавления Плана. 
+			onClicked: fnClickedSozdat();//Функция добавления Плана.
         }
         DCScale{
             id: pdfScale

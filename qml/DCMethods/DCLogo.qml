@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 //Логотип ТМК
 Item {
     id: root
@@ -42,7 +42,7 @@ Item {
     Rectangle {
         id: rctLogoTMK
         anchors.fill: root
-        clip: true //Все прямоугольники, которые будут внутри, будут обрезаться по его границам.
+        clip: true//Все прямоугольники, которые будут внутри, будут обрезаться по его границам.
         color: clrFona
         Rectangle {
             id: rctKrugPervi

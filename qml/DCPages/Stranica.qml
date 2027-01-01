@@ -1,5 +1,5 @@
-﻿import QtQuick //2.15
-import QtQuick.Controls //2.15 //Для Page
+﻿import QtQuick//2.15
+import QtQuick.Controls//2.15 //Для Page
 //СТРАНИЦА - шаблон страницы программы с Заголовком, Зоной и Тулбаром.
 Page {
     id: root
@@ -11,7 +11,7 @@ Page {
     property color clrFaila: "yellow"
     property color clrRabOblasti: "lightblue"
 	property alias textZagolovok:  txtStrZagolovok.text
-    property bool blTextZagolovok: true//false - надпись Заголовка скрыта (открыт ввод, #791).
+    property bool blTextZagolovok: true//false - надпись Заголовка скрыта (открыт ввод).
 	property alias textToolbar: txtStrToolbar.text
 	property alias rctStrZagolovok: rctStrZagolovok
 	property alias rctStrZona: rctStrZona
@@ -56,7 +56,7 @@ Page {
 					Text {
 					    id: txtStrZagolovok
 					    anchors.centerIn: rctStrZagolovokText
-					    visible: root.blTextZagolovok//При открытом вводе в Заголовке надпись скрыта (#791).
+					    visible: root.blTextZagolovok//При открытом вводе в Заголовке надпись скрыта .
 					    color: root.clrTexta
 						text: ""
                         font.bold: true
@@ -187,7 +187,7 @@ Page {
 					}
 					onWidthChanged: {//Если длина строки изменилась, то...
 						if (!rctStrToolbarText || !txtStrToolbar) return;//Если объект уничтожен, выходим
-						if (rctStrToolbarText.height <= 0) return; //от отрицательного или нулевого размера
+						if (rctStrToolbarText.height <= 0) return;//от отрицательного или нулевого размера
 						if(rctStrToolbarText.width > txtStrToolbar.width){//длина строки больше текста, то...
                             for(var ltShag=txtStrToolbar.font.pixelSize;ltShag<rctStrToolbarText.height;
                                                                                                     ltShag++){
@@ -229,7 +229,7 @@ Page {
 	onNtWidthChanged: {//Если изменился размер Шрифта в StrMenu, то....
         Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться размер Заголовка ВЕЗДЕ!
 			if (!rctStrZagolovokText || !txtStrZagolovok) return;//Если объект уничтожен, выходим
-			if (rctStrZagolovokText.height <= 0) return; //от отрицательного или нулевого размера
+			if (rctStrZagolovokText.height <= 0) return;//от отрицательного или нулевого размера
             //txtStrZagolovok.font.pixelSize = rctStrZagolovokText.height//Задаём высоту шрифта изменённую, и...
             if(rctStrZagolovokText.width > txtStrZagolovok.width){//длина строки больше текста
                 for(var ltShag=txtStrZagolovok.font.pixelSize;

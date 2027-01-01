@@ -1,11 +1,11 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 import QtQuick.Controls
 //DCScrollbar.qml
 Item {//Самодельный вертикальный скроллбар
     id: root
 	required property var flick//Обязательное свойство
     //Свойства
-    //Настоящий объект прокрутки: у ScrollView в Qt6 свой contentY есть, но пассивен —
+//Настоящий объект прокрутки: у ScrollView в Qt6 свой contentY есть, но пассивен
     //колесом листает его contentItem, если тот Flickable/ListView (ползунок обязан
     //следить за внутренним). Если контент — обычный Item (форма с Column), листает
     //сам ScrollView — тогда берём его.
@@ -24,7 +24,8 @@ Item {//Самодельный вертикальный скроллбар
     property alias radius: rctPolzunok.radius
     //Настройки
     width: 11//Ширина Трека
-    visible: flickable ? ((flickable.contentHeight - flickable.height) > 1) : false//Показываем когда есть что скроллить.
+    //Показываем когда есть что скроллить.
+    visible: flickable ? ((flickable.contentHeight - flickable.height) > 1) : false
     Rectangle {//Трек
         id: rctTrack
         anchors.fill: root
@@ -49,7 +50,7 @@ Item {//Самодельный вертикальный скроллбар
     Rectangle {//Ползунок
         id: rctPolzunok
         color: (maPolzunka.containsMouse || maPolzunka.pressed) ? root.clrPolzunokOn : root.clrPolzunokOff
-        width: root.width-2//Ширина ползунка такая же, как и у всего scrollbar  и -2 пикселя.
+        width: root.width-2//Ширина ползунка такая же, как и у всего scrollbar и -2 пикселя.
         height: {//Высота ползунка пропорциональна видимой части
             if(flickable){//Если объект существует, то...
                 const kontentVisota = flickable.contentHeight//Высота всего текста
@@ -70,7 +71,7 @@ Item {//Самодельный вертикальный скроллбар
                 const maxY = root.height - rctPolzunok.height
                 if (kontentVisota <= flickVisota || maxY <= 0)//Если высота текста меньше зоны листания,то
                     return 0//То верхний левый угол ползунка растоложить на y = 0
-                //Инерция/колёсо с RubberBand: contentY кратковременно вне диапазона -
+//Инерция/колёсо с RubberBand: contentY кратковременно вне диапазона
                 //ползунок Clamp'им, иначе он выезжает за границы Трека и зоны.
                 const raschet = flickable.contentY / (kontentVisota - flickVisota) * maxY
                 return Math.max(0, Math.min(raschet, maxY))

@@ -8,7 +8,7 @@ import QtQml.Models//Для DelegateModel
 Item {
     id: root
     //Свойства.
-    property string source: ""// Свойство для установки пути к PDF
+    property string source: ""//Свойство для установки пути к PDF
     property string password: ""//Пароль для pdf документа.
     property real renderScale: 1//Коэффициент масштаба 1.
     property int currentPage : -1//Номер страницы устанавливаемый вне виджет(set).(не путать с ntStranica)
@@ -34,7 +34,7 @@ Item {
     property bool isVidelit: isMobile ? true : false//true - режим выделения текста, false - режим движения
     property int ntScrollMargin: 0//Ширина/высота ползунка полосы прокрутки.
 	property int msWatchdog: 70000//Время сторожа открытия в миллисекундах (70000 = 1 мин 10 с).
-    //Масштаб «ширина страницы = ширине окна»: у горизонтального документа это старт,
+//Масштаб «ширина страницы = ширине окна»: у горизонтального документа это старт
     //у вертикального - низ уменьшения. 0 - промежуточной ступени нет.
     property real renderScaleWidth: 0
     property real rlMaxScale: 0//Верх щипка (3 = 300%); 0 - щипок не ограничен сверху.
@@ -69,7 +69,7 @@ Item {
     }
     Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         root.sgnFocus()//Излучаем сигнал, так как фокус на DCPdfMPV перещёл.
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     }
     function fnCopyToClipboard(){//Функция копирования выделенного текста в буфер обмена.
         if(pmpDoc.selectedText !== "")//Если выбранный текст не пустота, то...
@@ -80,7 +80,7 @@ Item {
         if(ntStrDown < pdfDoc.pageCount) pmpDoc.goToPage(ntStrDown)//Листаем страницы документа.
     }
     function fnClickedKeyPgUp(){//Функция нажатия клавиши Page Up
-        var ntStrUp = pmpDoc.currentPage - 1;//-1 страница
+        var ntStrUp = pmpDoc.currentPage - 1;//1 страница
         if(ntStrUp >= 0) pmpDoc.goToPage(ntStrUp)//Листаем страницы документа.
     }
     function fnClickedKeyVniz(){//Функция нажатия клавиши вниз
@@ -117,7 +117,7 @@ Item {
         else//Если боковая панель не открыта
             fnClickedPoiskNext()//Функция перехода к следующему номеру поиска
     }
-    function fnClickedPoiskStop(){//Функция остановки поиска.	
+    function fnClickedPoiskStop(){//Функция остановки поиска.
         root.currentResult = -1//Чтоб в пустом поиске не было 1
         root.searchString = "";//Сбрасываем поисковую модель именно сдесь, чтоб не было loop цикла.
     }
@@ -125,7 +125,7 @@ Item {
 		if (root.isMobile) {//Если мобильное устройство, то...
 			if (dcSidebar.opened){//Если боковая панель открыта, то...
 				root._isPoiskNextStart = true//Начинаем закрытие боковой панели, взводим флаг
-				dcSidebar.close()//Закрываем боковую панель	
+				dcSidebar.close()//Закрываем боковую панель
 			} else pmpDoc.searchModel.currentResult += 1//Выбираем следующий номер поиска Если это не Мобильно
 		} else pmpDoc.searchModel.currentResult += 1//Выбираем следующий номер поиска Если это не Мобильное
         
@@ -208,7 +208,7 @@ Item {
 		root.fnLog(0, "Страница " + root.currentPage + " из вне.")
 		fnGoToPage(root.currentPage)
 	}
-	onRotationChanged: Qt.callLater(root.fnOnRotation)//Пауза в такт, чтоб сцена успела повернуться. 
+	onRotationChanged: Qt.callLater(root.fnOnRotation)//Пауза в такт, чтоб сцена успела повернуться.
     onSourceChanged: {//Когда меняется источник документа — обновим C++ поиск
         if(root.source && root.source !== "")
             cppqml.pdfPoisk.urlPdf = root.source//Отправляем адрес файла в бизнес логику.
@@ -229,10 +229,10 @@ Item {
 	onWidthChanged: { if(width > 0) fnTimerAppSize() }
 	onHeightChanged: { if(height > 0) fnTimerAppSize() }
     function searchForward(){//Функция следующего поиска, пробрасываем вне виджета.
-        //pmpDoc.searchForward();
+//pmpDoc.searchForward
         //Навигация доступна и во время поиска: идём по уже найденному.
         //Считаем по меньшему из двух: наш C++ счётчик и строки интерфейсной модели
-        //(ей принадлежит подсветка currentResult), чтоб не провалиться в индекс,
+//(ей принадлежит подсветка currentResult), чтоб не провалиться в индекс
         //который ещё не долетел до модели.
         const cnCount = cppqml.pdfPoisk.ntSchetchik//Один источник: модель и счётчик теперь одна сущность.
         if(cnCount <= 0) return//Совпадений нет, переходить некуда.
@@ -240,7 +240,7 @@ Item {
         pmpDoc.searchModel.currentResult = (cnNext >= cnCount) ? 0 : cnNext//После последнего идёт первый.
     }
     function searchBack(){//Функция предыдущего поиска, пробрасываем вне виджета.
-        //pmpDoc.searchBack();
+//pmpDoc.searchBack
         //Счёт по меньшему из двух счётчиков — см. поиск вперёд (без провалов в пустой индекс).
         const cnCount = cppqml.pdfPoisk.ntSchetchik//Один источник: модель и счётчик теперь одна сущность.
         if(cnCount <= 0) return
@@ -352,7 +352,7 @@ Item {
 			const cnW = (cnFl ? cnFl.width : pmpDoc.width) - root.ntScrollMargin//Область без полосы
 			const cnH = (cnFl ? cnFl.height : pmpDoc.height) - root.ntScrollMargin
 			const isRot90 = !((root.rotation === 0) || (root.rotation === 180))//Сцена повёрнута на 90/270.
-			//Ступени выбираются по конфигурации окна, не по документу. Конфигурация -
+//Ступени выбираются по конфигурации окна, не по документу. Конфигурация
 			//в экранных осях, а масштабы считаются в осях содержимого: при повороте
 			//сцены на 90/270 ширина и высота окна меняются местами относительно контента.
 			const cnWc = isRot90 ? cnH : cnW//Ось содержимого: ширина окна.
@@ -409,7 +409,7 @@ Item {
 		const cnX = (cnFl && !pmpDoc.blRotation) ? cnFl.contentX / pmpDoc.renderScale : 0
 		pmpDoc.goToLocation(ntStranica, Qt.point(cnX, 0), pmpDoc.renderScale)
 		//Костя-центр: после ручного масштаба/щипка возвращаем запомненный центр окна
-		//на то же место страницы. Цель отдаём самому TableView (как хиту поиска):
+//на то же место страницы. Цель отдаём самому TableView (как хиту поиска)
 		//он применяет её нативно и повторяет при всех ленивых перестроениях сцены.
 		if(cnFl && pmpDoc.blTsentrValid){
 			pmpDoc.blTsentrValid = false//Один раз: обычная листка страниц центр не тянет.
@@ -547,7 +547,7 @@ Item {
             pmpDoc.blRotation = false;
             root.sgnProgress(100, qsTr("11/11 Таймаут открытия: документ показан как есть."));
             root.visible = true;//Показываем документ как есть.
-            if(pmpDoc.currentPage >= 0){//-1 в боковую панель не отдаём.
+            if(pmpDoc.currentPage >= 0){//1 в боковую панель не отдаём.
 				root.sgnCurrentPage(pmpDoc.currentPage)
                 dcSidebar.posterIndex = pmpDoc.currentPage//Подсвечиваем миниатюру, как в tmrVisible.
 			}
@@ -720,7 +720,7 @@ Item {
                              "клавиши и «рука» (DCPdfScroll), поля под полосы прокрутки, forceLayout.")
                 return
             }
-            if(typeof cnFl.itemAtCell !== "function")//Метод TableView, на нём держится DCPdfScroll.pageRect()
+            if(typeof cnFl.itemAtCell !== "function")//Метод TableView, на нём держится DCPdfScroll.pageRect
                 console.warn("DCPdfMPV: у flickable нет itemAtCell(), это не TableView:", cnFl,
                              "Скролл по страницам клавишами и «рукой» работать не будет.")
             if(typeof cnFl.forceLayout !== "function")//Метод TableView, им пересчитываем сцену после масштаба
@@ -751,7 +751,7 @@ Item {
             hoverEnabled: true
             preventStealing: true//Очень важно, чтоб захват мышкой не сбрасывался при движении
             propagateComposedEvents: false
-            // Включение режима, когда можно захватить лкм документ и перемещать его.
+            //Включение режима, когда можно захватить лкм документ и перемещать его.
             enabled: (pmpDoc.handMode || pmpDoc.spacePressed) && !root.isVidelit
             //Вид курсора в зависимости нажатия или нет лкм и в зависимости режима Выделить или Перемещать.
             cursorShape: pressed

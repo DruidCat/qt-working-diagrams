@@ -24,11 +24,11 @@ DataDannie::DataDannie(	QString strImyaDB, QString strImyaDBData, QString strLog
                 SIGNAL(signalDebug(QString)),
                 this,
                 SLOT(qdebug(QString)));//Связываем сигнал ошибки со слотом принимающим ошибку.
-	//qdebug(); не работает, пока конструктор cppqml полностью не создастся.
+	//qdebug; не работает, пока конструктор cppqml полностью не создастся.
 	if(!m_pdbDannie->CREATE(QStringList()<<"#Код"<<"Номер"<<"Данные"<<"Страница"))
         qWarning()<<tr("DataDannie::DataDannie: ошибка создания таблицы данные_0_0.");
     m_blDanniePervi = false;//Не первый элемент в Данных.(false)
-	m_strFileDialogPut = "";//Путь к каталогу, где лежит файл для записи.	
+	m_strFileDialogPut = "";//Путь к каталогу, где лежит файл для записи.
     m_strMentorPut = strMentorPut;//Присваеваем переменной каталог приложения.
     m_ullDannieMax = ullDannieMax;//Приравниваем максимальное количество Данных.
     if(m_ullDannieMax > 999)//Если больше 999, то...
@@ -50,8 +50,8 @@ DataDannie::~DataDannie(){//Деструктор
 bool DataDannie::dbStart(){//Создать первоначальные Данные.
 ///////////////////////////////////////////////////////////
 //---С О З Д А Т Ь   Т А Б Л И Ц У   Э Л Е М Е Н Т О В---//
-///////////////////////////////////////////////////////////	
-	//qdebug(); не работает, пока конструктор cppqml поностью не создастся.
+///////////////////////////////////////////////////////////
+    //qdebug; не работает, пока конструктор cppqml поностью не создастся.
     m_pdbDannie->ustImyaTablici("данные_0_0");
     if(m_pdbDannie->CREATE()){//Если таблица создалась, то
         if(!m_pdbDannie->SELECT()){//если нет ни одной записи в БД, то...
@@ -114,12 +114,13 @@ bool DataDannie::ustDannie(quint64 ullSpisokKod, quint64 ullElementKod, QString 
     }
     QString strImyaFaila(polImyaFaila(ullSpisokKod, ullElementKod, ullKolichestvo+1));//Задаём имя файла с Док
     m_slsINSERT.clear();//Очищаем список данных для запроса записи в БД.
-	//Страница 0 - это 1 страница, нумерация по принципу массива.
+    //Страница 0 - это 1 страница, нумерация по принципу массива.
     m_slsINSERT = m_slsINSERT<<QString::number(ullKolichestvo+1)<<strDannie<<"0";
     //Если копирование документа успешно в отдельном потоке, то запись в БД будет в слоте slotCopyDannie(bool)
     return copyDannie(strAbsolutPut, strImyaFaila);//Копируем Документ в отдельном потоке.
 }
-bool DataDannie::renDannie(quint64 ullSpisokKod,quint64 ullElementKod,QString strDannie,QString strDannieNovi){
+bool DataDannie::renDannie(quint64 ullSpisokKod, quint64 ullElementKod,
+                           QString strDannie, QString strDannieNovi){
  ////////////////////////////////////////////////
 //---П Е Р Е И М Е Н О В А Т Ь   Д А Н Н Ы Е---//
 /////////////////////////////////////////////////
@@ -269,7 +270,7 @@ bool DataDannie::udalFail(QString strImyaFaila){//Удалить файл в к�
             return false;//Ошибка.
         }
     }
-    //qdebug(tr("Внимание, файл ")+strImyaFaila+tr(" был кем то удалён."));
+    //qdebug(tr("Внимание, файл ")+strImyaFaila+tr(" был кем то удалён."))
     return true;//успех, так как кем то удалённый файл не мешает алгоритму.
 }
 bool DataDannie::udalDannieFail(quint64 ullSpisokKod){//Удалить файл Плана Списка.
@@ -336,7 +337,7 @@ DCDB* DataDannie::polPDB(){//Получить указатель на БД Да�
 /////////////////////////////////////////////////////////
     return m_pdbDannie;//Возвращаем указатель на БД Данных.
 }
-void DataDannie::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DataDannie::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////

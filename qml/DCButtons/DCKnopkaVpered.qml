@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 import QtQuick.Layouts//Размеры слота в Row/ColumnLayout.
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 

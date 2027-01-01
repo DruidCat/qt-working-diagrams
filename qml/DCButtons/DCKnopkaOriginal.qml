@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 import QtQuick.Layouts//Для проверки родителя instanceof Row/Column/GridLayout.
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
@@ -29,7 +29,7 @@ Item {
     property int ntMaxShirina: 100000
 	//Сигналы.
 	signal clicked();
-    //Функции. 
+    ///Функции.
 	//В layout binding ширины разрывается менеджером и размер берётся из
 	//implicitWidth: задаём его без родителя (иначе цикл связывания с Flow).
 	//Сжатие в layout обеспечивает Layout.minimumWidth у инстансов.
@@ -125,7 +125,7 @@ Item {
             opacity: root.opacityTexta//Прозрачность Текста.
             onTextChanged: {//Если поменяется текст в кнопке, то и размер шрифта пересчитается.
 				if (!rctKnopka || !txtText) return;//Если объект уничтожен, выходим
-				if (rctKnopka.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctKnopka.height <= 0) return;//от отрицательного или нулевого размера
                 if(rctKnopka.width > txtText.width){//Если длина строки больше длины текста, то...
                     for(var ltShag=txtText.font.pixelSize; ltShag<rctKnopka.height-root.ntCoff; ltShag++){
                         if(txtText.width < rctKnopka.width){//Если длина текста меньше динны строки
@@ -148,7 +148,7 @@ Item {
         }
         onWidthChanged: {//При onComplited посчитается ширина, а на основании её, сработает этот сигнал.
 			if (!rctKnopka || !txtText) return;//Если объект уничтожен, выходим
-			if (rctKnopka.height <= 0) return; //от отрицательного или нулевого размера
+			if (rctKnopka.height <= 0) return;//от отрицательного или нулевого размера
             if(rctKnopka.width > txtText.width){//Если длина строки больше длины текста, то...
                 for(var ltShag=txtText.font.pixelSize; ltShag<rctKnopka.height-root.ntCoff; ltShag++){
                     if(txtText.width < rctKnopka.width){//Если длина текста меньше динны строки
@@ -171,11 +171,11 @@ Item {
 	}	
 	onHeightChanged: {//Если изменился ntHeight или ntCoff (размер шрифта), то...
 		if (!rctKnopka || !txtText) return;//Если объект уничтожен, выходим
-		if (rctKnopka.height <= 0) return; //от отрицательного или нулевого размера
-		// Как в Менторе шрифт наследует высоту (font.pixelSize: root.height - ntCoff),
-		// но onTextChanged/imperative цикл снимают это связывание. Восстанавливаем
-		// формулу при каждой смене высоты: иначе при «средний -> маленький» высота
-		// падает, текст в ширину влезает и цикл его не уменьшал (баг 18.12).
+		if (rctKnopka.height <= 0) return;//от отрицательного или нулевого размера
+//Как в Менторе шрифт наследует высоту (font.pixelSize: root.height - ntCoff)
+//но onTextChanged/imperative цикл снимают это связывание. Восстанавливаем
+//формулу при каждой смене высоты: иначе при «средний -> маленький» высота
+		//падает, текст в ширину влезает и цикл его не уменьшал (баг 18.12).
 		txtText.font.pixelSize = rctKnopka.height - root.ntCoff
         if(rctKnopka.width > txtText.width){//Если длина строки больше длины текста, то...
             for(var ltShag=txtText.font.pixelSize; ltShag<rctKnopka.height-root.ntCoff; ltShag++){

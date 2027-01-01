@@ -14,7 +14,7 @@
 #include <QJniEnvironment>
 #include <android/asset_manager.h>
 #include <android/asset_manager_jni.h>
-#endif // Q_OS_ANDROID
+#endif//Q_OS_ANDROID
 
 #ifdef MENTOR_DATA_ENCRYPTED
 #include <QJsonDocument>//licenziya.bin из assets защищённого бандла.
@@ -22,11 +22,11 @@
 #include <QJsonArray>
 #include <QtEndian>//qToLittleEndian для счётчика nonce чанков GCM.
 #include <QCryptographicHash>//HMAC/PBKDF2 ниже собираются из SHA-256 QtCore.
-#endif // MENTOR_DATA_ENCRYPTED
+#endif//MENTOR_DATA_ENCRYPTED
 
 #ifdef MENTOR_DB_MOBILE//механизм актуален только для сборок с базой в пакете.
 
-//Файл-маркер версии бандла данных; пишет упаковщик (tools/sync_dbmobile_assets.sh,
+//Файл-маркер версии бандла данных; пишет упаковщик (tools/sync_dbmobile_assets.sh
 //adq_pack.py). Отличается от сохранённого — данные пересобираются с принудительной
 //перезаписью, т.к. сверка только по размеру не видит правки файла без изменения размера.
 static const QString slsImyaFailaVersii = QStringLiteral("bundleversion.txt");
@@ -73,7 +73,7 @@ static bool kopirovatEsliIzmenilsya(const QString& strAssetPut, const QString& s
         return false;
     }
     qint64 dlinaAsset = AAsset_getLength64(pAsset);//Размер файла внутри APK.
-    qint64 dlinaFaila = QFileInfo(strFailPut).size();//-1 если файла ещё нет — тогда точно копируем.
+    qint64 dlinaFaila = QFileInfo(strFailPut).size();//1 если файла ещё нет — тогда точно копируем.
     if(!blForce && dlinaAsset == dlinaFaila && dlinaFaila >= 0){//Файл уже на месте и совпадает.
         AAsset_close(pAsset);
         return true;
@@ -118,7 +118,7 @@ static bool sinhronizovatKatalog(const QString& strAssetPut, const QString& strF
         QString strImya = odrElement.toString();
         if(strImya.isEmpty()) continue;
         QString strPotomok = strAssetPut + "/" + strImya;
-        //list() у файла возвращает пустой массив, у папки — непустой; так их различаем.
+        //list у файла возвращает пустой массив, у папки — непустой; так их различаем.
         QJniObject spsDety = odrAssets.callObjectMethod("list",
                 "(Ljava/lang/String;)[Ljava/lang/String;",
                 QJniObject::fromString(strPotomok).object());
@@ -143,14 +143,14 @@ static bool sinhronizovatKatalog(const QString& strAssetPut, const QString& strF
 ///////////////////////////////////////////////////////
 //---Z A S H I F R O V A N N Y Y   B A N D L   (APK)---//
 ///////////////////////////////////////////////////////
-// Формат "mentor-lic-v1" создаётся утилитой tools/shifruj_dannie.py (описание там же):
-//  - dannie.tar.enc - tar всего workingdata, AES-256-GCM чанками по 1 МиБ,
-//    каждый чанк: [u32 LE длина шифртекста][шифртекст+тег], nonce = base(4Б)+счётчик u64;
-//  - licenziya.bin - таблица устройств: key_i = PBKDF2-HMAC-SHA256(мастер-секрет из
-//    бинаря, salt_i, итерации), E_i = AES-256-GCM(key_i, DK); DK шифрует сам blob.
-// Криптографию выполняет системный javax.crypto (Android API): приложение не может
-// использовать libcrypto.so системы (не в public.libraries.txt), а свои .so в APK
-// таскать не нужно. Свой код в списке -> разворачиваем DK -> данные доступны.
+//Формат "mentor-lic-v1" создаётся утилитой tools/shifruj_dannie.py (описание там же)
+//dannie.tar.enc - tar всего workingdata, AES-256-GCM чанками по 1 МиБ
+//каждый чанк: [u32 LE длина шифртекста][шифртекст+тег], nonce = base(4Б)+счётчик u64
+//licenziya.bin - таблица устройств: key_i = PBKDF2-HMAC-SHA256(мастер-секрет из
+//бинаря, salt_i, итерации), E_i = AES-256-GCM(key_i, DK); DK шифрует сам blob.
+//Криптографию выполняет системный javax.crypto (Android API): приложение не может
+//использовать libcrypto.so системы (не в public.libraries.txt), а свои .so в APK
+//таскать не нужно. Свой код в списке -> разворачиваем DK -> данные доступны.
 static QString slsPosledneyayaOshestka;//Текст ошибки распаковки для журнала приложения.
 
 static bool yniChistitIsklyuchenie(JNIEnv* pEnv);//true если было исключение Java.
@@ -394,7 +394,7 @@ struct TarRasparshivatel {//Минимальный ustar-парсер поток
     QString strKatalogPriemnik;
     QByteArray slsBufer;
     int untPoziciya = 0;
-    qint64 ullOstatokFaila = -1;//-1 заголовок ждём, >=0 данные файла пишем
+    qint64 ullOstatokFaila = -1;//1 заголовок ждём, >=0 данные файла пишем
     qint64 ullPropusk = 0;//выравнивание файла до границы 512 байт
     bool blPisatVFail = false;//false у skip-записей (не файлы): данные просто глотаем
     QFile odrFail;
@@ -441,7 +441,7 @@ struct TarRasparshivatel {//Минимальный ustar-парсер поток
                 continue;
             }
             if(ullPropusk > 0 && ullOstatokFaila < 0){
-                //-- выравнивание ПОСЛЕ записанных данных файла: выбрасываем --
+                //выравнивание ПОСЛЕ записанных данных файла: выбрасываем
                 qint64 ullZaberu = qMin(ullPropusk, qint64(untDostupno));
                 untPoziciya += int(ullZaberu);
                 ullPropusk -= ullZaberu;
@@ -626,8 +626,8 @@ static bool rashifrovatIRaspostavit(const QString& strRabochiPut,
              << "poz" << odrParser.untPoziciya << "buf" << odrParser.slsBufer.size();
     return blResult;
 }
-#endif // MENTOR_DATA_ENCRYPTED
-#else // !Q_OS_ANDROID
+#endif//MENTOR_DATA_ENCRYPTED
+#else//!Q_OS_ANDROID
 ///////////////////////////////////////////////////////
 //---A V R O R A / D E S K T O P :   К А Т А Л О Г---//
 ///////////////////////////////////////////////////////
@@ -651,7 +651,7 @@ static QString polKatalogBundlya(){
 static bool kopirovatFailEsliIzmenilsya(const QString& strIsthPut, const QString& strFailPut,
                                         bool blForce){//Копирует, если размера нет или он другой.
     qint64 dlinaIsth = QFileInfo(strIsthPut).size();
-    qint64 dlinaFaila = QFileInfo(strFailPut).size();//-1 если файла ещё нет — точно копируем.
+    qint64 dlinaFaila = QFileInfo(strFailPut).size();//1 если файла ещё нет — точно копируем.
     if(!blForce && dlinaIsth == dlinaFaila && dlinaFaila >= 0)
         return true;//Файл уже на месте и совпадает по размеру.
     if(QFile::exists(strFailPut) && !QFile::remove(strFailPut)){
@@ -686,9 +686,9 @@ static bool sinhronizovatKatalogFailov(const QString& strIsthDir, const QString&
     }
     return blResult;
 }
-#endif // Q_OS_ANDROID
+#endif//Q_OS_ANDROID
 
-#endif // MENTOR_DB_MOBILE
+#endif//MENTOR_DB_MOBILE
 
 QString DCAssets::polDataPut(const QString& strImyaKataloga){//Каталог данных приложения + подкаталог.
 /////////////////////////////////////////////////////
@@ -701,8 +701,8 @@ QString DCAssets::polDataPut(const QString& strImyaKataloga){//Каталог д
     if(QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0){
         //Аврора: песочница sailjail сохраняет записи только в whitelist-каталогах вида
         //org/app. AppDataLocation без organizationName даёт ~/.local/share/ru.druidcat.mentor
-        //точечным именем - записи в нём теряются при выходе из приложения (продолжение #810).
-        //Фиксируем тот же whitelist-путь, что у dchelper (dckey.dc) и настроек (#750).
+//точечным именем - записи в нём теряются при выходе из приложения (продолжение).
+        //Фиксируем тот же whitelist-путь, что у dchelper (dckey.dc) и настроек .
         strDomPut = QDir(QDir::homePath()).filePath(".local/share/ru.druidcat/mentor");
     }
     else {
@@ -763,7 +763,7 @@ bool DCAssets::obnovitRabochieData(const QString& strRabochiPut){//Синхро�
     blForce = !strWersiyaIzPaketa.isEmpty() && strWersiyaIzPaketa != strWersiyaVKataloge;
     blResult = sinhronizovatKatalog("workingdata", strRabochiPut, odrAssets, pMenedjerAssets,
                                     odrEnv.jniEnv(), blForce);
-#endif // MENTOR_DATA_ENCRYPTED
+#endif//MENTOR_DATA_ENCRYPTED
 #else
     QString strKatalogBundlya = polKatalogBundlya();//Откуда брать workingdata (RPM/проект).
     if(strKatalogBundlya.isEmpty()){
@@ -779,18 +779,21 @@ bool DCAssets::obnovitRabochieData(const QString& strRabochiPut){//Синхро�
         return false;
     }
     blResult = sinhronizovatKatalogFailov(strKatalogBundlya, strRabochiPut, blForce);
-#endif // Q_OS_ANDROID
+#endif//Q_OS_ANDROID
     qDebug() << "DCAssets::obnovitRabochieData: версия бандла:" << strWersiyaIzPaketa
              << ", принудительно:" << blForce << ", скопировано файлов:" << untSkopirovanoFailov
              << ", время (мс):" << odrTajmer.elapsed() << ", успех:" << blResult;
     return blResult;
-#endif // MENTOR_DB_MOBILE
+#endif//MENTOR_DB_MOBILE
 }
 
 QString DCAssets::polPosledneyayaOshestka(){//Текст ошибки распаковки пакета (пусто если ок).
+///////////////////////////////////////////////////////////////
+//---П О С Л Е Д Н Я Я   О Ш И Б К А   Р А С П А К О В К И---//
+///////////////////////////////////////////////////////////////
 #if defined(MENTOR_DATA_ENCRYPTED) && defined(MENTOR_DB_MOBILE)
     return slsPosledneyayaOshestka;
 #else
     return QString();
-#endif // MENTOR_DATA_ENCRYPTED && MENTOR_DB_MOBILE
+#endif//MENTOR_DATA_ENCRYPTED && MENTOR_DB_MOBILE
 }

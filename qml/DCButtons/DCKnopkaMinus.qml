@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item{
@@ -79,7 +79,7 @@ Item{
             if(root.enabled){//Если активирована кнопка, то...
                 rctKnopkaMinus.border.color = tphKnopkaMinus.pressed
                         ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                //rctKnopkaMinus.border.color = maKnopkaMinus.containsMouse
+                          //rctKnopkaMinus.border.color = maKnopkaMinus.containsMouse
                           ?Qt.darker(clrKnopki,root.maxDarker):clrKnopki
             }
             else//Если деактивирована кнопка, то...

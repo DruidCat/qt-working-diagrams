@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -37,13 +37,13 @@ Item {
 	focus: true//Обязательно, иначе на Андроид экранная клавиатура не открывается.
     //Сигналы.
     signal clickedNazad();//Сигнал нажатия кнопки Назад
-    signal clickedInfo();//Сигнал  нажатия кнопки Инструкция.
+    signal clickedInfo();//Сигнал нажатия кнопки Инструкция.
     signal clickedPolKatalog();//Сигнал нажатия кнопки открытия папки в которой сохранён Каталог документов.
     signal clickedUstKatalog();//Сигнал нажатия кнопки Задать папку сохранения,сохраняем путь папки с Каталога
     signal signalZagolovok(var strZagolovok);//Сигнал, когда передаём новую надпись в Заголовок.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
-    //Функции. 
-    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
+    ///Функции.
+    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if(event.key === Qt.Key_N){//Если нажата клавиша N, то...
                 if((knopkaSozdat.visible &knopkaSozdat.enabled) && (knopkaStart.visible&&knopkaStart.enabled))
@@ -74,7 +74,7 @@ Item {
                 }
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     } 
     MouseArea {//Если кликнуть на пустую зону, свернётся Меню. Объявлять в начале Item. До других MouseArea.
         anchors.fill: tmZagolovok
@@ -87,7 +87,7 @@ Item {
     function fnClickedEscape(){//Функция нажатия кнопки Escape.
         root.signalToolbar("");//Делаем пустую строку в Toolbar.
         copyStart.visible = false;//Делаем невидимый Вопрос "начать создание каталога".
-        menuSpisok.visible = false;//Делаем невидимым всплывающее меню. 
+        menuSpisok.visible = false;//Делаем невидимым всплывающее меню.
     }
     function fnClickedNazad() {//Функция нажатия кнопки Назад.
         if(tmrLogo.running)//Если запущен процесс создания каталогов документов, то...
@@ -199,7 +199,7 @@ Item {
             anchors.verticalCenter: tmZagolovok.verticalCenter; anchors.right: tmZagolovok.right
             clrKnopki: root.clrTexta; clrFona: root.clrFona
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapZagolovokLevi
-			onClicked: fnClickedInfo();//Функция нажатия Информации. 
+			onClicked: fnClickedInfo();//Функция нажатия Информации.
         } 
         DCVopros{
             id: copyStart

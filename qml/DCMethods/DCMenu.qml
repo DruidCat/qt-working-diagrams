@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 
 import "qrc:/js/jsJSON.js" as JSMenu
 //DCMenu - ШАБЛОН ВСПЛЫВАЮЩЕГО МЕНЮ НАСТРОЕК.
@@ -54,7 +54,7 @@ Item {
                 }
                 Component.onCompleted: {//Когда текст нарисовался, расчитываю его длину.
 					if (!txtText || !rctText) return;//Если объект уничтожен, просто выходим
-					if (rctText.height <= 0) return; // Защита от отрицательного или нулевого размера
+					if (rctText.height <= 0) return;//Защита от отрицательного или нулевого размера
                     if(rctText.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize; ltShag<rctText.height-root.ntCoff; ltShag++){
                             if(txtText.width < rctText.width){//Если длина текста меньше динны строки
@@ -83,7 +83,7 @@ Item {
 				}
 				onWidthChanged: {//Если длина строки изменилась, то...
 					if (!txtText || !rctText) return;//Если объект уничтожен, просто выходим
-					if (rctText.height <= 0) return; // Защита от отрицательного или нулевого размера
+					if (rctText.height <= 0) return;//Защита от отрицательного или нулевого размера
                     if(rctText.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize; ltShag<rctText.height-root.ntCoff; ltShag++){
                             if(txtText.width < rctText.width){//Если длина текста меньше динны строки
@@ -96,7 +96,7 @@ Item {
 						}
 					}
 					else{//Если длина строки меньше длины текста, то...
-						for(let ltShag = txtText.font.pixelSize; ltShag > 0; ltShag--){//Цикл уменьшения 
+						for(let ltShag = txtText.font.pixelSize; ltShag > 0; ltShag--){//Цикл уменьшения
                             if(txtText.width > rctText.width)//Если текст дилиннее строки, то...
 								txtText.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 							else break;//Для выхода из цикла, как только условие выполнено
@@ -106,7 +106,7 @@ Item {
                 onHeightChanged: {//Если изменилась высота, значит изменился размер Шрифта в StrMenu.
                     Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться высота!
 						if (!txtText || !rctText) return;//Если объект уничтожен, просто выходим
-						if (rctText.height <= 0) return; // Защита от отрицательного или нулевого размера
+						if (rctText.height <= 0) return;//Защита от отрицательного или нулевого размера
                         if(rctText.width > txtText.width){//Если длина строки больше длины текста, то...
                             for(var ltShag=txtText.font.pixelSize;ltShag<rctText.height-root.ntCoff;ltShag++){
                                 if(txtText.width < rctText.width){//Если длина текста меньше динны строки

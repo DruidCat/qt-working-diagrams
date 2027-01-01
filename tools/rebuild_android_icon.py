@@ -38,7 +38,7 @@ def main():
     fg = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
     side = int(CANVAS * 0.66)
     fg.alpha_composite(art.resize((side, side), Image.Resampling.LANCZOS),
-                       ((CANVAS - side) // 2, (CANVAS - side) // 2))
+                       ((CANVAS - side)//2, (CANVAS - side) // 2))
     res = os.path.join(root, "android", "res")
     nodpi = os.path.join(res, "drawable-nodpi")
     anydpi = os.path.join(res, "drawable-anydpi-v26")
@@ -50,7 +50,7 @@ def main():
     with open(os.path.join(res, "values", "colors.xml"), "w", encoding="utf-8") as f:
         f.write(COLORS_XML)
     px = fg.load()
-    assert px[CANVAS // 2, CANVAS // 2][3] == 255, "центр не крытый"
+    assert px[CANVAS//2, CANVAS // 2][3] == 255, "центр не крытый"
     semi = sum(1 for p in fg.getdata() if 0 < p[3] < 255)
     print("foreground %dx%d, AA-пикселей=%d" % (CANVAS, CANVAS, semi))
     print("готово: drawable-anydpi-v26/icon.xml, drawable-nodpi/ic_launcher_foreground.png")

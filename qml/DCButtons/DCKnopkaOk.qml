@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item{
@@ -20,10 +20,10 @@ Item{
     opacity: 1
     //Сигналы.
     signal clicked();
-    //Функции. 
+    ///Функции.
     //Экранная клавиатура Android набирает последнее слово в preedit-буфер и не
     //успевает передать его в text до клика ОК: значение сохранялось без конца
-    //или пустым. Вставляем preedit в поле до обработки клика (#805).
+    //или пустым. Вставляем preedit в поле до обработки клика .
     function fnCommitPreedit() {
         var itm = Window.window ? Window.window.activeFocusItem : null//Активное поле
         if (itm && itm.preeditText) {//Если поле в наборе с preedit, то...
@@ -48,7 +48,7 @@ Item{
         anchors.fill: root
 		enabled: root.enabled
         onClicked: {
-            fnCommitPreedit()//Коммит набора до чтения значений формой (#805).
+            fnCommitPreedit()//Коммит набора до чтения значений формой .
             if(root.enabled)//Если активирована кнопка, то...
                 root.clicked();//Обрабатываем клик.
         }

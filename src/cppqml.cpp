@@ -6,10 +6,10 @@
 #include <QSysInfo>//Определение ОС по /etc/os-release (ID=auroraos на Авроре).
 #include <QLocale>//системная локаль для языка интерфейса по умолчанию.
 #include <QTranslator>//переводчик английского интерфейса (:i18n/mentor_en.qm).
-#include <QQmlEngine>//retranslate() страниц QML при смене языка.
+#include <QQmlEngine>//retranslate страниц QML при смене языка.
 #include <QCoreApplication>//qApp - установка/снятие переводчика.
-#include <QGuiApplication>//clipboard() - буфер обмена при копировании кода устройства.
-#include <QClipboard>//setText() - запись текста кода в буфер обмена.
+#include <QGuiApplication>//clipboard - буфер обмена при копировании кода устройства.
+#include <QClipboard>//setText - запись текста кода в буфер обмена.
 
 #ifdef Q_OS_ANDROID
 #include <QDir>
@@ -19,10 +19,10 @@
 /////////////////////////////////////
 //---A N D R O I D   Д О С Т У П---//
 /////////////////////////////////////
-// На Android домашняя папка Проводника (DCFileDialog) берётся из
-// standardLocations, а это песочница приложения, где документов пользователя нет.
-// Здесь домашней делается общая папка «Документы» устройства, доступ к которой
-// даёт системное разрешение «Доступ ко всем файлам» (MANAGE_EXTERNAL_STORAGE).
+//На Android домашняя папка Проводника (DCFileDialog) берётся из
+//standardLocations, а это песочница приложения, где документов пользователя нет.
+//Здесь домашней делается общая папка «Документы» устройства, доступ к которой
+//даёт системное разрешение «Доступ ко всем файлам» (MANAGE_EXTERNAL_STORAGE).
 static QString polAndroidDocumentPut(){//Вернуть путь общей папки «Документы».
     QJniObject m_pOdrDir = QJniObject::callStaticObjectMethod("android/os/Environment",
             "getExternalStorageDirectory", "()Ljava/io/File;");//Корень хранилища.
@@ -78,13 +78,13 @@ static void zaprosAndroidVneshniyDostup(bool blAppStraniza){//Открыть с�
             zaprosAndroidVneshniyDostup(false);
     }
 }
-#endif // Q_OS_ANDROID
+#endif//Q_OS_ANDROID
 
 ///////////////////////////////////////////////////
 //---К Р О С С П Л А Т Ф О Р М А   Р Е Е С Т Р---//
 ///////////////////////////////////////////////////
 //Единая пара имён для всех ОС: организация druidcat, приложение ru.druidcat.mentor.
-//Windows — реестр HKCU\Software\druidcat\ru.druidcat.mentor, macOS/iOS — plist в ~/Library/Preferences,
+//Windows — реестр HKCU\Software\druidcat\ru.druidcat.mentor, macOS/iOS — plist в ~/Library/Preferences
 //Linux (десктоп) — INI ~/.config/druidcat/ru.druidcat.mentor.conf, Android — INI в каталоге приложения.
 static const QString REESTR_ORG = QStringLiteral("druidcat");//Организация в хранилище настроек.
 static const QString REESTR_APP = QStringLiteral("ru.druidcat.mentor");//Приложение в хранилище настроек.
@@ -92,7 +92,7 @@ static QSettings* sozdatNastroikiReestra(DCCppQml* vladelica){//Создать �
     if(QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0){
         //Аврора: приложение работает в песочнице (sailjail), которая разрешает запись только в
         //~/.config/ru.druidcat/mentor/ — пара имён из блока [X-Application] desktop-файла пакета.
-        //QSettings с произвольной организацией песочница молча блокирует (задача #750).
+        //QSettings с произвольной организацией песочница молча блокирует.
         QString putKatalogNastroek = QDir::homePath() + "/.config/ru.druidcat/mentor";
         QDir().mkpath(putKatalogNastroek);//Создать каталог, если его нет.
         return new QSettings(putKatalogNastroek + "/" + REESTR_APP + ".conf",
@@ -158,7 +158,7 @@ DCCppQml::DCCppQml(QObject* proditel) : QObject{proditel},
 //---К О Н С Т Р У К Т О Р---//
 ///////////////////////////////
     QString strImyaDB = "druidcat.db";//Имя БД таблиц с титулом, списками, элементами, данными.
-    QString strImyaDBData = "druiddat.db";// Имя БД с файлами документов.
+    QString strImyaDBData = "druiddat.db";//Имя БД с файлами документов.
 	QString strLoginDB = "druidcat";//Логин входа в БД.
 	QString strParolDB = "druidcat";//Пароль входа в БД.
     quint64 ullSpisokMax = 999;//Максимальное количество Списков.
@@ -170,7 +170,7 @@ DCCppQml::DCCppQml(QObject* proditel) : QObject{proditel},
     QStringList slsDomPut = QStandardPaths::standardLocations(QStandardPaths::DocumentsLocation);
     m_strDomPut = slsDomPut.first();//Переменная хранящая путь домашнего каталога.
 #ifdef Q_OS_ANDROID
-    //Задача #27: standardLocations на Android выдаёт песочницу приложения, поэтому
+//Задача: standardLocations на Android выдаёт песочницу приложения, поэтому
     //домашней папкой делаем общую «Документы» устройства (Документы пользователя).
     QString strAndroidDom = polAndroidDocumentPut();
     if(!strAndroidDom.isEmpty())
@@ -187,19 +187,19 @@ DCCppQml::DCCppQml(QObject* proditel) : QObject{proditel},
     QString strMentorPut = DCAssets::polDataPut(strKatalogDB);
     DCAssets::obnovitRabochieData(strMentorPut);
 #ifdef MENTOR_DATA_ENCRYPTED
-    //Если защищённый пакет не распаковался (например устройство не зарегистрировано),
+//Если защищённый пакет не распаковался (например устройство не зарегистрировано)
     //сообщим в журнал после завершения конструктора: signalDebug->slotDebug будет связан.
     QTimer::singleShot(0, this, [this]() {
         const QString strOshestkaRaspakovi = DCAssets::polPosledneyayaOshestka();
         if(!strOshestkaRaspakovi.isEmpty())
             slotDebug(strOshestkaRaspakovi);
     });
-#endif // MENTOR_DATA_ENCRYPTED
+#endif//MENTOR_DATA_ENCRYPTED
     strKatalogDebug = QDir(strMentorPut).filePath(strKatalogDebug);//Логи рядом с данными.
 #else
     QString strMentorPut;
     if(QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0){
-        //Issue #810: на Aurora запуск с иконки идёт в песочнице, текущий каталог
+//на Aurora запуск с иконки идёт в песочнице, текущий каталог
         //в ней временный и чистится между запусками - база и документы в
         //~/workingdata пропадали после перезагрузки. Пишем в каталог данных
         //приложения, как в сборке MENTOR_DB_MOBILE (polDataPut его создаёт).
@@ -219,7 +219,7 @@ DCCppQml::DCCppQml(QObject* proditel) : QObject{proditel},
         }
         strMentorPut = odrMentor.path();//Присваеваем переменной каталог приложения.
     }
-#endif // MENTOR_DB_MOBILE
+#endif//MENTOR_DB_MOBILE
 
     strImyaDB = QDir(strMentorPut).filePath(strImyaDB);//каталог + файл
     strImyaDBData  = QDir(strMentorPut).filePath(strImyaDBData);//каталог + файл.
@@ -361,10 +361,10 @@ void DCCppQml::polReestr(){//Чтение настроек программы
     m_untX = m_pSttReestr->value("/x_okna", 0).toUInt();//Читаем X координату окна, по умолчанию 0
     m_blPdfMentor = m_pSttReestr->value("/pdf_mentor", true).toBool();//Просмотрщик документов, по умол 1
 #ifdef Q_OS_ANDROID
-    m_blPdfMentor = true;//На Android собственный просмотрщик PDF всегда включён (#816).
+    m_blPdfMentor = true;//На Android собственный просмотрщик PDF всегда включён .
 #endif
     if (QSysInfo::productType().compare(QStringLiteral("auroraos"), Qt::CaseInsensitive) == 0)
-        m_blPdfMentor = true;//На Авроре собственный просмотрщик PDF всегда включён (#816).
+        m_blPdfMentor = true;//На Авроре собственный просмотрщик PDF всегда включён .
     m_blAppRedaktor = m_pSttReestr->value("/app_redaktor", true).toBool();//Читаем флаг редактора, по умол 1
     m_untShrift = m_pSttReestr->value("/shrift", 1).toUInt();//Читаем шрифт, по умол 1-средний
     m_strKatalogPut = m_pSttReestr->value("/katalog_put", QDir::toNativeSeparators(m_strDomPut)).toString();
@@ -389,9 +389,15 @@ void DCCppQml::polReestr(){//Чтение настроек программы
     m_pSttReestr->endGroup();//Закрываем группу /Настройки
 }
 void DCCppQml::ustQmlEngine(QQmlEngine* pQmlEngine){//сохраняем движок QML.
-    m_pQmlEngine = pQmlEngine;//Указатель нужен для retranslate() при смене языка.
+///////////////////////////////////////////////////
+//---С О Х Р А Н Е Н И Е   Д В И Ж К А   Q M L---//
+///////////////////////////////////////////////////
+    m_pQmlEngine = pQmlEngine;//Указатель нужен для retranslate при смене языка.
 }
 void DCCppQml::ustStrYazik(const QString& strYazik){//смена языка интерфейса.
+/////////////////////////////////////////////////////
+//---С М Е Н А   Я З Ы К А   И Н Т Е Р Ф Е Й С А---//
+/////////////////////////////////////////////////////
     QString strNovyj = strYazik.toLower();//"EN" и "en" - одно значение.
     if(strNovyj != QStringLiteral("en"))//прочих языков нет - всё остальное русский.
         strNovyj = QStringLiteral("ru");
@@ -405,6 +411,9 @@ void DCCppQml::ustStrYazik(const QString& strYazik){//смена языка ин
     emit strYazikChanged();//Излучаем сигнал об изменении языка.
 }
 void DCCppQml::privestPerevodchik(){//установка/снятие QTranslator по strYazik.
+///////////////////////////////////////////////////
+//---У С Т А Н О В К А   П Е Р Е В О Д Ч И К А---//
+///////////////////////////////////////////////////
     if(m_pPerevodchik){//Переводчик установлен - снять и удалить перед установкой нового.
         qApp->removeTranslator(m_pPerevodchik);//Снимаем переводчик с приложения.
         m_pPerevodchik->deleteLater();//Помечаем объект переводчика на удаление.
@@ -644,7 +653,7 @@ QString DCCppQml::strSpisokDB() {//Возвратить JSON строку Спи
     bool blPerviNovi = m_pDataSpisok->polSpisokPervi();//Первый в списке или нет? Строчка обязательна тут.
     if (blPerviNovi != m_blSpisokPervi){//Флаг изменился, например создали первый элемент списка.
         m_blSpisokPervi = blPerviNovi;//Приравниваем новый флаг.
-        emit blSpisokPerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+        emit blSpisokPerviChanged();//Иначе QML не пересчитает ntSortFixed .
     }
     return m_strSpisokDB;//И только после этого возвращаем её, это важно.
 }
@@ -786,7 +795,7 @@ QString DCCppQml::strElementDB() {//Возвратить JSON строку Эл�
     bool blPerviNovi = m_pDataElement->polElementPervi();//Первый элемент или нет? Строчка обязательна тут.
     if (blPerviNovi != m_blElementPervi){//Флаг изменился, например создали первый элемент списка.
         m_blElementPervi = blPerviNovi;//Приравниваем новый флаг.
-        emit blElementPerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+        emit blElementPerviChanged();//Иначе QML не пересчитает ntSortFixed .
     }
     return m_strElementDB;//И только после этого возвращаем её, это важно.
 }
@@ -921,7 +930,7 @@ QString DCCppQml::strDannieDB() {//Возвратить JSON строку с Д�
     bool blPerviNovi = m_pDataDannie->polDanniePervi();//Первые Данные или нет? Строчка обязательна тут.
     if (blPerviNovi != m_blDanniePervi){//Флаг изменился, например создали первый документ.
         m_blDanniePervi = blPerviNovi;//Приравниваем новый флаг.
-        emit blDanniePerviChanged();//Иначе QML не пересчитает ntSortFixed (#819).
+        emit blDanniePerviChanged();//Иначе QML не пересчитает ntSortFixed .
     }
     return m_strDannieDB;//И только после этого возвращаем её, это важно.
 }
@@ -1106,7 +1115,7 @@ void DCCppQml::setStrFileDialogPut(const QString& strFileDialogPutNovi){//Зап
     //strFileDialogPutNovi = sohranit; Задаёт текущую дерикторию.
     if(strFileDialogPutNovi == "start"){//Если это Старт, то...
 #ifdef Q_OS_ANDROID
-        //без доступа к хранилищу устройства Проводник покажет пустую папку,
+//без доступа к хранилищу устройства Проводник покажет пустую папку
         //поэтому открываем системную страницу «Доступ ко всем файлам» для нашего пакета.
         if(!blAndroidVneshniyDostup())//Если доступ ещё не выдан, то...
             zaprosAndroidVneshniyDostup(true);//Открыть страницу выдачи доступа.
@@ -1189,9 +1198,9 @@ QString DCCppQml::kodUstroystva() const {//Код устройства android_i
 /////////////////////////////////////////////////
 //---К О Д   У С Т Р О Й С Т В А   ( A N D R O I D )---//
 /////////////////////////////////////////////////
-// Система вычисляет android_id из связки (устройство + ключ подписи пакета),
-// поэтому значение одинаково у всех сборок, подписанных одним релизным ключом,
-// и отличается от того, что отдаёт `adb shell settings get secure android_id`.
+//Система вычисляет android_id из связки (устройство + ключ подписи пакета)
+//поэтому значение одинаково у всех сборок, подписанных одним релизным ключом
+//и отличается от того, что отдаёт `adb shell settings get secure android_id`.
 #ifdef Q_OS_ANDROID
     QJniObject m_pOdrContext = QNativeInterface::QAndroidApplication::context();
     if(!m_pOdrContext.isValid())
@@ -1231,7 +1240,8 @@ void DCCppQml::setStrDebug(QString& strDebugNovi){//Установить Нов�
     else{
         QString strVremya = QTime::currentTime().toString("HH:mm:ss");//В строку добавляем текущее время.
         QString strData = QDate::currentDate().toString("yyyy.MM.dd");
-        strDebugDataVremya = strData + "-" + strVremya + " " + strDebugNovi;//Добавляем двоеточие и само Сообщение.
+        //Добавляем дефис и само сообщение.
+        strDebugDataVremya = strData + "-" + strVremya + " " + strDebugNovi;
         m_pTimerDebug->start();//Запустить таймер.
     }
 	m_strDebug = strDebugNovi;
@@ -1256,7 +1266,7 @@ void DCCppQml::qdebug(QString strDebug){//Передаёт ошибки в QML �
 /////////////////////
 //---Q D E B U G---//
 /////////////////////
-    slotDebug(strDebug);//Передаём ошибку в метод Q_PROPERTY обязательно через slotDebug() для времени.
+    slotDebug(strDebug);//Передаём ошибку в метод Q_PROPERTY обязательно через slotDebug для времени.
 }
 bool DCCppQml::isPdfPoiskPusto(const QString strPoisk){//Пустой запрос на поиск?
 ///////////////////////////////////////////////////

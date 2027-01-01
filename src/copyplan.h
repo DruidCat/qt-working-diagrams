@@ -21,4 +21,4 @@ signals:
     void  		signalCopyPlan(bool);//Сигнал об окончании копирования. true -успех, false - ошибка.
 };
 
-#endif // COPYPLAN_H
+#endif//COPYPLAN_H

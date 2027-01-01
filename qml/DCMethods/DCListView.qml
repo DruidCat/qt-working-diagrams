@@ -1,5 +1,5 @@
-import QtQuick //2.15
-//DCListView -
+import QtQuick//2.15
+//DCListView
 Item {
     id: root
     //Свойства.
@@ -39,7 +39,7 @@ Item {
             return lsvZona.model
                     && typeof lsvZona.model.get === "function" && typeof lsvZona.model.move === "function"
         }
-        function fnUstWidget(i) {//Функция задающая  ListModel или ListView
+        function fnUstWidget(i) {//Функция задающая ListModel или ListView
             return fnIsListModel() ? lsvZona.model.get(i) : lsvZona.model[i]
         }
         function fnMoveItem(from, to) {//Функция меняющая местами элементы списка.
@@ -52,14 +52,14 @@ Item {
                 lsvZona.model.move(from, to, 1)//Используем move, который есть в моделе ListModel
             else {
                 //Модель — JS массив: пересобираем и переназначаем
-                var massivModel = lsvZona.model.slice()//Копируем в массив модель. slice()копирование в массив
+                var massivModel = lsvZona.model.slice()//Копируем в массив модель. sliceкопирование в массив
                 var it = massivModel.splice(from, 1)[0]//Удаляем один json {} блок from, и запоминаем его.
                 massivModel.splice(to, 0, it)//Вставляем удалённый блок it на позицию to. 0-элементов удалить.
                 lsvZona.model = massivModel//Присваеваем модель массива, где был удалён from и в ставлен в to
             }
             lsvZona.currentIndex = to//Задаём currentIndex и подсвечиваем его, как выбранный.
             lsvZona.positionViewAtIndex(to, ListView.Contain)
-            let ltOrder = []// Собираем порядок
+            let ltOrder = []//Собираем порядок
             if (cIsListModel) {//Если это ListModel, то...
                 for (let ltShag = 0; ltShag < lsvZona.model.count; ++ltShag) {
                     const cIndex = lsvZona.model.get(ltShag)
@@ -129,7 +129,7 @@ Item {
                     fnActivateCurrent();//Активируем горячую кнопку.
                 event.accepted = true;//Завершаем обработку эвента.
             }
-            //cppqml.strDebug = event.key;
+        //cppqml.strDebug = event.key
         }
         function fnActivateCurrent(){//Функция активация текущего элемента по Enter/Space (эмулируем клик)
             var vrIndex = currentIndex//Индекс действующий
@@ -166,7 +166,7 @@ Item {
                 property real ntDragPorogUmolch
                 //На тач-устройстве быстрый свайп = прокрутка списка: Flickable
                 //перехватывал жест до активации DragHandler, поэтому у верхнего
-                //элемента перетаскивание не начиналось (#802). После удержания
+//элемента перетаскивание не начиналось . После удержания
                 //пальца без движения (longPressed) порог понижаем - жест за элементом.
                 //Мышь не затронута (ветвление по типу устройства).
                 DragHandler {//Перетаскивание
@@ -197,7 +197,7 @@ Item {
                                                       drhDrag.centroid.position.y)
                             var midX = vrListView.contentItem.width * 0.5//Координата середины Х.
                             var dropIndex = vrListView.indexAt(midX, p.y)//Получаем индекс под курсором/пальце
-                            if (dropIndex < 0) {// Фолбэк, если indexAt попал в зазор (spacing)
+                            if (dropIndex < 0) {//Фолбэк, если indexAt попал в зазор (spacing)
                                 var h = rctZona.height + vrListView.spacing
                                 dropIndex = Math.round(p.y / Math.max(1, h))
                             }
@@ -214,7 +214,7 @@ Item {
                 TapHandler {//Клик + временная блокировка прокрутки
                     id: tphItem
                     enabled: root.enabled
-                    onLongPressed: {//Тач: после удержания без движения открываем drag (#802)
+                    onLongPressed: {//Тач: после удержания без движения открываем drag
                         if (root.isSort && index >= root.ntSortFixed &&
                             (point.device.type & 0x02/*PointerDevice::TouchDevices*/))
                             drhDrag.dragThreshold = 1//Жест после удержания - за элементом
@@ -245,7 +245,7 @@ Item {
                 Component.onCompleted:{//Когда текст отрисовался, нужно выставить размер шрифта.
 					if (!txtText || !rctZona) return;//Если объект уничтожен, просто выходим
                     ntDragPorogUmolch = drhDrag.dragThreshold//Фиксируем порог по умолчанию
-					if (rctZona.height <= 0) return; // Защита от отрицательного или нулевого размера
+					if (rctZona.height <= 0) return;//Защита от отрицательного или нулевого размера
                     if(rctZona.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize; ltShag<rctZona.height-root.ntCoff; ltShag++){
                             if(txtText.width < rctZona.width){//Если длина текста меньше динны строки
@@ -267,7 +267,7 @@ Item {
                 }
                 onWidthChanged: {//Если длина строки изменилась, то...
 					if (!txtText || !rctZona) return;//Если объект уничтожен, просто выходим
-					if (rctZona.height <= 0) return; // Защита от отрицательного или нулевого размера
+					if (rctZona.height <= 0) return;//Защита от отрицательного или нулевого размера
                     if(rctZona.width > txtText.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtText.font.pixelSize; ltShag<rctZona.height-root.ntCoff; ltShag++){
                             if(txtText.width < rctZona.width){//Если длина текста меньше динны строки
@@ -289,7 +289,7 @@ Item {
                 onHeightChanged: {//Если изменилась высота, значит изменился размер Шрифта в StrMenu.
                     Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться высота!
                         if (!txtText || !rctZona) return;//Если объект уничтожен, просто выходим
-                        if (rctZona.height <= 0) return; // Защита от отрицательного или нулевого размера
+                        if (rctZona.height <= 0) return;//Защита от отрицательного или нулевого размера
                         if(rctZona.width > txtText.width){//Если длина строки больше длины текста, то...
                             for(var ltShag=txtText.font.pixelSize;ltShag<rctZona.height-root.ntCoff;ltShag++){
                                 if(txtText.width < rctZona.width){//Если длина текста меньше динны строки

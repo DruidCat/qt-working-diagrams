@@ -42,4 +42,4 @@ signals:
     void		signalDebug(QString strDebug);//Испускаем сигнал со строчкой Лог
 						  
 };
-#endif // DATAELEMENT_H
+#endif//DATAELEMENT_H

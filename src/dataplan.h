@@ -41,4 +41,4 @@ signals:
     void  		signalFileDialogCopy(bool);//Сигнал статуса скопированного документа.
 };
 
-#endif // DATAPLAN_H
+#endif//DATAPLAN_H

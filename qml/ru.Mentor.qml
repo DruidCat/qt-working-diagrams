@@ -1,5 +1,5 @@
-﻿import QtQuick //2.15
-import QtQuick.Controls //2.15 //StackView
+﻿import QtQuick//2.15
+import QtQuick.Controls//2.15 //StackView
 import QtQml//Базовый модуль QML.
 
 import DCPages 1.0//Импортируем Страницы программы.
@@ -10,7 +10,7 @@ ApplicationWindow {
     //---О С Н О В Н Ы Е   Н А С Т Р О Й К И   П Р И Л О Ж Е Н И Я---//
     //vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv//
     //В сборке MENTOR_DB_MOBILE=ON (база и документы в пакете) флаг
-    //dbMobileMode из main.cpp равен true — тогда только РЕЖИМ РАБОТНИКА:
+//dbMobileMode из main.cpp равен true — тогда только РЕЖИМ РАБОТНИКА
     //добавлять/удалять/переименовывать данные в druidcat.db нельзя.
     readonly property bool isAdmin: dbMobileMode ? false : true//РЕЖИМ РАБОТНИКА в бандл-сборке.
     readonly property color clrKnopok: "#ee732d"//Корпаративный оранжевый
@@ -28,7 +28,7 @@ ApplicationWindow {
     property int ntCoff: 8
     //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^//
     ///////////////////////////////////////////////////////////////////
-	property bool isAurora: osAurora//Флаг передаётся из main.cpp (QSysInfo::productType() == "auroraos").
+	property bool isAurora: osAurora//Флаг передаётся из main.cpp (QSysInfo::productType == "auroraos").
     property bool isMobile: {//Переменная определяющая, мобильная это платформа или нет. true - мобильная.
         if((Qt.platform.os === "android") || (Qt.platform.os === "ios") || isAurora)//Если мобильная платформа
 			return true;//Это мобильная платформа.
@@ -67,20 +67,20 @@ ApplicationWindow {
     //Функции
     function ensureOnScreen() {//Функция не дающая окну оказаться вне видимой области экрана
         if (isMobile) return//Если мобильное устройство, выходим из функции.
-        // Может быть undefined до показа окна/привязки к монитору
+        //Может быть undefined до показа окна/привязки к монитору
         var scr = root.screen
         var a = null
 
         if (scr && scr.availableGeometry && scr.availableGeometry.width !== undefined) {
             a = scr.availableGeometry
         } else if (scr && scr.geometry && scr.geometry.width !== undefined) {
-            a = scr.geometry// fallback #1
+            a = scr.geometry//fallback #1
         } else {
             a = { x: 0, y: 0,
                   width: Screen.desktopAvailableWidth,
                   height: Screen.desktopAvailableHeight }//fallback #2 — первичный экран (без учёта панелей)
         }
-        if (!a || a.width === undefined || a.height === undefined) {// Если всё ещё нет валидной геометрии, то
+        if (!a || a.width === undefined || a.height === undefined) {//Если всё ещё нет валидной геометрии, то
             Qt.callLater(ensureOnScreen)//Через паузу попробуем позже
             return
         }
@@ -225,7 +225,7 @@ ApplicationWindow {
             textZagolovok: qsTr("АНИМАЦИЯ")
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrAnimaciya {
-                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка .
                     pgStrAnimaciya.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
                 }
 
@@ -316,7 +316,8 @@ ApplicationWindow {
                 toolbarWidth: pgStrInstrukciya.rctStrToolbar.width
                 toolbarHeight: pgStrInstrukciya.rctStrToolbar.height
                 radiusZona: pgStrInstrukciya.rctStrZona.radius//Радиус берём из настроек элемента qml
-                tapZagolovokLevi: pgStrInstrukciya.zagolovokLevi; tapZagolovokPravi: pgStrInstrukciya.zagolovokPravi
+                tapZagolovokLevi: pgStrInstrukciya.zagolovokLevi;
+                tapZagolovokPravi: pgStrInstrukciya.zagolovokPravi
                 tapToolbarLevi: pgStrInstrukciya.toolbarLevi; tapToolbarPravi: pgStrInstrukciya.toolbarPravi
                 isAdmin: root.isAdmin;//ПЕРЕДАЁМ ФЛАГ АМИНИСТРАТОРА В НАСТРОЙКИ.
                 isMobile: root.isMobile//Передаём флаг Мобильного приложения в настройки.
@@ -330,7 +331,7 @@ ApplicationWindow {
         }
         Stranica {//Создание Каталога
         ///////////////////////////////////////
-        ///С О З Д А Н И Е   К А Т А Л О Г А///
+        ///С О З Д А Н И Е К А Т А Л О Г А///
         ///////////////////////////////////////
             id: pgStrKatalog
             visible: false
@@ -396,7 +397,7 @@ ApplicationWindow {
             textZagolovok: cppqml.strTitul
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrSpisok {
-                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка .
                     pgStrSpisok.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
                 }
 
@@ -448,7 +449,7 @@ ApplicationWindow {
             clrFona: root.clrFona; clrTexta: root.clrKnopok; clrRabOblasti: root.clrStranic
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrElement {
-                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка .
                     pgStrElement.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
                 }
 
@@ -502,7 +503,7 @@ ApplicationWindow {
             clrRabOblasti: root.clrStranic
             zagolovokLevi: 1.3; zagolovokPravi: 1.3; toolbarLevi: 1.3; toolbarPravi: 1.3
             StrDannie {//Блок управления Данными, чтоб разгрузить Main.qml
-                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка .
                     pgStrDannie.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
                 }
 
@@ -535,7 +536,7 @@ ApplicationWindow {
                     root.modeFileDialog = "filedialog";//Открываем проводник для Данных.
                     pgStrFileDialog.textZagolovok = pgStrDannie.textZagolovok;//Заголовок Данных.
                     pgStrFileDialog.textToolbar = qsTr("Выберите PDF документ для добавления.")
-                    cppqml.strFileDialogPut = "start";//ВАЖНО!!! Обновляем каталог Проводника 
+                    cppqml.strFileDialogPut = "start";//ВАЖНО!!! Обновляем каталог Проводника
                     tmFileDialog.failVibor = true;//Проводник выбирает файлы.
                     stvStr.push(pgStrFileDialog);//Переключаемся на страницу Файлового Диалога.
                 }
@@ -567,7 +568,7 @@ ApplicationWindow {
             clrFona: root.clrFona; clrTexta: root.clrKnopok; clrRabOblasti: root.clrStranic
             zagolovokLevi: 3.7; zagolovokPravi: 3.7; toolbarLevi: 4.1; toolbarPravi: 5
             StrPdf {
-                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка (#791).
+                onSignalTextZagolovok: function(blVidim) {//Показывать/прятать надпись Заголовка .
                     pgStrPdf.blTextZagolovok = blVidim;//При открытом вводе надпись Заголовка скрыта.
                 }
 
@@ -603,7 +604,7 @@ ApplicationWindow {
 		}
         Stranica {//Страница Файловым Диалогом
         ///////////////////////////////////
-        ///Ф А Й Л О В Ы Й   Д И А Л О Г///
+        ///Ф А Й Л О В Ы Й Д И А Л О Г///
         ///////////////////////////////////
             id: pgStrFileDialog
             visible: false
@@ -651,7 +652,8 @@ ApplicationWindow {
                                 cppqml.strDebug = qsTr("В стороннем приложении план: ") + ltPdfUrl;//В лог
                                 cppqml.strDebug = qsTr("");//Затираем, чтоб не отображалось сообщение.
                                 Qt.callLater( function () {//Пауза, чтоб сообщение успело отобразиться выше.
-                                    pgStrPdf.textToolbar = qsTr("Открывается план.");//Оповещение пользователю.
+                                    //Оповещение пользователю.
+                                    pgStrPdf.textToolbar = qsTr("Открывается план.");
                                     Qt.callLater( function () {//Пауза, чтоб сообщение успело отобразиться выш
                                         Qt.openUrlExternally(ltPdfUrl)//Открываем pdf в стороннем app.
                                     })
@@ -822,9 +824,9 @@ ApplicationWindow {
         onActivated: root.fnAndroidNazad()//Действие равно нажатию кнопки Назад страницы.
     }
 
-    //Обработка аппаратной кнопки "Назад" Android: вызываем fnClickedNazad() текущей
-    //страницы. Она выполняет внутренние действия страницы и излучает сигнал clickedNazad,
-    //слот которого на корневой сцене делает переход stvStr.pop().
+//Обработка аппаратной кнопки "Назад" Android: вызываем fnClickedNazad текущей
+//страницы. Она выполняет внутренние действия страницы и излучает сигнал clickedNazad
+    //слот которого на корневой сцене делает переход stvStr.pop.
     function fnAndroidNazad(){
         var item = stvStr.currentItem//Текущая страница стека навигации.
         if(item === pgStrMenu) tmMenu.fnClickedVpered()//В Меню нет кнопки Назад, закрытие через Вперёд.

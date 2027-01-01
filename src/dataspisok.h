@@ -44,4 +44,4 @@ signals:
 	void signalDebug(QString strDebug);//Испускаем сигнал со строчкой Лог
 						  
 };
-#endif // DATASPISOK_H
+#endif//DATASPISOK_H

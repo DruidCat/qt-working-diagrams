@@ -157,7 +157,7 @@ Item {
         //скруглением, выступающая выше панели (на десктопе её нет). Панель рисуется своими
         //Rectangle, поэтому стандартный фон отключён.
         background: Item {}//Отключаем фон стиля, рисуем сами.
-        //Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз,
+//Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз
         //на десктопе они почти нулевые. Обнуляем, панель вровень с tmZona на всех ОС.
         topPadding: 0//Верхний отступ контента.
         bottomPadding: 0//Нижний отступ контента.
@@ -167,7 +167,8 @@ Item {
         width: sidebarWidth//ВАЖНО! ширина боковой панели зависит только от sidebarWidth.
         height: tmZona.height//Высота боковой панели по высоте инструкции.
         y: root.ntWidth * root.ntCoff + 3 * root.ntCoff//координату по Y брал из расчёта Stranica.qml
-		interactive: blSwipe && !maRuchka.isDrag//Присваивания interactive в ручке удаляются.false-не реагирует на свайпы.
+		//Присваивания interactive в ручке удаляются. false-не реагирует на свайпы.
+		interactive: blSwipe && !maRuchka.isDrag
         //Функции
         onPositionChanged: {//Если позиция изменяется у боковой панели, то...
             knopkaInfo.isInvers = position//Передаём сигнал кнопке,для отображения нужной позиции инверсивно
@@ -242,7 +243,7 @@ Item {
                     readonly property color clrRow: (index % 2 === 0)
                                                     ? root.clrFona
                                                     : Qt.tint(root.clrFona, Qt.rgba(1, 1, 1, 0.22))
-                    //В режиме Работника админские инструкции не видны и свёрнуты (#823).
+                    //В режиме Работника админские инструкции не видны и свёрнуты .
                     visible: root.isAdmin || !model.blAdmin
                     //Настройки
                     width: lsvInstrukcii.width - (srbVertical.visible ? srbVertical.width : 0)
@@ -282,10 +283,10 @@ Item {
                             }
                             event.accepted = true
                         } else if (event.key === Qt.Key_Up){//Если нажата стрелка вниз, то...
-                            fnStepCurrent(-1);//Переход к предыдущей видимой строке (#823).
+                            fnStepCurrent(-1);//Переход к предыдущей видимой строке .
                             event.accepted = true
                         } else if (event.key === Qt.Key_Down){//Если нажата стрелка вверх, то...
-                            fnStepCurrent(1)//Переход к следующей видимой строке (#823).
+                            fnStepCurrent(1)//Переход к следующей видимой строке .
                             event.accepted = true
                         } else if (event.key === Qt.Key_F1){//Если нажата F1, то...
                             fnClickedSidebar();//Функция открытия/закрытия боковой панели.

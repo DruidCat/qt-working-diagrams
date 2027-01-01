@@ -89,4 +89,4 @@ signals:
     void 		signalKatalogStop();//Окончание процесса копирования.
 };
 
-#endif // DATAKATALOG_H
+#endif//DATAKATALOG_H

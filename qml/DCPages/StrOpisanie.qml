@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -81,7 +81,7 @@ Item {
                 }
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     }
     function fnClickedNazad() {//Функция нажатия кнопки Назад
         txdZona.readOnly = true;//запрещаем редактировать текст.
@@ -222,19 +222,19 @@ Item {
         Connections {//Соединяем сигнал из C++ с действием в QML
             target: cppqml;//Цель объект класса С++ DCCppQml
             function onStrTitulOpisanieChanged(){//Слот, изменилось Описание в strTitulOpisanie(Q_PROPERTY)
-                txdZona.text = cppqml.strTitulOpisanie;//Отображаем проверенное описание через sql_encode()
+                txdZona.text = cppqml.strTitulOpisanie;//Отображаем проверенное описание через sql_encode
             }
         }
         Connections {//Соединяем сигнал из C++ с действием в QML
             target: cppqml;//Цель объект класса С++ DCCppQml
             function onStrSpisokOpisanieChanged(){//Слот, изменилось Описание в strSpisokOpisanie(Q_PROPERTY)
-                txdZona.text = cppqml.strSpisokOpisanie;//Отображаем проверенное описание через sql_encode()
+                txdZona.text = cppqml.strSpisokOpisanie;//Отображаем проверенное описание через sql_encode
             }
         }
         Connections {//Соединяем сигнал из C++ с действием в QML
             target: cppqml;//Цель объект класса С++ DCCppQml
             function onStrElementOpisanieChanged(){//Слот,изменилось Описание в strElementOpisanie(Q_PROPERTY)
-                txdZona.text = cppqml.strElementOpisanie;//Отображаем проверенное описание через sql_encode()
+                txdZona.text = cppqml.strElementOpisanie;//Отображаем проверенное описание через sql_encode
             }
         }
 	}

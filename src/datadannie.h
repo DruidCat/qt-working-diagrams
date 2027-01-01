@@ -60,4 +60,4 @@ signals:
 
 };
 
-#endif // DATADANNIE_H
+#endif//DATADANNIE_H

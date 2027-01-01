@@ -10,9 +10,9 @@ DataPlan::DataPlan(	QString strMentorPut, quint64 ullDannieMax, QObject* prodite
                 SIGNAL(signalCopyPlan(bool)),
                 this,
                 SLOT(slotCopyPlan(bool)));//Связываем сигнал статуса копирования документа.
-	//qdebug(); не работает, пока конструктор cppqml полностью не создастся.
+    //qdebug; не работает, пока конструктор cppqml полностью не создастся.
     m_blPlanPervi = true;//Первый План.(true)
-	m_strFileDialogPut = "";//Путь к каталогу, где лежит файл для записи.	
+	m_strFileDialogPut = "";//Путь к каталогу, где лежит файл для записи.
     m_strMentorPut = strMentorPut;//Присваеваем переменной каталог приложения.
     m_ullDannieMax = ullDannieMax;//Приравниваем максимальное количество Данных.
     if(m_ullDannieMax > 999)//Если больше 999, то...
@@ -29,8 +29,8 @@ DataPlan::~DataPlan(){//Деструктор
 bool DataPlan::dbStart(){//Создать первоначальные Данные.
 ///////////////////////////////////////////////////////////
 //---С О З Д А Т Ь   Т А Б Л И Ц У   Э Л Е М Е Н Т О В---//
-///////////////////////////////////////////////////////////	
-	//qdebug(); не работает, пока конструктор cppqml поностью не создастся.
+///////////////////////////////////////////////////////////
+    //qdebug; не работает, пока конструктор cppqml поностью не создастся.
 
     return true;
 }
@@ -143,7 +143,7 @@ bool DataPlan::copyPlan(QString strAbsolutPut, QString strImyaFaila){//Копи�
 	
 	return false;
 }
-void DataPlan::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DataPlan::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////

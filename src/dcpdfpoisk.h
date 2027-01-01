@@ -14,12 +14,12 @@
 //устроен «вечно»: у него нет сигнала окончания, счётчик недостоверен, и он
 //тихо сканирует страницы внутренним таймером. Потомок перехватывает эти
 //внутренние таймеры в timerEvent, гасит их и ведёт обход сам: своим тиком
-//100 мс двигает updatePage(страница) по одной странице за тик. Это ЕДИНСТВЕН-
-//НАЯ модель поиска в приложении: боковая панель, PdfMultiPageView (подсветка,
-//прыжок pageNavigator.jump, жёлтый полигон) и счётчики живут от неё одной,
-//поэтому гонки двух поисков больше нет. Роли строк — родные Qt (page,
+//100 мс двигает updatePage(страница) по одной странице за тик. Это ЕДИНСТВЕН
+//НАЯ модель поиска в приложении: боковая панель, PdfMultiPageView (подсветка
+//прыжок pageNavigator.jump, жёлтый полигон) и счётчики живут от неё одной
+//поэтому гонки двух поисков больше нет. Роли строк — родные Qt (page
 //indexOnPage, location, contextBefore, contextAfter), делегаты не менялись.
-//Класс добавляет свойства, на которые смотрит DCPdfMultiPageView.qml:
+//Класс добавляет свойства, на которые смотрит DCPdfMultiPageView.qml
 //currentResult, currentPage, count, currentResultLink, полигоны подсветки.
 class PoiskModelSkanirovannyj : public QPdfSearchModel {
     Q_OBJECT
@@ -46,7 +46,7 @@ public:
     void setCurrentResult(int ntNovyj);//Выбрать совпадение: клампим в [-1 .. count-1].
     int currentPage() const;//Страница выбранного совпадения, -1 если ничего не выбрано.
     int ntVsegoStrok() const;//Число найденных строк модели (родной count не переопределяем).
-    QPdfLink currentResultLink() const;//Ссылка выбранного результата для jump().
+    QPdfLink currentResultLink() const;//Ссылка выбранного результата для jump.
     QList<QPolygonF> currentResultBoundingPolygons() const;//Полигоны выбранного результата.
     Q_INVOKABLE QList<QPolygonF> boundingPolygonsOnPage(int ntStranica);//Все хиты страницы.
 public slots:
@@ -57,7 +57,7 @@ signals:
     void currentResultChanged();//Сменилось выбранное совпадение.
     void currentPageChanged();//Сменилась страница выбранного совпадения.
     void currentResultBoundingPolygonsChanged();//Сменились полигоны выбранного совпадения.
-    void currentPageBoundingPolygonsChanged();//Родное имя сигнала базовой QPdfSearchModel:
+    void currentPageBoundingPolygonsChanged();//Родное имя сигнала базовой QPdfSearchModel
     //DCPdfMultiPageView по нему перезапускает подсветку всех страниц (новые строки обхода).
 protected:
     void timerEvent(QTimerEvent* event) override;//Перехват и гашение таймеров базовой модели.
@@ -70,7 +70,7 @@ private:
 //Бизнес-логика поиска в pdf документе. Класс держит СВОЙ экземпляр QPdfDocument
 //и управляемую модель поиска, поэтому точно знает: когда поиск начался, сколько
 //страниц просмотрено, сколько найдено совпадений и когда обход реально закончен.
-//QML получает: isPoisk (поиск идёт), netSovpadenij (поиск окончен, ничего нет),
+//QML получает: isPoisk (поиск идёт), netSovpadenij (поиск окончен, ничего нет)
 //ntSchetchik (число совпадений), ntProgress (процент обхода), ntPageProsmotra
 //(номер просмотренной страницы). Для подсветки в PdfMultiPageView используется
 //штатный поиск того же вида, но его ходом мы не управляем: только строчками.

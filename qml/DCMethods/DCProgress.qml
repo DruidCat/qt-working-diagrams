@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 //Шаблон DCProgress.qml - состоит из области, которая показывает прогресс какого либо процесса
 Item {
     id: root

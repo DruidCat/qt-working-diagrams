@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCPoisk.qml - состоит из области, которая показывает искать в pdf документе.
@@ -26,7 +26,7 @@ Item {
     property bool isVidelit: false//true - режим выделения текства в pdf
     property bool isOpenedSidebar: false//true - открыта боковая панель
     property bool nichegoNet: false//true - поиск закончен и совпадений ноль (сигнал из C++)
-    property bool isMobile: false//true - мобильная платформа (#800: на ней кнопка
+    property bool isMobile: false//true - мобильная платформа (: на ней кнопка
     //Выделения не нужна, прокрутку pdf на мобилке обрабатывает Qt по умолчанию).
     //Настройки
     focus: true
@@ -78,7 +78,7 @@ Item {
                 else root.sgnZakritSidebar()//Закрыть боковую панель
                 event.accepted = true;//Завершаем обработку эвента.
             }
-			//console.log(event.key);
+		//console.log(event.key)
 		}
         DCKnopkaZakrit {//Кнопка Отмены поиска.
             id: knopkaZakrit
@@ -142,7 +142,7 @@ Item {
                 }
 				onTextChanged: {//Если текст изменился, то...
 					if (!rctText|| !txtPoisk) return;//Если объект уничтожен, выходим
-					if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+					if (rctText.height <= 0) return;//от отрицательного или нулевого размера
 					if(rctText.width > txtPoisk.width){//Если длина строки больше длины текста, то...
                     	for(var ltShag=txtPoisk.font.pixelSize; ltShag<root.ntWidth*root.ntCoff; ltShag++){
 							if(txtPoisk.width < rctText.width){//Если длина текста меньше динны строки
@@ -165,7 +165,7 @@ Item {
 			}
 			onWidthChanged: {//Если длина строки измениасть, то...
 				if (!rctText|| !txtPoisk) return;//Если объект уничтожен, выходим
-				if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctText.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctText.width > txtPoisk.width){//Если длина строки больше длины текста, то...
                 	for(var ltShag = txtPoisk.font.pixelSize;
 												ltShag<root.ntWidth*root.ntCoff; ltShag++){

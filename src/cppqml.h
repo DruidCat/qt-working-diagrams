@@ -7,7 +7,7 @@
 #include <QSettings>
 #include <QPointer>//безопасный указатель на движок QML.
 
-#include "dcdb.h"// IWYU pragma: keep //Подавляет предупреждение от clang.
+#include "dcdb.h"//IWYU pragma: keep //Подавляет предупреждение от clang.
 #include "dcclass.h"
 #include "datatitul.h"
 #include "dataspisok.h"
@@ -19,7 +19,7 @@
 #include "dcpdfpoisk.h"
 #include "dclogger.h"
 
-class QQmlEngine;//retranslate() при смене языка интерфейса.
+class QQmlEngine;//retranslate при смене языка интерфейса.
 class QTranslator;//переводчик английского интерфейса.
 class DCCppQml : public QObject {
     Q_OBJECT
@@ -225,7 +225,7 @@ public:
     uint 		untNastroikiMaxLength() const { return m_untNastroikiMaxLength; }//Макс длина строки текста
     QString 	polStrYazik() const { return m_strYazik; }//Возвращаем язык интерфейса ("ru"/"en").
     void 		ustStrYazik(const QString& strYazik);//Выставляем язык интерфейса, пишем в реестр.
-    void 		ustQmlEngine(QQmlEngine* pQmlEngine);//Сохраняем движок QML для retranslate() при смене языка.
+    void 		ustQmlEngine(QQmlEngine* pQmlEngine);//Сохраняем движок QML для retranslate при смене языка.
 
     QString		strTitul();//Получить имя Титула.
     void		setStrTitul(const QString& strTitulNovi);//Изменение имени Титула.
@@ -286,7 +286,7 @@ public:
     bool 		blPlanPervi();//Возвращает флаг Первый План?
     Q_INVOKABLE bool 	copyPlan(QString strImyaFaila);//Копировать файл Плана.
     Q_INVOKABLE QString polPutImyaPlan();//Получить полный путь с именем Плана.
-                                                           //
+
     Q_INVOKABLE bool 	isPdfPoiskPusto(const QString strPoisk);//Пустой запрос на поиск?
     Q_INVOKABLE bool 	isPdfPoiskTri(const QString strPoisk);//В запросе три и более символов?
 
@@ -377,8 +377,8 @@ public	slots:
 
 private:
     //---настройки-в-реестре---//
-    //Хранилище настроек кроссплатформенное: Windows — реестр HKCU\Software\druidcat,
-    //macOS/iOS — plist, Linux — INI в ~/.config, Android — INI в каталоге приложения,
+//Хранилище настроек кроссплатформенное: Windows — реестр HKCU\Software\druidcat
+//macOS/iOS — plist, Linux — INI в ~/.config, Android — INI в каталоге приложения
     //Аврора — файл в ~/.config/ru.druidcat/mentor (белый список песочницы приложения).
     QSettings* m_pSttReestr;//Объект настроек, вид хранилища выбирается по ОС в конструкторе.
     void ustReestr();//Запись настроек программы
@@ -451,6 +451,6 @@ private:
     DCClass* 		m_pdcclass = nullptr;//Указатель на класс часто используемых методов.
     DCLogger* 		m_pdclogger = nullptr;//Указатель на поток записи логов в файл.
     QTranslator* 	m_pPerevodchik;//переводчик английского, nullptr для русского.
-    QPointer<QQmlEngine> 	m_pQmlEngine;//движок QML, retranslate() при смене языка.
+    QPointer<QQmlEngine> 	m_pQmlEngine;//движок QML, retranslate при смене языка.
 };
-#endif // CPPQML_H
+#endif//CPPQML_H

@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import "qrc:/js/jsJSON.js" as JSZona
 import DCButtons 1.0//Импортируем кнопки
@@ -30,7 +30,7 @@ Item {
     property real tapZagolovokPravi: 1
     property real tapToolbarLevi: 1
     property real tapToolbarPravi: 1
-    property bool appRedaktor: false//true - включить Редактор приложения. 
+    property bool appRedaktor: false//true - включить Редактор приложения.
     property bool blZagolovok: false//Переименовать Заголовок, если true
     property int logoRazmer: 22//Размер Логотипа.
     property string logoImya: "mentor"//Имя логотипа в DCLogo
@@ -39,20 +39,20 @@ Item {
     //focus: true//Обязательно, иначе на Андроид экранная клавиатура не открывается.
     Keys.priority: Keys.AfterItem//Чтобы корневой StrSpisok не перехватывал события раньше списка lsvZona
     //Сигналы.
-	signal clickedMenu();//Сигнал нажатия кнопки Меню. 
+	signal clickedMenu();//Сигнал нажатия кнопки Меню.
 	signal clickedSozdat();//Сигнал нажатия кнопки Создать
 	signal clickedInfo();//Сигнал нажатия кнопки Информация
 	signal clickedSpisok(var strSpisok);//Сигнал когда нажат один из элементов Списка.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
     signal signalZagolovok(var strZagolovok);//Сигнал, когда передаём новую надпись в Заголовок.
-    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
-    //Функции. 
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка .
+    ///Функции.
 	Component.onCompleted: {//Когда страница загрузится...
 		Qt.callLater(function () {//Делаем паузу на такт, иначе не сработает фокус.
             lsvSpisok.fnFocus();//Установить фокус на lsvZona в lsvSpisok, чтоб клавиши работали листания
 		})
     }
-    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
+    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if(event.key === Qt.Key_N){//Если нажата клавиша N, то...
                 if(knopkaSozdat.visible)//Если кнопка Созать видимая, то...
@@ -99,7 +99,7 @@ Item {
                 }
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     }
     MouseArea {//Если кликнуть на tmZagolovok, свернётся Меню. Объявлять в начале Item.
         anchors.fill: tmZagolovok
@@ -295,7 +295,7 @@ Item {
             onClickedUdalit: function (strKod, strText) {//Слот нажатия кнопки Удалить
                 txuUdalit.visible = false;//Делаем невидимый запрос на удаление.
                 lsvSpisok.enabled = true;//Делаем кликабельную Зону.
-                if(cppqml.delStrSpisok(strKod))//Запускаю метод удаление Списка из БД,Элементов и  Документов
+                if(cppqml.delStrSpisok(strKod))//Запускаю метод удаление Списка из БД,Элементов и Документов
                     cppqml.strDebug = qsTr("Удалён список: ") + strText;//Запись в лог.
                 else
                     cppqml.strDebug = qsTr("Ошибка удаления списка: ") + strText;
@@ -330,13 +330,13 @@ Item {
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
 				radius: root.ntCoff/2
 				textInput.font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
-                //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
+//Буквы в виртуальной клавиатуре заглавные: форсируем верхний регистр
                 //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
                 textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
-                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта .
                     if(txnZagolovok.visible){//Если DCTextInput видим, то...
                         knopkaMenu.visible = false;//Кнопка Меню Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.
@@ -385,7 +385,7 @@ Item {
                 //clrTexta: "#00CC99"//Интересный изумрудный цвет.
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
                 model: JSZona.fnSpisokJSON()
-                ntSortFixed: cppqml.blSpisokPervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
+                ntSortFixed: cppqml.blSpisokPervi ? 1 : 0//Если первый элемент, то его нельзя таскать.
                 //Функции.
                 onSignalSort: function(jsonSpisok) {//Если произошла сортировка, то...
                     //jsonSpisok — это QVariantList из QVariantMap'ов ({kod, nomer}) сторона C++
@@ -457,7 +457,7 @@ Item {
 			}	
             DCMenu {
                 id: menuSpisok
-				visible: false//Невидимое меню. 
+				visible: false//Невидимое меню.
 				ntWidth: root.ntWidth
 				ntCoff: root.ntCoff
 				anchors.left: rctZona.left

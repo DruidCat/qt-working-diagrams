@@ -6,7 +6,7 @@ DCClass::DCClass(QObject* proditel) : QObject(proditel){
 //---К О Н С Т Р У К Т О Р---//
 ///////////////////////////////
 }
-bool DCClass::isEmpty(QString strTekst){//в строчке пусто, один или множество пробелов, то возвращается true. 
+bool DCClass::isEmpty(QString strTekst){//в строчке пусто, один или множество пробелов, то возвращается true.
 /////////////////////////////////////
 //---П У С Т А Я   С Т Р О К А ?---//
 /////////////////////////////////////
@@ -43,7 +43,7 @@ bool DCClass::isLabelFolder(QString strTekst){//Если это папка.lnk, 
 	int ntTekst = btrTekst.size();//Размер текста.
     if(!strTekst.isEmpty()){//Если cтрока не пустая, то...
 		if(ntTekst > 4){//Если больше 4, то может быть x.lnk, если меньше, то папка обычная...
-        	if (btrTekst[ntTekst-4] == '.'){//это может быть .lnk , то..
+        	if (btrTekst[ntTekst-4] == '.'){//это может быть .lnk, то..
 				if(((btrTekst[ntTekst-3]=='L')||(btrTekst[ntTekst-3]=='l'))
 						&&((btrTekst[ntTekst-2]=='N')||(btrTekst[ntTekst-2]=='n'))
 						&&((btrTekst[ntTekst-1]=='K')||(btrTekst[ntTekst-1]=='k'))){//Если это lnk, то...
@@ -60,7 +60,7 @@ bool DCClass::isHideFolder(QString strTekst){//Если папка скрыта�
 /////////////////////////////////////////////
     QByteArray btrTekst = strTekst.toUtf8();//переводим строчку в QByteArray
     if(!strTekst.isEmpty()){//Если cтрока не пустая, то...
-        if ((strTekst != ".")&&(strTekst != ".."))//Если это не . и не .., то..
+        if ((strTekst != ".")&&(strTekst != ".."))//Если это не . и не .. то..
             if(btrTekst[0] == '.')//Если имя папки начинается с '.', то...
                 return true;//Это скрытая папка.
     }
@@ -73,7 +73,7 @@ QString DCClass::baseName(QString strTekst){//Вернуть имя файла �
     QByteArray btrTekst = strTekst.toUtf8();//переводим строчку в QByteArray
     int ntTekst = btrTekst.size();//Количество символов в тексте.
 	int ntTochka = 0;//Какой символ точка по счёту
-    for(int ntShag = ntTekst-1; ntShag > 0; ntShag--){//Цикл подсчёта точки расширения. 
+    for(int ntShag = ntTekst-1; ntShag > 0; ntShag--){//Цикл подсчёта точки расширения.
         if(btrTekst[ntShag] == '.'){//Если это пустота, то...
             ntTochka = ntShag;//Приравниваем к счетчику
 			break;//Выходим из цикла.
@@ -99,7 +99,7 @@ QString DCClass::udalitPustotu(QString strTekst){//Удаляет пробелы
         if((btrTekst[ntShag] == ' ')||(btrTekst[ntShag] == '\n'))//Если это пустота, то...
             ntKolPustotiNachalo++;//+1
 		else//Если это не пустота, то...
-			break;//Если не было пустоты в первом символе, заканчиваю работу цикла 
+			break;//Если не было пустоты в первом символе, заканчиваю работу цикла
 	}
     if(ntTekst == ntKolPustotiNachalo)//Если это одни пустоты, то...
 		return "";//Возвращаем пустую строчку
@@ -108,7 +108,7 @@ QString DCClass::udalitPustotu(QString strTekst){//Удаляет пробелы
 			if((btrTekst[untShag] == ' ')||(btrTekst[untShag] == '\n'))//Если это пустота, то...
                 ntKolPustotiKonec++;//Считаю пустоты в конце текста.
 			else//Если это не пустота, то...
-				break;//Выходим из цикла, так как подсчитали количество пустот в конце текста.	
+				break;//Выходим из цикла, так как подсчитали количество пустот в конце текста.
 		}
 	}
 	//Собираем строку символов без пробелов с начала и конца.
@@ -171,7 +171,7 @@ QString DCClass::json_encode(QString strTekst){//Преобразует все �
 			btrStroka = btrStroka + btrTekst[untShag];//Собираем строку.
 		}
 		else//Если это обратная косая черта, то...
-			btrStroka = btrStroka + "\\\\";//Заменяем на \\\\ так экранируется данный символ для JSON.parse().
+			btrStroka = btrStroka + "\\\\";//Заменяем на \\\\ так экранируется данный символ для JSON.parse.
 	}
 	return QString(btrStroka);//Переводим набор символов в строку и возвращаем её.
 }
@@ -200,14 +200,14 @@ QString DCClass::sql_encode(QString strTekst){//Преобразует симв�
         if(btrTekst[untShag] == '\'')//Если (')
             btrStroka = btrStroka + "\"";//Добавляем экран перед кавычкой.
         else{
-            if(btrTekst[untShag] == '\\')// Если \, то земеняем на /
-                btrStroka = btrStroka + "/";//
+            if(btrTekst[untShag] == '\\')//Если \, то земеняем на /
+                btrStroka = btrStroka + "/";
             else{
-                if(btrTekst[untShag] == '*')// Если *, то земеняем на x
-                    btrStroka = btrStroka + "x";//
+                if(btrTekst[untShag] == '*')//Если *, то земеняем на x
+                    btrStroka = btrStroka + "x";
                 else{
-                    if(btrTekst[untShag] == ';')// Если ;, то земеняем на :
-                        btrStroka = btrStroka + ":";//
+                    if(btrTekst[untShag] == ';')//Если; то земеняем на
+                        btrStroka = btrStroka + ":";
                     else {
                         btrStroka = btrStroka + btrTekst[untShag];//Собираем строку.
                     }

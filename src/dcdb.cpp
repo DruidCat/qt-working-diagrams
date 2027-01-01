@@ -7,16 +7,16 @@ DCDB::DCDB(const QString strDriver, const QString strImyaDB, QString strImyaTabl
 ///////////////////////////////
 	ustDriverDB(strDriver);//Проверяем имя драйвера.
 	ustImyaDB(strImyaDB);//Проверяем имя БД.
-	m_strImyaTablici = strImyaTablici;//
+	m_strImyaTablici = strImyaTablici;
 	m_strHostName = "127.0.0.1";//Поумолчанию локальное расположение сервера с БД PostgreSQL
 	m_untPort = 5432;//Порт поумолчанию в PostgreSQL
 	m_strUserName = "postgres";//Пользователь по умолчанию в созданной БД PostgreSQL.
 	m_strPassword.clear();//Поумолчанию нет пароля.
 	m_slsGrafi.clear();//количество граф.
-	m_strPrimaryKey.clear();//
+	m_strPrimaryKey.clear();
 	/////коды/////
-	m_ntKodKolichestvo = 0;//
-	m_strKodImyaTablic.clear();//
+	m_ntKodKolichestvo = 0;
+	m_strKodImyaTablic.clear();
 }
 DCDB::DCDB(const QString strDriver, const QString strImyaDB, QObject* proditel)
     : QObject(proditel){
@@ -25,17 +25,17 @@ DCDB::DCDB(const QString strDriver, const QString strImyaDB, QObject* proditel)
 ///////////////////////////////
 	ustDriverDB(strDriver);//Проверяем имя драйвера.
 	ustImyaDB(strImyaDB);//Проверяем имя БД.
-	m_strImyaTablici = "";//
+	m_strImyaTablici = "";
 	m_strHostName = "127.0.0.1";//Поумолчанию локальное расположение сервера с БД PostgreSQL
 	m_untPort = 5432;//Порт поумолчанию в PostgreSQL
 	m_strUserName = "postgres";//Пользователь по умолчанию в созданной БД PostgreSQL.
 	m_strPassword.clear();//Поумолчанию нет пароля.
-	m_slsGrafi.clear();//
+	m_slsGrafi.clear();
 	m_ntKolGraf = 0;//количество граф.
-	m_strPrimaryKey.clear();//
+	m_strPrimaryKey.clear();
 	/////коды/////
-	m_ntKodKolichestvo = 0;//
-	m_strKodImyaTablic.clear();//
+	m_ntKodKolichestvo = 0;
+	m_strKodImyaTablic.clear();
 }
 DCDB::DCDB(QObject* proditel) : QObject(proditel){//Конструктор для QVector, без параметров.
 ///////////////////////////////
@@ -48,14 +48,14 @@ DCDB::DCDB(QObject* proditel) : QObject(proditel){//Конструктор дл�
 	m_untPort = 5432;//Порт поумолчанию в PostgreSQL
 	m_strUserName = "postgres";//Пользователь по умолчанию в созданной БД PostgreSQL.
 	m_strPassword.clear();//Поумолчанию нет пароля.
-	m_slsGrafi.clear();//
+	m_slsGrafi.clear();
 	m_ntKolGraf = 0;//количество граф.
-	m_strPrimaryKey.clear();//
+	m_strPrimaryKey.clear();
 	/////коды/////
-	m_ntKodKolichestvo = 0;//
-	m_strKodImyaTablic.clear();//
+	m_ntKodKolichestvo = 0;
+	m_strKodImyaTablic.clear();
 }
-bool DCDB::checkStatus(){//Открыть и закрыть Базу данных, для того чтобы проверить статус сети. 
+bool DCDB::checkStatus(){//Открыть и закрыть Базу данных, для того чтобы проверить статус сети.
 /////////////////////////////////////////
 //---П Р О В Е Р И Т Ь   С Т А Т У С---//
 /////////////////////////////////////////
@@ -103,7 +103,7 @@ bool DCDB::CREATE(QStringList slsGrafi){//Создать таблицу.
 			return false;//Возвращаем ошибку.
 		}
 	}
-	//Важен порядок if, для того, чтоб работала конструкция CREATE(QStringList());
+	//Важен порядок if, для того, чтоб работала конструкция CREATE(QStringList)
 	if(!slsGrafi.isEmpty()){//Если не пустой списток, то...
 		m_slsGrafi = slsGrafi;//Графы в таблице.
 		m_ntKolGraf = slsGrafi.size();//Количество граф.
@@ -116,7 +116,7 @@ bool DCDB::CREATE(QStringList slsGrafi){//Создать таблицу.
 		qdebug(tr("Ошибка 012 в DCDB::CREATE(): В Базе данных ")+m_strImyaDB+tr(" имя таблицы не заданно."));
 		return false;//Ошибка.
 	}
-	QString strPervayaGrafa(m_slsGrafi[0]);//Строка именно тут, для того чтоб не вызвать CREATE() постоянно.
+	QString strPervayaGrafa(m_slsGrafi[0]);//Строка именно тут, для того чтоб не вызвать CREATE постоянно.
 	if(strPervayaGrafa[0] == '#')//Если первый символ #(ПЕРВИЧНЫЙ КЛЮЧ), то...
 		m_strPrimaryKey = strPervayaGrafa.remove(0, 1);//Удаляем первый символ # и присваиваем
 	bool blFlagOshibki(true);//Успех функции
@@ -136,7 +136,7 @@ bool DCDB::CREATE(QStringList slsGrafi){//Создать таблицу.
 			emit signalSqlSoedinenie(true);//Сигнал соединения к postrgesql серверу.
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
 			///////////////////////////////////////////
-			/////П Р О В Е Р И Т Ь   Т А Б Л И Ц У/////
+			/////П Р О В Е Р И Т Ь Т А Б Л И Ц У/////
 			///////////////////////////////////////////
 			if(!sqlQuery.exec("SELECT * FROM \""+m_strImyaTablici+"\";")){//Если нет ТАБЛИЦЫ с заданным именем
 				QHash<QString,int> hshGrafi;//Хэшь, в котором будут храниться одинаковые графы
@@ -157,9 +157,9 @@ bool DCDB::CREATE(QStringList slsGrafi){//Создать таблицу.
 					//Цикл создания строчки запроса на создание столбиков в таблице
 					for(int ntStep = 0; ntStep < m_slsGrafi.size(); ntStep++){
 			    		if(ntStep)//Если это не нулевой элемент, то...
-			    			strSqlGrafi += ", \""+m_slsGrafi[ntStep]+"\" VARCHAR";//Добавляем запрос 
+			    			strSqlGrafi += ", \""+m_slsGrafi[ntStep]+"\" VARCHAR";//Добавляем запрос
 						else{//Если это нулевой элемент, т.е. первый, то...
-							QString strSqlType(" VARCHAR");//Переменная хранящая тип переменных в БД 
+							QString strSqlType(" VARCHAR");//Переменная хранящая тип переменных в БД
 							if(!m_strPrimaryKey.isEmpty()){//Если Первичный ключь не пустая строчка, то...
 								if(m_strDriver == "QPSQL"){//Если это PostgreSQL, то...
 									strSqlType = " SERIAL";//Присваиваем переменной данный тип
@@ -175,7 +175,7 @@ bool DCDB::CREATE(QStringList slsGrafi){//Создать таблицу.
 					if(blFlagOshibki){//Если не было ошибки, то...
 						strSqlGrafi += strSqlPK;//Добавляем запрос на первичный ключ, если он есть.
 						///////////////////////////////////////
-						/////С О З Д А Т Ь   Т А Б Л И Ц У/////
+						/////С О З Д А Т Ь Т А Б Л И Ц У/////
 						///////////////////////////////////////
 						if(!sqlQuery.exec("CREATE TABLE \""+m_strImyaTablici+"\" (" + strSqlGrafi + ");")){
 							qdebug(tr("Ошибка в 013 DCDB::CREATE(): В базе данных: ") + m_strImyaDB
@@ -233,7 +233,7 @@ bool DCDB::CREATE(){//Создать таблицу, при условии чт�
 			emit signalSqlSoedinenie(true);//Сигнал соединения к postrgesql серверу.
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
 			///////////////////////////////////////////
-			/////П Р О В Е Р И Т Ь   Т А Б Л И Ц У/////
+			/////П Р О В Е Р И Т Ь Т А Б Л И Ц У/////
 			///////////////////////////////////////////
 			if(!sqlQuery.exec("SELECT * FROM \""+m_strImyaTablici+"\";")){//Если нет ТАБЛИЦЫ с заданным именем
 				QHash<QString,int> hshGrafi;//Хэшь, в котором будут храниться одинаковые графы
@@ -254,9 +254,9 @@ bool DCDB::CREATE(){//Создать таблицу, при условии чт�
 					//Цикл создания строчки запроса на создание столбиков в таблице
 					for(int ntStep = 0; ntStep < m_slsGrafi.size(); ntStep++){
 			    		if(ntStep)//Если это не нулевой элемент, то...
-			    			strSqlGrafi += ", \""+m_slsGrafi[ntStep]+"\" VARCHAR";//Добавляем запрос 
+			    			strSqlGrafi += ", \""+m_slsGrafi[ntStep]+"\" VARCHAR";//Добавляем запрос
 						else{//Если это нулевой элемент, т.е. первый, то...
-							QString strSqlType(" VARCHAR");//Переменная хранящая тип переменных в БД 
+							QString strSqlType(" VARCHAR");//Переменная хранящая тип переменных в БД
 							if(!m_strPrimaryKey.isEmpty()){//Если Первичный ключь не пустая строчка, то...
 								if(m_strDriver == "QPSQL"){//Если это PostgreSQL, то...
 									strSqlType = " SERIAL";//Присваиваем переменной данный тип
@@ -272,7 +272,7 @@ bool DCDB::CREATE(){//Создать таблицу, при условии чт�
 					if(blFlagOshibki){//Если не было ошибки, то...
 						strSqlGrafi += strSqlPK;//Добавляем запрос на первичный ключ, если он есть.
 						///////////////////////////////////////
-						/////С О З Д А Т Ь   Т А Б Л И Ц У/////
+						/////С О З Д А Т Ь Т А Б Л И Ц У/////
 						///////////////////////////////////////
 						if(!sqlQuery.exec("CREATE TABLE \""+m_strImyaTablici+"\" (" + strSqlGrafi + ");")){
 							qdebug(tr("Ошибка в 163 DCDB::CREATE(): В базе данных: ") + m_strImyaDB
@@ -320,7 +320,7 @@ bool DCDB::DROP(){//Метод удаляющий таблицу в БД.
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса к БД
 			if(sqlQuery.exec("SELECT * FROM \""+m_strImyaTablici+"\";")){//Если есть ТАБЛИЦА с заданным именем
 				///////////////////////////////////////////////////
-				/////У Д А Л Я Е М   Т А Б Л И Ц У   И З   Б Д/////
+				/////У Д А Л Я Е М Т А Б Л И Ц У И З Б Д/////
 				///////////////////////////////////////////////////
 				if(!sqlQuery.exec("DROP TABLE "+m_strImyaTablici+";")){//Если не запустилось удаление таблицы
 					qdebug(tr("Ошибка 121 в DCDB::DROP(): В базе данных: ")+m_strImyaDB+tr(", в таблице: ")
@@ -385,10 +385,10 @@ bool DCDB::INSERT(QStringList slsGrafi, QStringList slsKolonki){//Вставит
 				}
 			}
 			///////////////////////////////////////
-			/////В С Т А В И Т Ь   Д А Н Н Ы Е/////
+			/////В С Т А В И Т Ь Д А Н Н Ы Е/////
 			///////////////////////////////////////
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
-			//Подгатавливаем запрос для БД
+		    //Подгатавливаем запрос для БД
 		    if (!sqlQuery.exec("INSERT INTO \""+m_strImyaTablici+"\" (" + strSqlGrafi + ") VALUES("
 					+ strSqlKolonki + ");")){//Если подготовленный запрос к БД не запустился, то...
 		        qdebug(tr("Ошибка 023 в DCDB::INSERT(): В базе данных: ") + m_strImyaDB
@@ -457,7 +457,7 @@ bool DCDB::UPDATE(QStringList slsGrafi, QStringList slsKolonki){//Обновит
                                                 + slsKolonki[untStep] + "'";//Запрос
 					}
 					///////////////////////////////////////
-					/////О Б Н О В И Т Ь   Д А Н Н Ы Е/////
+					/////О Б Н О В И Т Ь Д А Н Н Ы Е/////
 					///////////////////////////////////////
 					QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
 					if (!sqlQuery.exec("UPDATE \"" + m_strImyaTablici + "\" SET " + strSqlUpdate +
@@ -519,7 +519,7 @@ bool DCDB::UPDATE(QString strGrafa, QStringList slsKolonki){//Переимено
 			}
             else{//в ином случае...
 				/////////////////////////////////////////////////
-				/////П Е Р Е И М Е Н О В А Т Ь   Д А Н Н Ы Е/////
+				/////П Е Р Е И М Е Н О В А Т Ь Д А Н Н Ы Е/////
 				/////////////////////////////////////////////////
                 QSqlQueryModel* pqrmModel = new QSqlQueryModel(this);
 	    		pqrmModel->setQuery(QSqlQuery(("SELECT * FROM \""+ m_strImyaTablici + "\" WHERE \""
@@ -608,7 +608,7 @@ bool DCDB::UPDATE(QString strGrafa, QString strGrafaParametri, QStringList slsKo
 			}
             else{//в ином случае...
 				/////////////////////////////////////////////////////////////////////////////////
-				/////П О И С К   М А К С И М А Л Ь Н О Г О   П Е Р В И Ч Н О Г О   К Л Ю Ч А/////
+				/////П О И С К М А К С И М А Л Ь Н О Г О П Е Р В И Ч Н О Г О К Л Ю Ч А/////
 				/////////////////////////////////////////////////////////////////////////////////
 				quint64 ullSchetchik(0);//Счётчик, в котором будет хранится результат работы функции
 				if(m_strDriver == "QPSQL"){
@@ -653,7 +653,7 @@ bool DCDB::UPDATE(QString strGrafa, QString strGrafaParametri, QStringList slsKo
 				}
 				if(blFlagZakritiya){//Если не было ошибок, то...
 					/////////////////////////////////////////////////////
-					/////П О Р Я Д К О В Ы Е   Н О М Е Р А   Г Р А Ф/////
+					/////П О Р Я Д К О В Ы Е Н О М Е Р А Г Р А Ф/////
 					/////////////////////////////////////////////////////
 					int ntKolonka(0);//Порядковый номер первой графы в таблице
 					int ntKolonkaParametri(0);//Порядковый номер второй графы с параметрами в талблице.
@@ -668,7 +668,7 @@ bool DCDB::UPDATE(QString strGrafa, QString strGrafaParametri, QStringList slsKo
 						}
 					}
 					//////////////////////////////////////////////////////////////////////
-					///// П О И С К   П Е Р Е И М Е Н О В Ы М А Е М Ы Х   Д А Н Н Ы Х/////
+					///// П О И С К П Е Р Е И М Е Н О В Ы М А Е М Ы Х Д А Н Н Ы Х/////
 					//////////////////////////////////////////////////////////////////////
 					QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса к БД
 					for(quint64 ullShag = 1; ullShag <= ullSchetchik; ullShag++){
@@ -692,7 +692,7 @@ bool DCDB::UPDATE(QString strGrafa, QString strGrafaParametri, QStringList slsKo
 						}
 						if(strChitaemSQL == slsKolonki[0]){//Если считаный параметр равен заданному, то...
 							///////////////////////////////////////////////////////////
-							/////П Е Р Е И М Е Н О В Ы В А Е М   П А Р А М Е Т Р Ы/////
+							/////П Е Р Е И М Е Н О В Ы В А Е М П А Р А М Е Т Р Ы/////
 							///////////////////////////////////////////////////////////
 							QString strParametri("");//Переменная, которая будет хранить изменённые парам.
 							slsChitaemSQLParametri = strChitaemSQLParametri.split(",");//Список создаём.
@@ -704,13 +704,13 @@ bool DCDB::UPDATE(QString strGrafa, QString strGrafaParametri, QStringList slsKo
 								else
 									strParametri += slsChitaemSQLParametri[ntShag];//Записываем без изменений
 							}
-							slsPrimaryKey << QString::number(ullShag);//Записываем первичный ключ.	
+							slsPrimaryKey << QString::number(ullShag);//Записываем первичный ключ.
 							slsParametri << strParametri;//Записываем изменённые параметры.
 						}
 					}
 					if(blFlagZakritiya){//Если не было ошибок, то...
 						/////////////////////////////////////////////////////////////////
-						/////П Е Р Е И М Е Н О В А Т Ь   Д А Н Н Ы Е   Т А Б Л И Ц Ы/////
+						/////П Е Р Е И М Е Н О В А Т Ь Д А Н Н Ы Е Т А Б Л И Ц Ы/////
 						/////////////////////////////////////////////////////////////////
  						for(int ntShag = 0; ntShag < slsPrimaryKey.size(); ntShag++){//Цикл
 							if (!sqlQuery.exec("UPDATE \""+m_strImyaTablici+"\" SET \""+strGrafa+"\" = '"
@@ -765,7 +765,7 @@ bool DCDB::DELETE(QString strGrafa, QString strKolonka){//Удалить дан�
 			emit signalSqlSoedinenie(true);//Сигнал соединения к postrgesql серверу.
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
 			/////////////////////////////////////
-			/////У Д А Л И Т Ь   Д А Н Н Ы Е/////
+			/////У Д А Л И Т Ь Д А Н Н Ы Е/////
 			/////////////////////////////////////
 			if (!sqlQuery.exec("DELETE FROM \""+m_strImyaTablici+"\" WHERE \""+strGrafa
 						+"\" = '"+strKolonka+"';")){
@@ -806,7 +806,7 @@ bool DCDB::SELECT(QString strImyaTablici){//Проверяет, есть так�
 			signalSqlSoedinenie(true);//Сигнал соединения к postrgesql серверу.
 			QSqlQuery sqlQuery(sqlDB);//Создаем объект запроса
 			///////////////////////////////////////////
-			/////П Р О В Е Р И Т Ь   Т А Б Л И Ц У/////
+			/////П Р О В Е Р И Т Ь Т А Б Л И Ц У/////
 			///////////////////////////////////////////
 			if(!sqlQuery.exec("SELECT * FROM " + strImyaTablici + ";"))//Если нет ТАБЛИЦЫ с заданным именем,то
 				blFlagZakritiya = false;//Нет таблицы
@@ -907,13 +907,13 @@ quint64 DCDB::SELECT(void){//Подсчёт количества строк в �
 				///////////////////////////////
 				//---С У М М А   С Т Р О К---//
 				///////////////////////////////
-				ullSchetchik = pqrmModel->rowCount();//Присваиваем количество строк в модели 
+				ullSchetchik = pqrmModel->rowCount();//Присваиваем количество строк в модели
     		}
 			delete pqrmModel;//Обязательно удалить указатель, иначе утечка памяти будет.
 			pqrmModel = nullptr;//Обнуляем указатель.
 		}
 	}
-	QSqlDatabase::removeDatabase(QString("dbSELECT_2%1").arg(untSELECT_2));//Закрываем открытую БД	
+	QSqlDatabase::removeDatabase(QString("dbSELECT_2%1").arg(untSELECT_2));//Закрываем открытую БД
 	return ullSchetchik;
 }
 quint64 DCDB::SELECT(QString strGrafa, QString strKolonka){//Считаем совпадения в БД
@@ -977,8 +977,8 @@ quint64 DCDB::SELECT(QStringList slsGrafi, QStringList slsKolonki){//Счита�
 	}
 	static uint untSELECT_4(0);//Счётчик запросов на открытие и закрытие базы данных
 	uint untGrafi = slsGrafi.size();//Считаем количество значений Граф
-	uint untKolonki = slsKolonki.size();//Считаем количество значений Колонок	
-	if(untGrafi == untKolonki){//Если есть равенство граф и колонок, то... 
+	uint untKolonki = slsKolonki.size();//Считаем количество значений Колонок
+	if(untGrafi == untKolonki){//Если есть равенство граф и колонок, то...
 		QSqlDatabase sqlDB=QSqlDatabase::addDatabase(m_strDriver, QString("dbSELECT_4%1").arg(++untSELECT_4));
 		sqlDB.setDatabaseName(m_strImyaDB);
 		sqlDB.setHostName(m_strHostName);
@@ -1073,7 +1073,7 @@ quint64 DCDB::SELECTPK(void){//Возвращаем максимальное ч�
 							+ pqrmModel->lastError().text());
 				}
                 else{//в ином случае...
-					quint64 ullKolichestvoStrok=pqrmModel->rowCount();//Присваиваем количество строк в модели 
+					quint64 ullKolichestvoStrok=pqrmModel->rowCount();//Присваиваем количество строк в модели
 					quint64 ullPKey(0);//Хранит значение Primary Key
 					quint64 ullMaxPKey(0);//Хранит максимальное значение Primary Key
 					for(quint64 ullShag = 0; ullShag < ullKolichestvoStrok; ullShag++){//Цикл
@@ -1125,7 +1125,7 @@ QSqlQuery DCDB::SELECT(bool blUdalitDB, QString strZapros, QString strOrderBy, i
 	}
 	else{//Если не нужно удалять подсоединение к БД, то...
 		/////////////////////////////////////
-		/////С Б О Р Щ И К   М У С О Р А/////
+		/////С Б О Р Щ И К М У С О Р А/////
 		/////////////////////////////////////
 		bool blMusor(true);//Мусор, пустые строчки.
 		for(int ntShag = 0; ntShag<ntTablici; ++ntShag){//Сборщик мусора
@@ -1235,7 +1235,7 @@ QSqlQuery DCDB::LIKE(bool blUdalitDB, QStringList slsConcat, QString strLike, QS
 	}
 	else{//Если не нужно удалять подсоединение к БД, то...
 		/////////////////////////////////////
-		/////С Б О Р Щ И К   М У С О Р А/////
+		/////С Б О Р Щ И К М У С О Р А/////
 		/////////////////////////////////////
 		bool blMusor(true);//Мусор, пустые строчки.
 		for(int ntShag = 0; ntShag<ntTablici; ++ntShag){//Сборщик мусора

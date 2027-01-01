@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
 Item{
@@ -20,7 +20,7 @@ Item{
     opacity: 1
     //Сигналы.
     signal clicked();
-    //Функции. 
+    ///Функции.
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
     TapHandler {//Обработка нажатия, замена MouseArea с Qt5.10
         id: tphKnopkaPovorotPo

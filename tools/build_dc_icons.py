@@ -75,7 +75,7 @@ def build_icon(size, svg_path, cw, ch, out=None):
     cairosvg.svg2png(url=svg_path, write_to=tmp, output_width=w_c,
                      output_height=h_c)
     cone = Image.open(tmp).convert('RGBA')
-    canvas.paste(cone, ((n - w_c) // 2, (n - h_c) // 2), cone)
+    canvas.paste(cone, ((n - w_c)//2, (n - h_c) // 2), cone)
     os.remove(tmp)
 
     rgba = extend_rgb(canvas)
@@ -121,7 +121,7 @@ def main():
         px = im.load()
         n = im.size[0]
         assert px[0, 0][3] == 0 and px[n - 1, n - 1][3] == 0, path
-        assert px[n // 2, 0][3] == 255, path
+        assert px[n//2, 0][3] == 255, path
         inter = sum(1 for y in range(n) for x in range(n)
                     if 0 < px[x, y][3] < 255)
         assert inter > 50, f'{path}: нет AA на границе альфы'

@@ -22,4 +22,4 @@ signals:
 
 };
 
-#endif // COPYKATALOG_H
+#endif//COPYKATALOG_H

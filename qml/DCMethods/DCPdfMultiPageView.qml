@@ -1,31 +1,31 @@
-// Copyright (C) 2022 The Qt Company Ltd.
-// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+//Copyright (C) 2022 The Qt Company Ltd.
+//SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 
-// Костя: это копия штатного QtQuick/Pdf/PdfMultiPageView.qml (Qt 6.7.3 LTS,
-// в Qt 6.10.2 файл байт-в-байт тот же — проверял diff). Скопирована в проект,
-// чтобы подменить внутреннюю модель поиска: вместо родного PdfSearchModel
-// используется единственная управляемая модель C++ (cppqml.pdfPoisk.modelPoiska,
-// класс PoiskModelSkanirovannyj). Так поиск в приложении ровно один: с точным
-// счётчиком, точным концом обхода и без фриза двойного сканирования на OK.
-// Отличия от оригинала помечены «Костя»:
-//   1) свойство searchModel привязано к модели из C++ (был alias на внутренний);
-//   2) внутренний объект PdfSearchModel заменён на Connections с jump() по
-//      currentResultChanged (та же логика, что была у модели);
-//   3) searchString — обычное свойство вместо alias (alias не указывает на var);
-//   4) центрирование совпадения в середине окна в onJumped: вместо родного
-//      Contain (он лишь минимально показывает хит) — positionViewAtCell с
-//      AlignHCenter|AlignVCenter и смещением в центр хита; при повороте
-//      страницы остаётся штатный Contain;
-//   5) readonly tableViewRef — доступ к внутреннему TableView для автотестов;
-//   6) PinchHandler: якорь зума — центр окна, снятый при старте жеста
-//      (anchorLocal), вместо родного центроида пальца: от пальца центр окна
-//      уезжал на ±1 страницу (issue 26);
-//   7) сигнал sgnPinchTsentr — точный центр окна после щипка обёртке (issue 26);
-//   8) прыжок contentX/Y при rotationNorm==0 с запасом центрирования
-//      (размер ячейки − размер paper)/2, родная формула считала от угла ячейки;
-//   9) шапка-комментарий.
-// При апгрейде Qt: взять новый PdfMultiPageView.qml из \$QT/qml/QtQuick/Pdf/,
-// наложить эти отличия (diff с этой копии покажет их за секунды).
+//Костя: это копия штатного QtQuick/Pdf/PdfMultiPageView.qml (Qt 6.7.3 LTS
+//в Qt 6.10.2 файл байт-в-байт тот же — проверял diff). Скопирована в проект
+//чтобы подменить внутреннюю модель поиска: вместо родного PdfSearchModel
+//используется единственная управляемая модель C++ (cppqml.pdfPoisk.modelPoiska
+//класс PoiskModelSkanirovannyj). Так поиск в приложении ровно один: с точным
+//счётчиком, точным концом обхода и без фриза двойного сканирования на OK.
+//Отличия от оригинала помечены «Костя»
+//1) свойство searchModel привязано к модели из C++ (был alias на внутренний)
+//2) внутренний объект PdfSearchModel заменён на Connections с jump по
+//currentResultChanged (та же логика, что была у модели)
+//3) searchString — обычное свойство вместо alias (alias не указывает на var)
+//4) центрирование совпадения в середине окна в onJumped: вместо родного
+//Contain (он лишь минимально показывает хит) — positionViewAtCell с
+//AlignHCenter|AlignVCenter и смещением в центр хита; при повороте
+//страницы остаётся штатный Contain
+//5) readonly tableViewRef — доступ к внутреннему TableView для автотестов
+//6) PinchHandler: якорь зума — центр окна, снятый при старте жеста
+//(anchorLocal), вместо родного центроида пальца: от пальца центр окна
+//уезжал на ±1 страницу (issue 26)
+//7) сигнал sgnPinchTsentr — точный центр окна после щипка обёртке (issue 26)
+//8) прыжок contentX/Y при rotationNorm==0 с запасом центрирования
+//(размер ячейки − размер paper)/2, родная формула считала от угла ячейки
+//9) шапка-комментарий.
+//При апгрейде Qt: взять новый PdfMultiPageView.qml из \$QT/qml/QtQuick/Pdf/
+//наложить эти отличия (diff с этой копии покажет их за секунды).
 
 pragma ComponentBehavior: Bound
 
@@ -104,8 +104,8 @@ Item {
         pdfSelection?.copyToClipboard()
     }
 
-    // --------------------------------
-    // page navigation
+
+    //page navigation
 
     /*!
         \qmlproperty int PdfMultiPageView::currentPage
@@ -189,18 +189,18 @@ Item {
     */
     function goToLocation(page, location, zoom) {
         if (tableView.rows === 0) {
-            // save this request for later
+            //save this request for later
             tableView.pendingRow = page
             tableView.pendingLocation = location
             tableView.pendingZoom = zoom
             return
         }
         if (zoom > 0) {
-            pageNavigator.jumping = true // don't call pageNavigator.update() because we will jump() instead
+            pageNavigator.jumping = true//don't call pageNavigator.update because we will jump instead
             root.renderScale = zoom
             pageNavigator.jumping = false
         }
-        pageNavigator.jump(page, location, zoom) // actually jump
+        pageNavigator.jump(page, location, zoom)//actually jump
     }
 
     /*!
@@ -211,8 +211,8 @@ Item {
     */
     property int currentPageRenderingStatus: Image.Null
 
-    // --------------------------------
-    // page scaling
+
+    //page scaling
 
     /*!
         \qmlproperty real PdfMultiPageView::renderScale
@@ -222,7 +222,7 @@ Item {
     */
     property real renderScale: 1
 
-    // Костя: добавлен сигнал (issue 26) — точный центр окна после щипка
+//Костя: добавлен сигнал (issue 26) — точный центр окна после щипка
     //(страница и пункт на ней). Обёртка не может снять его с TableView сразу
     //после forceLayout: мгновение раскладка неконсистентна (cellAtPos/itemAtCell
     //врут), а обработчик знает якорь точно без раскладки.
@@ -260,7 +260,8 @@ Item {
         degrees, it will be scaled so that its width fits \a height.
     */
     function scaleToWidth(width, height) {
-        root.renderScale = width / (tableView.rot90 ? tableView.firstPagePointSize.height : tableView.firstPagePointSize.width)
+        root.renderScale = width / (
+    tableView.rot90 ? tableView.firstPagePointSize.height : tableView.firstPagePointSize.width)
     }
 
     /*!
@@ -303,8 +304,8 @@ Item {
         }
     }
 
-    // --------------------------------
-    // text search
+
+    //text search
 
     /*!
         \qmlproperty PdfSearchModel PdfMultiPageView::searchModel
@@ -314,8 +315,8 @@ Item {
 
         \sa PdfSearchModel
     */
-    // Костя: был property alias searchModel: searchModel на внутренний PdfSearchModel.
-    // Теперь это единственная модель поиска из C++ (управляемый обход, точный конец).
+//Костя: был property alias searchModel: searchModel на внутренний PdfSearchModel.
+    //Теперь это единственная модель поиска из C++ (управляемый обход, точный конец).
     readonly property var searchModel: (cppqml && cppqml.pdfPoisk)
                                                ? cppqml.pdfPoisk.modelPoiska : null
 
@@ -328,10 +329,10 @@ Item {
 
         \sa searchModel
     */
-    // Костя: был property alias searchString: searchModel.searchString. Alias не
-    // указывает на свойство var, поэтому обычное чтение из нашей модели. Пишет в
-    // поиск всегда cppqml.pdfPoisk.strPoisk (единственный вход), на запись сюда
-    // кодом приложения не рассчитывай: связка односторонняя.
+//Костя: был property alias searchString: searchModel.searchString. Alias не
+//указывает на свойство var, поэтому обычное чтение из нашей модели. Пишет в
+//поиск всегда cppqml.pdfPoisk.strPoisk (единственный вход), на запись сюда
+    //кодом приложения не рассчитывай: связка односторонняя.
     property string searchString: root.searchModel ? root.searchModel.searchString : ""
 
     /*!
@@ -364,7 +365,7 @@ Item {
         property bool debug: false
         property real minScale: 0.1
         property real maxScale: 10
-        property point jumpLocationMargin: Qt.point(10, 10)  // px away from viewport edges
+        property point jumpLocationMargin: Qt.point(10, 10)//px away from viewport edges
         anchors.fill: parent
         anchors.leftMargin: 2
         model: root.document ? root.document.pageCount : 0
@@ -374,18 +375,25 @@ Item {
         onRot90Changed: forceLayout()
         onHeightChanged: forceLayout()
         onWidthChanged: forceLayout()
-        property size firstPagePointSize: root.document?.status === PdfDocument.Ready ? root.document.pagePointSize(0) : Qt.size(1, 1)
-        property real pageHolderWidth: Math.max(root.width, ((rot90 ? root.document?.maxPageHeight : root.document?.maxPageWidth) ?? 0) * root.renderScale)
+        property size firstPagePointSize: root.document?.status === PdfDocument.Ready
+    ? root.document.pagePointSize(0)
+    : Qt.size(1, 1)
+        property real pageHolderWidth: Math.max(
+    root.width, (
+    (rot90 ? root.document?.maxPageHeight : root.document?.maxPageWidth) ?? 0) * root.renderScale)
         columnWidthProvider: function(col) { return root.document ? pageHolderWidth + vscroll.width + 2 : 0 }
-        rowHeightProvider: function(row) { return (rot90 ? root.document.pagePointSize(row).width : root.document.pagePointSize(row).height) * root.renderScale }
+        rowHeightProvider: function(row) {
+            return (rot90 ? root.document.pagePointSize(row).width
+                          : root.document.pagePointSize(row).height) * root.renderScale }
 
-        // delayed-jump feature in case the user called goToPage() or goToLocation() too early
+        //delayed-jump feature in case the user called goToPage or goToLocation too early
         property int pendingRow: -1
         property point pendingLocation
         property real pendingZoom: -1
         onRowsChanged: {
             if (rows > 0 && tableView.pendingRow >= 0) {
-                console.log(lcMPV, "initiating delayed jump to page", tableView.pendingRow, "loc", tableView.pendingLocation, "zoom", tableView.pendingZoom)
+                console.log(lcMPV, "initiating delayed jump to page", tableView.pendingRow,
+                            "loc", tableView.pendingLocation, "zoom", tableView.pendingZoom)
                 root.goToLocation(tableView.pendingRow, tableView.pendingLocation, tableView.pendingZoom)
                 tableView.pendingRow = -1
                 tableView.pendingLocation = Qt.point(-1, -1)
@@ -423,7 +431,8 @@ Item {
                     property real renderScale: root.renderScale
                     property real oldRenderScale: 1
                     onRenderScaleChanged: {
-                        image.sourceSize.width = paper.pagePointSize.width * renderScale * Screen.devicePixelRatio
+                        image.sourceSize.width = paper.pagePointSize.width * renderScale
+                                                 * Screen.devicePixelRatio
                         image.sourceSize.height = 0
                         paper.scale = 1
                         searchHighlights.update()
@@ -444,7 +453,7 @@ Item {
                         PathMultiline {
                             id: searchHighlights
                             function update() {
-                                // paths could be a binding, but we need to be able to "kick" it sometimes
+                                //paths could be a binding, but we need to be able to "kick" it sometimes
                                 paths = root.searchModel
                                         ? root.searchModel.boundingPolygonsOnPage(pageHolder.index) : []
                             }
@@ -452,8 +461,8 @@ Item {
                     }
                     Connections {
                         target: root.searchModel
-                        // whenever the highlights on the _current_ page change, they actually need to change on _all_ pages
-                        // (usually because the search string has changed)
+//whenever the highlights on the _current_ page change, they actually need to change on _all_ pages
+                        //(usually because the search string has changed)
                         function onCurrentPageBoundingPolygonsChanged() { searchHighlights.update() }
                     }
                     ShapePath {
@@ -486,7 +495,7 @@ Item {
                     maximumScale: Math.max(1, tableView.maxScale / root.renderScale)
                     minimumRotation: root.pageRotation
                     maximumRotation: root.pageRotation
-                    // Костя: добавлено (issue 26) — якорь зума: точка центра окна,
+//Костя: добавлено (issue 26) — якорь зума: точка центра окна
                     //снятая при старте жеста, пока paper не тронут. Снимать в конце
                     //нельзя: к active==false anchors.centerIn уже вернул paper в
                     //центр, трансформ жеста прочитан неверно — −1 страница.
@@ -498,15 +507,15 @@ Item {
                                 tableView.width / 2, tableView.height / 2)
                         } else {
                             paper.z = 0
-                            // Костя: был якорь по пальцу:
-                            // const centroidInPoints = Qt.point(
-                            //     pinch.centroid.position.x / root.renderScale,
-                            //     pinch.centroid.position.y / root.renderScale)
-                            // const centroidInFlickable = tableView.mapFromItem(
-                            //     paper, pinch.centroid.position.x, pinch.centroid.position.y)
-                            // Теперь центр окна на старт жеста (pinch.anchorLocal):
-                            // палец редко по центру, и за жест рука сдвигает paper —
-                            // центр окна уезжал на ±1 страницу (issue 26).
+//Костя: был якорь по пальцу
+//const centroidInPoints = Qt.point(
+//pinch.centroid.position.x / root.renderScale
+//pinch.centroid.position.y / root.renderScale)
+//const centroidInFlickable = tableView.mapFromItem(
+//paper, pinch.centroid.position.x, pinch.centroid.position.y)
+//Теперь центр окна на старт жеста (pinch.anchorLocal)
+//палец редко по центру, и за жест рука сдвигает paper
+                            //центр окна уезжал на ±1 страницу (issue 26).
                             const anchorPage = pageHolder.index//Костя: до перестроения точен.
                             const centroidInFlickable =
                                 Qt.point(tableView.width / 2, tableView.height / 2)
@@ -520,9 +529,11 @@ Item {
                                         "centroid", pinch.centroid.position, centroidInPoints,
                                         "wrt flickable", centroidInFlickable,
                                         "page at", pageHolder.x.toFixed(2), pageHolder.y.toFixed(2),
-                                        "contentX/Y were", tableView.contentX.toFixed(2), tableView.contentY.toFixed(2))
+                                        "contentX/Y were", tableView.contentX.toFixed(
+    2), tableView.contentY.toFixed(2))
                             if (ratio > 1.1 || ratio < 0.9) {
-                                const centroidOnPage = Qt.point(centroidInPoints.x * root.renderScale * ratio, centroidInPoints.y * root.renderScale * ratio)
+                                const centroidOnPage = Qt.point(
+    centroidInPoints.x * root.renderScale * ratio, centroidInPoints.y * root.renderScale * ratio)
                                 paper.scale = 1
                                 pinch.persistentScale = 1
                                 paper.x = 0
@@ -530,12 +541,12 @@ Item {
                                 root.renderScale *= ratio
                                 tableView.forceLayout()
                                 if (tableView.rotationNorm == 0) {
-                                    // Костя: был прыжок от угла ячейки:
-                                    // tableView.contentX = pageHolder.x + tableView.originX
-                                    //     + centroidOnPage.x - centroidInFlickable.x
-                                    // (и так же contentY). paper центрирован в ячейке
-                                    // (anchors.centerIn), добавлена половина запаса —
-                                    // при колонке шире страницы был дрифт (issue 26).
+//Костя: был прыжок от угла ячейки
+//tableView.contentX = pageHolder.x + tableView.originX
+//+ centroidOnPage.x - centroidInFlickable.x
+//(и так же contentY). paper центрирован в ячейке
+//(anchors.centerIn), добавлена половина запаса
+                                    //при колонке шире страницы был дрифт (issue 26).
                                     tableView.contentX = pageHolder.x + tableView.originX
                                         + (pageHolder.width - paper.width) / 2
                                         + centroidOnPage.x - centroidInFlickable.x
@@ -543,18 +554,30 @@ Item {
                                         + (pageHolder.height - paper.height) / 2
                                         + centroidOnPage.y - centroidInFlickable.y
                                 } else if (tableView.rotationNorm == 90) {
-                                    tableView.contentX = pageHolder.x + tableView.originX + image.height - centroidOnPage.y - centroidInFlickable.x
-                                    tableView.contentY = pageHolder.y + tableView.originY + centroidOnPage.x - centroidInFlickable.y
+                                    tableView.contentX = pageHolder.x + tableView.originX + image.height
+    - centroidOnPage.y
+    - centroidInFlickable.x
+                                    tableView.contentY = pageHolder.y + tableView.originY + centroidOnPage.x
+    - centroidInFlickable.y
                                 } else if (tableView.rotationNorm == 180) {
-                                    tableView.contentX = pageHolder.x + tableView.originX + image.width - centroidOnPage.x - centroidInFlickable.x
-                                    tableView.contentY = pageHolder.y + tableView.originY + image.height - centroidOnPage.y - centroidInFlickable.y
+                                    tableView.contentX = pageHolder.x + tableView.originX + image.width
+    - centroidOnPage.x
+    - centroidInFlickable.x
+                                    tableView.contentY = pageHolder.y + tableView.originY + image.height
+    - centroidOnPage.y
+    - centroidInFlickable.y
                                 } else if (tableView.rotationNorm == 270) {
-                                    tableView.contentX = pageHolder.x + tableView.originX + centroidOnPage.y - centroidInFlickable.x
-                                    tableView.contentY = pageHolder.y + tableView.originY + image.width - centroidOnPage.x - centroidInFlickable.y
+                                    tableView.contentX = pageHolder.x + tableView.originX + centroidOnPage.y
+    - centroidInFlickable.x
+                                    tableView.contentY = pageHolder.y + tableView.originY + image.width
+    - centroidOnPage.x
+    - centroidInFlickable.y
                                 }
-                                console.log(lcMPV, "contentX/Y adjusted to", tableView.contentX.toFixed(2), tableView.contentY.toFixed(2), "y @top", pageHolder.y)
+                                console.log(
+    lcMPV, "contentX/Y adjusted to", tableView.contentX.toFixed(
+    2), tableView.contentY.toFixed(2), "y @top", pageHolder.y)
                                 tableView.returnToBounds()
-                                // Костя: точный центр окна обёртке, без раскладки (issue 26).
+                                //Костя: точный центр окна обёртке, без раскладки (issue 26).
                                 if (tableView.rotationNorm == 0)
                                     root.sgnPinchTsentr(anchorPage, centroidInPoints.x, centroidInPoints.y)
                             }
@@ -618,40 +641,46 @@ Item {
             property bool moved: false
             onPositionChanged: moved = true
             onPressedChanged: if (pressed) {
-                // When the user starts scrolling, push the location where we came from so the user can go "back" there
+                //When the user starts scrolling, push the location where we came from so the user can go "back" there
                 const cell = tableView.cellAtPos(root.width / 2, root.height / 2)
                 const currentItem = tableView.itemAtCell(cell)
                 const currentLocation = currentItem
-                                      ? Qt.point((tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
-                                                 (tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
-                                      : Qt.point(0, 0) // maybe the delegate wasn't loaded yet
+                                     
+    ? Qt.point((tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
+                                                 (
+    tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
+                                      : Qt.point(0, 0)//maybe the delegate wasn't loaded yet
                 pageNavigator.jump(cell.y, currentLocation, root.renderScale)
             }
             onActiveChanged: if (!active ) {
-                // When the scrollbar stops moving, tell navstack where we are, so as to update currentPage etc.
+                //When the scrollbar stops moving, tell navstack where we are, so as to update currentPage etc.
                 const cell = tableView.cellAtPos(root.width / 2, root.height / 2)
                 const currentItem = tableView.itemAtCell(cell)
                 const currentLocation = currentItem
-                                      ? Qt.point((tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
-                                                 (tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
-                                      : Qt.point(0, 0) // maybe the delegate wasn't loaded yet
+                                     
+    ? Qt.point((tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
+                                                 (
+    tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
+                                      : Qt.point(0, 0)//maybe the delegate wasn't loaded yet
                 pageNavigator.update(cell.y, currentLocation, root.renderScale)
             }
         }
         ScrollBar.horizontal: ScrollBar { }
     }
     onRenderScaleChanged: {
-        // if pageNavigator.jumped changes the scale, don't turn around and update the stack again;
-        // and don't force layout either, because positionViewAtCell() will do that
+//if pageNavigator.jumped changes the scale, don't turn around and update the stack again
+        //and don't force layout either, because positionViewAtCell will do that
         if (pageNavigator.jumping)
             return
-        // page size changed: TableView needs to redo layout to avoid overlapping delegates or gaps between them
+        //page size changed: TableView needs to redo layout to avoid overlapping delegates or gaps between them
         tableView.forceLayout()
         const cell = tableView.cellAtPos(root.width / 2, root.height / 2)
         const currentItem = tableView.itemAtCell(cell)
         if (currentItem) {
-            const currentLocation = Qt.point((tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
-                                             (tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
+            const currentLocation = Qt.point(
+    (tableView.contentX - currentItem.x + tableView.jumpLocationMargin.x) / root.renderScale,
+                                             (
+    tableView.contentY - currentItem.y + tableView.jumpLocationMargin.y) / root.renderScale)
             pageNavigator.update(cell.y, currentLocation, renderScale)
         }
     }
@@ -665,29 +694,31 @@ Item {
                 root.renderScale = current.zoom
             const pageSize = root.document.pagePointSize(current.page)
             if (current.location.y < 0) {
-                // invalid to indicate that a specific location was not needed,
-                // so attempt to position the new page just as the current page is
+//invalid to indicate that a specific location was not needed
+                //so attempt to position the new page just as the current page is
                 const previousPageDelegate = tableView.itemAtCell(0, previousPage)
                 const currentYOffset = previousPageDelegate
                                      ? tableView.contentY - previousPageDelegate.y
                                      : 0
                 tableView.positionViewAtRow(current.page, Qt.AlignTop, currentYOffset)
-                console.log(lcMPV, "going from page", previousPage, "to", current.page, "offset", currentYOffset,
-                            "ended up @", tableView.contentX.toFixed(1) + ", " + tableView.contentY.toFixed(1))
+                console.log(
+    lcMPV, "going from page", previousPage, "to", current.page, "offset", currentYOffset,
+                            "ended up @", tableView.contentX.toFixed(1) + ", "
+    + tableView.contentY.toFixed(1))
             } else if (current.rectangles.length > 0) {
-                // jump to a search result and position the covered area within the viewport
+                //jump to a search result and position the covered area within the viewport
                 pageSize.width *= root.renderScale
                 pageSize.height *= root.renderScale
                 const rectPts = current.rectangles[0]
                 if (root.pageRotation % 180 === 0) {
-                    // Костя: центрирование совпадения в середине окна. Родной Contain
-                    // лишь минимально показывает хит, а наша прямая запись contentX/Y
-                    // дерётся с TableView: при дальней странице positionViewAtRow
-                    // откладывается до перестроения и TableView сам многократно
-                    // применяет свою позицию по ходу ленивой загрузки — дребезг.
-                    // Поэтому цель передаём САМОМУ TableView: AlignHCenter|AlignVCenter
-                    // со смещением — он применяет её нативно и при всех перестроениях
-                    // повторяет ту же цель. Смещение: из центра ячейки в центр хита.
+//Костя: центрирование совпадения в середине окна. Родной Contain
+//лишь минимально показывает хит, а наша прямая запись contentX/Y
+//дерётся с TableView: при дальней странице positionViewAtRow
+//откладывается до перестроения и TableView сам многократно
+//применяет свою позицию по ходу ленивой загрузки — дребезг.
+//Поэтому цель передаём САМОМУ TableView: AlignHCenter|AlignVCenter
+//со смещением — он применяет её нативно и при всех перестроениях
+                    //повторяет ту же цель. Смещение: из центра ячейки в центр хита.
                     const cnOffX = (rectPts.x + rectPts.width / 2) * root.renderScale
                                  - tableView.columnWidthProvider(0) / 2
                     const cnOffY = (rectPts.y + rectPts.height / 2) * root.renderScale
@@ -701,7 +732,7 @@ Item {
                                 "ended up @", tableView.contentX.toFixed(1) + ", "
                                 + tableView.contentY.toFixed(1))
                 } else {
-                    // Поворот: координаты внутри делегата повёрнуты — штатный Contain.
+                    //Поворот: координаты внутри делегата повёрнуты — штатный Contain.
                     const cnMarg = tableView.jumpLocationMargin
                     const rectPx = Qt.rect(rectPts.x * root.renderScale - cnMarg.x,
                                            rectPts.y * root.renderScale - cnMarg.y,
@@ -715,15 +746,18 @@ Item {
                                 + tableView.contentY.toFixed(1))
                 }
             } else {
-                // jump to a page and position the given location relative to the top-left corner of the viewport
+                //jump to a page and position the given location relative to the top-left corner of the viewport
                 pageSize.width *= root.renderScale
                 pageSize.height *= root.renderScale
                 const rectPx = Qt.rect(current.location.x * root.renderScale - tableView.jumpLocationMargin.x,
                                        current.location.y * root.renderScale - tableView.jumpLocationMargin.y,
                                        tableView.jumpLocationMargin.x * 2, tableView.jumpLocationMargin.y * 2)
-                tableView.positionViewAtCell(0, current.page, TableView.AlignLeft | TableView.AlignTop, Qt.point(0, 0), rectPx)
-                console.log(lcMPV, "going to zoom", root.renderScale, "loc", current.location, "on page", current.page,
-                            "ended up @", tableView.contentX.toFixed(1) + ", " + tableView.contentY.toFixed(1))
+                tableView.positionViewAtCell(
+    0, current.page, TableView.AlignLeft | TableView.AlignTop, Qt.point(0, 0), rectPx)
+                console.log(
+    lcMPV, "going to zoom", root.renderScale, "loc", current.location, "on page", current.page,
+                            "ended up @", tableView.contentX.toFixed(1) + ", "
+    + tableView.contentY.toFixed(1))
             }
             jumping = false
             previousPage = current.page
@@ -737,11 +771,11 @@ Item {
             tableView.contentY = 0
         }
     }
-    // Костя: здесь был внутренний PdfSearchModel { id: searchModel; document: ... }.
-    // Модель теперь живёт в C++ (cppqml.pdfPoisk.modelPoiska) — смотри начало файла.
-    // Логика та же: по смене выбранного результата прыгаем на её страницу.
-    // Guard: при сбросе модели currentResult уходит в -1 и ссылка невалидна —
-    // jump по ней задвинул бы currentPage в -1 (рендер Null → ложная авария).
+//Костя: здесь был внутренний PdfSearchModel { id: searchModel; document: ... }.
+//Модель теперь живёт в C++ (cppqml.pdfPoisk.modelPoiska) — смотри начало файла.
+//Логика та же: по смене выбранного результата прыгаем на её страницу.
+//Guard: при сбросе модели currentResult уходит в -1 и ссылка невалидна
+    //jump по ней задвинул бы currentPage в -1 (рендер Null → ложная авария).
     Connections {
         target: root.searchModel
         function onCurrentResultChanged() {
@@ -749,10 +783,10 @@ Item {
                 pageNavigator.jump(target.currentResultLink)
         }
     }
-    // ===== Костя: замер центрирования для автотестов =====
-    // Центрирование делает сам TableView (AlignHCenter|AlignVCenter + смещение
-    // в onJumped) — здесь только последняя цель по Y для пробников.
+//===== Костя: замер центрирования для автотестов =====
+//Центрирование делает сам TableView (AlignHCenter|AlignVCenter + смещение
+    //в onJumped) — здесь только последняя цель по Y для пробников.
     property real ntTsentraOtsY: 1e9//Последнее смещение центрирования, px.
-    // Костя: доступ к внутреннему TableView для автотестов (только чтение).
+    //Костя: доступ к внутреннему TableView для автотестов (только чтение).
     readonly property var tableViewRef: tableView
 }

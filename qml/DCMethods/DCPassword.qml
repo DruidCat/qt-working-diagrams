@@ -1,11 +1,11 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //DCPassword - ШАБЛОН ДЛЯ РАБОТЫ С ВВОДОМ ПАРОЛЕЙ.
 Item {
     id: root
     //Свойства
-    property alias password: txnTextInput.text //Текст
+    property alias password: txnTextInput.text//Текст
 	property alias textInput: txnTextInput//Передаём в виде свойства весь объект TextInput
     property alias radius: rctTextInput.radius//Радиус рабочей зоны
     property color clrFona: "transparent"//Цвет фона.
@@ -34,7 +34,7 @@ Item {
 			if(root.visible){//Если видимый виджет, то...
 				txnTextInput.readOnly = false;//Можно редактировать.
 				//Автозахват фокуса при видимости только на ПК: на мобильном поле
-				//должно само быть нажато пальцем (issue #373).
+				//должно само быть нажато пальцем.
 				if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
 					txnTextInput.focus = true;//Фокусируемся.
 					txnTextInput.forceActiveFocus();//Напрямую форсируем фокус, по другому не работает.
@@ -92,7 +92,7 @@ Item {
 					if(event.key === Qt.Key_Escape){
 						root.clickedOtmena();//Излучаем сигнал о том, что нажат Ecape
 					}
-					//console.log(event.key);
+				//console.log(event.key)
 				}
 				Text {//Текст, подсказывающий пользователю, что нужно вводить.
 					id: txtTextInput
@@ -107,7 +107,7 @@ Item {
 						if(text){//(Защита от пустого текста) Если не пустой текст, то...
 							if(visible){//Если подсказка становится видимой, то...
 								if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-								if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+								if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 								if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста
                                     for(var ltShag = txtTextInput.font.pixelSize;
 													ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -136,7 +136,7 @@ Item {
 				if(txtTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 					if(txtTextInput.visible){//Если подсказка становится видимой, то...
 						if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-						if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+						if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 						if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста
                             for(var ltShag = txtTextInput.font.pixelSize;
 											ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -161,7 +161,7 @@ Item {
 				if(txnTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 					if(txnTextInput.visible){//Если Пароль становится видимой, то...
 						if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-						if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+						if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 						if(rctTextInput.width > txnTextInput.width){//Если длина строки > длины текста
 							for(let ltShag = txnTextInput.font.pixelSize;
 											ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -204,7 +204,7 @@ Item {
 		if(txtTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 			if(txtTextInput.visible){//Если подсказка становится видимой, то...
 				if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-				if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста
                     for(var ltShag = txtTextInput.font.pixelSize;
 									ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -231,7 +231,7 @@ Item {
 		if(txnTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 			if(txnTextInput.visible){//Если Пароль становится видимой, то...
 				if (!rctTextInput || !txnTextInput) return;//Если объект уничтожен, выходим
-				if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctTextInput.width > txnTextInput.width){//Если длина строки > длины текста
                     for(var ltShag = txnTextInput.font.pixelSize;
 									ltShag < rctTextInput.height-root.ntCoff; ltShag++){

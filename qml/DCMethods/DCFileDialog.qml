@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 import "qrc:/js/jsJSON.js" as JSZona
 
 Item {
@@ -70,7 +70,7 @@ Item {
                 fnActivateCurrent();
                 event.accepted = true;//Завершаем обработку эвента.
             }
-            //cppqml.strDebug = event.key;
+        //cppqml.strDebug = event.key
         }
         function fnActivateCurrent(){//Функция активация текущего элемента по Enter/Space (эмулируем клик)
             const cIndex = currentIndex//Индекс действующий

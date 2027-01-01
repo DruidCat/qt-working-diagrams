@@ -1,5 +1,5 @@
 ﻿//DCPdfSidebar.qml
-import QtQuick //2.15
+import QtQuick//2.15
 import QtQuick.Controls//Drawer
 import QtQuick.Pdf//PdfMultiPageView PdfDocument
 import DCButtons 1.0//Импортируем кнопки написанные мной.
@@ -31,13 +31,14 @@ Drawer {
     modal: false
     dim: false
     closePolicy: Drawer.CloseOnEscape//Закрываем боковую панель только при нажати Escape, другие политики выкл
-	interactive: blSwipe && !maRuchka.isDrag//Присваивания interactive в ручке удаляются.false-не реагирует на свайпы.
+	//Присваивания interactive в ручке удаляются. false — не реагирует на свайпы.
+	interactive: blSwipe && !maRuchka.isDrag
     clip: true//Обрезать всё лишнее.
     //На Android стиль по умолчанию Material: его background = белая карточка с тенью и
     //скруглением, выступающая выше панели (на десктопе её нет). Панель рисуется своими
     //Rectangle, поэтому стандартный фон отключён.
     background: Item {}//Отключаем фон стиля, рисуем сами.
-    //Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз,
+//Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз
     //на десктопе они почти нулевые. Обнуляем, панель вровень с tmZona на всех ОС.
     topPadding: 0//Верхний отступ контента.
     bottomPadding: 0//Нижний отступ контента.
@@ -122,7 +123,7 @@ Drawer {
         id: rctTabbar
         anchors.top: root.top
         anchors.left: rctBorder.right
-		//ВЫСОТА TARBAR И ВЫСОТА ТЕКСТА TABBUTTON СИНХРОНИЗИРОВАНЫ, И ДОЛЖНЫ СООТВЕТСТВОВАТЬ ДРУГ ДРУГУ
+        //ВЫСОТА TARBAR И ВЫСОТА ТЕКСТА TABBUTTON СИНХРОНИЗИРОВАНЫ, И ДОЛЖНЫ СООТВЕТСТВОВАТЬ ДРУГ ДРУГУ
         width: root.ntWidth * root.ntCoff + (ntWidth === 2 ? 12 : (ntWidth === 4 ? 16 : 20))//НЕ МЕНЯТЬ КОЭФФ!
         height: root.height
         color: root.clrTexta
@@ -136,7 +137,7 @@ Drawer {
 			currentIndex: 1//Закладки видимые по умолчанию.
 			background: Item {}//Отключаем фоновый Rectangle стилевого TabBar: Material на Android
 			//рисует за вкладками белую полосу, а в десктопном Basic фон сливается с окном.
-			Component.onCompleted: {//Отключаем излишества стилевого contentItem (ListView):
+			Component.onCompleted: {//Отключаем излишества стилевого contentItem (ListView)
 				//убираем красный индикатор текущей вкладки (Material accentColor) и
 				//автопрокрутку полоски вкладок к выбранной вкладке.
 				tbSidebar.contentItem.highlight = null
@@ -361,7 +362,7 @@ Drawer {
 			//Свойства
 			property bool isMobileCloseStart: false//true-запуск закрытия боковой панели на Найдено
 			property int ntResultIndex: 0//Индекс результата поиска, необходим для перехода в мобильном режиме
-			//Настройки
+            //Настройки
             anchors.fill: rctNaideno
             implicitHeight: rctNaideno.height
             model: root.pmpDoc ? root.pmpDoc.searchModel : null//Если есть поисковая модель, то добавляем её
@@ -444,12 +445,12 @@ Drawer {
                 }
                 highlighted: ListView.isCurrentItem
                 onClicked: lsvNaideno.fnClicedEnter(tmdResult.index)//Нажатие Enter или клика по элементу
-                // Костя: здесь был хак — первый делегат сбрасывал currentResult в -1 и через
-                // 3 мс выбирал 0. Делегаты виртуализированного списка пересоздаются в любой
-                // момент (скролл, дописывание строк поиска) и молча перебивали выбор
-                // пользователя («нажал — ничего не произошло»). Теперь модель поиска сама
-                // сбрасывает выбор при смене запроса (C++), а первый результат автовыбирается
-                // после завершения обхода в DCPdfMPV.qml.
+//Костя: здесь был хак — первый делегат сбрасывал currentResult в -1 и через
+//3 мс выбирал 0. Делегаты виртуализированного списка пересоздаются в любой
+//момент (скролл, дописывание строк поиска) и молча перебивали выбор
+//пользователя («нажал — ничего не произошло»). Теперь модель поиска сама
+//сбрасывает выбор при смене запроса (C++), а первый результат автовыбирается
+            //после завершения обхода в DCPdfMPV.qml.
             }
         }
     }
@@ -484,7 +485,7 @@ Drawer {
             property int currentIndex: -1//Хранит индекс той закладки, который мы выбрали, кликнув на неё.
             property real horizontalOffset: 0//Гориз. сдвиг всех строк меняется при движении гориз. ScrollBar.
             property real maxHorizontalOffset: 0//Маx"хвост"по X среди всех строк который вылез за правый край
-			property int ntPage//Приходит из PdfBookmarkModel номер страницы, нужно  его запомнить
+			property int ntPage//Приходит из PdfBookmarkModel номер страницы, нужно его запомнить
             property point pntLocation//Приходит из PdfBookmarkModel координата закладки, запоминаем её.
 			property bool isMobileCloseStart: false//true-запуск закрытия боковой панели на Закладках
             //Настройки
@@ -593,7 +594,7 @@ Drawer {
                 required property int page//Приходит из PdfBookmarkModel номер страницы
                 required property point location//Приходит из PdfBookmarkModel координата закладки
                 required property string title//Приходит из PdfBookmarkModel имя закладки
-                required property int index //Приходит из PdfBookmarkModel индекс закладки
+                required property int index//Приходит из PdfBookmarkModel индекс закладки
                 readonly property int pixelShrift: (root.ntWidth<=2)
                                                     ? root.ntCoff*(root.ntWidth-1)
                                                     : root.ntCoff*(root.ntWidth-2)//Размер шрифта строки
@@ -619,8 +620,8 @@ Drawer {
                     clip: true//обрезаем, чтобы текст не вылезал за правый край визуально
                     //Функции
                     function fnMaxOffset(){//Функция, которая обновляет глобальный maxHorizontalOffset
-                        //fullWidth — как вы определяете полную ширину строки;
-                        //visibleWidth — сколько реально видно по X;
+//fullWidth — как вы определяете полную ширину строки
+//visibleWidth — сколько реально видно по X
                         //over = fullWidth - visibleWidth — сколько нужно ещё «прокрутить» вправо.
                         //Сейчас эти три величины считаются и используются для настройки maxHorizontalOffset и
                         //соответственно, поведения горизонтального ScrollBar.
@@ -648,7 +649,7 @@ Drawer {
                             //Функции
                             Text {
                                 anchors.centerIn: parent
-                                text: tvdZakladka.expanded ? "\u25BE" : "\u25B8" // ▾ / ▸
+                                text: tvdZakladka.expanded ? "\u25BE" : "\u25B8"//▾ / ▸
                                 color: root.clrTexta
                                 font.pixelSize: tvdZakladka.pixelShrift
                             }
@@ -680,11 +681,11 @@ Drawer {
                     Component.onCompleted: fnMaxOffset()//Когда делегат только создался — учитываем его вклад
                     onWidthChanged: fnMaxOffset()//При изменении ширины строки — обновляем вклад
                 }
-                indicator: null// Полностью отключаем встроенный индикатор TreeViewDelegate. Свой написал.
+                indicator: null//Полностью отключаем встроенный индикатор TreeViewDelegate. Свой написал.
                 onClicked: {//Клик по строке — перейти к закладке и, на мобильных, закрыть боковую панель
 					trvZakladki.forceActiveFocus()//Без этого после клика мышью клавиши не придут в дерево.
                     trvZakladki.currentIndex = tvdZakladka.index//Сохраняем индекс, который мы выбрали
-					trvZakladki.fnEnterZakladka()//Enter: папка - свернуть/развернуть, закладка - перейти.	
+					trvZakladki.fnEnterZakladka()//Enter: папка - свернуть/развернуть, закладка - перейти.
                 }
             }
             model: PdfBookmarkModel {//Модель закладок PDF
@@ -758,7 +759,7 @@ Drawer {
 			//Свойства
 			property bool isMobileCloseStart: false//true-запуск закрытия боковой панели на Постер
 			property int ntPosterIndex: 0//Индекс выбранного постера.
-			//Настройки
+            //Настройки
             implicitWidth: rctPoster.width
             implicitHeight: rctPoster.height
             model: null//Модель нулевая, пока пользователь её не загрузит
@@ -858,7 +859,7 @@ Drawer {
                     font.pixelSize: root.ntWidth * root.ntCoff - root.ntCoff//Размер шрифта
                 }
                 TapHandler {
-                    onTapped: grvPoster.fnClickedEnter(index)//Нажимаем  Enter или кликаем мышкой на постере
+                    onTapped: grvPoster.fnClickedEnter(index)//Нажимаем Enter или кликаем мышкой на постере
                 }
             }
         }

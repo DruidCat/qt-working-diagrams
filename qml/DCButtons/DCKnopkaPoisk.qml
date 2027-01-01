@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 import QtQuick.Layouts//Размеры слота в Row/ColumnLayout.
 //import QtQuick.Handlers//Не требуется в Qt 6.2+
 
@@ -9,7 +9,7 @@ Item {
 	property int ntCoff: 8
 	property color clrKnopki: "grey"
 	//Цвет внутреннего круга линзы: прозрачный, просвечивает фон кнопки - иначе
-	//лупа на тёмном фоне выглядит просто жёлтым кругом (issue #391).
+	//лупа на тёмном фоне выглядит просто жёлтым кругом.
 	property color clrFona: "transparent"
     property real minDarker: 0.7//Миннимальная затемнённость кнопки, когда она не активная.
     property real maxDarker: 1.3//Максимальная затемнённость кнопки, когда она нажата.
@@ -55,7 +55,7 @@ Item {
         anchors.centerIn: root
 
 		//Большой круг линзы: КОЛЬЦО - серединка прозрачная, фон страницы просвечивает
-		//сквозь стекло, и силуэт читается как лупа на любом фоне (issue #391).
+		//сквозь стекло, и силуэт читается как лупа на любом фоне.
 		Rectangle {
             id: rctKrugBolshoi
             z: 1

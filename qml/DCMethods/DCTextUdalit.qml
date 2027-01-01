@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCTextUdalit.qml - состоит из области, которая показывает текст удалённого документа.
@@ -13,7 +13,7 @@ Item {
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
     property string kod: ""//Код удаляемого элемента
-    property string text: "" //Имя элемента на удаление
+    property string text: ""//Имя элемента на удаление
     property alias bold: txtTextUdalit.font.bold
     property alias italic: txtTextUdalit.font.italic
     property alias textUdalit: txtTextUdalit//Передаём в виде свойства весь объект Text
@@ -47,7 +47,7 @@ Item {
                 fnClickedZakrit();//Функция закрытия виджета.
                 event.accepted = true;//Завершаем обработку эвента.
             }
-            //console.log(event.key);
+        //console.log(event.key)
         }
         DCKnopkaZakrit {//Кнопка Отмены удаления.
             id: knopkaOtmena
@@ -82,7 +82,7 @@ Item {
                 text: qsTr("УДАЛИТЬ:")+root.text+"?"
 				onTextChanged: {//Если текст изменился, то...
 					if (!rctText || !txtTextUdalit) return;//Если объект уничтожен, выходим
-					if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+					if (rctText.height <= 0) return;//от отрицательного или нулевого размера
 					if(rctText.width > txtTextUdalit.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtTextUdalit.font.pixelSize;
                                                 ltShag<root.ntWidth*root.ntCoff; ltShag++){
@@ -106,7 +106,7 @@ Item {
 			}
 			onWidthChanged: {//Если длина строки измениасть, то...
 				if (!rctText || !txtTextUdalit) return;//Если объект уничтожен, выходим
-				if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctText.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctText.width > txtTextUdalit.width){//Если длина строки больше длины текста, то...
                 	for(var ltShag=txtTextUdalit.font.pixelSize;
                                                 ltShag<root.ntWidth*root.ntCoff; ltShag++){

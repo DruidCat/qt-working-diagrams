@@ -31,19 +31,19 @@ public:
 	QString baseName();//Возвращает имя записаного файла в БД.
 	QString	suffix();//Возвращаем расшинение записанного файла в БД.
 
-	void 	ustDriverDB(QString strDriver);									//Установить драйвер БД.
-	QString polDriverDB()					{return m_strDriver;}			//Получить имя драйвера БД.
+	void 	ustDriverDB(QString strDriver);//Установить драйвер БД.
+	QString polDriverDB()					{return m_strDriver;}//Получить имя драйвера БД.
 	void 	ustImyaTablici(QString  strImyaTablici)	{ m_strImyaTablici = strImyaTablici; }//Уст. имя таблицы
-	QString polImyaDB()						{ return m_strImyaDB; }			//Получить имя базы данных
-	QString polImyaTablici()				{ return m_strImyaTablici; }	//Получить имя таблицы
-	void 	setHostName(QString strHostName){ m_strHostName = strHostName; }//Установить IP 
-	QString getHostName()					{ return m_strHostName; }		//Получить IP
+	QString polImyaDB()						{ return m_strImyaDB; }//Получить имя базы данных
+	QString polImyaTablici()				{ return m_strImyaTablici; }//Получить имя таблицы
+	void 	setHostName(QString strHostName){ m_strHostName = strHostName; }//Установить IP
+	QString getHostName()					{ return m_strHostName; }//Получить IP
 	void 	setUserName(QString strUserName){ m_strUserName = strUserName; }//Установить Имя Пользователя БД
-	QString getUserName()					{ return m_strUserName; }		//Получить Имя Пользователя БД
+	QString getUserName()					{ return m_strUserName; }//Получить Имя Пользователя БД
 	void 	setPassword(QString strPassword){ m_strPassword = strPassword; }//Установить пароль на БД
-	QString getPassword()					{ return m_strPassword; }		//Получить пароль на БД
-	void 	setPort(uint untPort)			{ m_untPort = untPort; }		//Установить порт для БД
-	uint 	getPort()						{ return m_untPort; }			//Получить порт для БД
+	QString getPassword()					{ return m_strPassword; }//Получить пароль на БД
+	void 	setPort(uint untPort)			{ m_untPort = untPort; }//Установить порт для БД
+	uint 	getPort()						{ return m_untPort; }//Получить порт для БД
 
 private:
 	QString m_strDriver;//Имя QSL драйвера.
@@ -65,7 +65,7 @@ private slots:
 	void	qdebug(QString strDebug){emit signalDebug(strDebug);}//Слот излучающая строчку в Лог
 };
 
-#endif // DCDBDATA_H
+#endif//DCDBDATA_H
 /////////////////////////////
 //---И Н С Т Р У К Ц И Я---//
 /////////////////////////////

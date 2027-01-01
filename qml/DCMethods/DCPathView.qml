@@ -1,4 +1,4 @@
-﻿import QtQuick //2.1width: Math.min(rctKarusel.width, rctKarusel.width - rctKnopki.width - root.ntCoff)
+﻿import QtQuick//2.1width: Math.min(rctKarusel.width, rctKarusel.width - rctKnopki.width - root.ntCoff)
 
 import DCButtons 1.0//Импортируем кнопки
 //DCPathView - каруселька выбора трёх элементов.
@@ -94,7 +94,7 @@ Item {
             anchors.bottom: rctKnopki.bottom; anchors.left: rctKnopki.left
             anchors.margins: root.ntCoff/2
             clrKnopki: root.clrTexta; clrFona: root.clrFona
-            onClicked: pvwKarusel.decrementCurrentIndex()//Прокрутка вниз 
+            onClicked: pvwKarusel.decrementCurrentIndex()//Прокрутка вниз
         }
         DCKnopkaZakrit {
             id: knopkaZakrit
@@ -209,7 +209,7 @@ Item {
         delegate: cmpKarusel
 		pathItemCount: 3//Максимально 3 показывать.
 		cacheItemCount: 0
-        interactive: false //отключаем встроенную перетаскиваемость
+        interactive: false//отключаем встроенную перетаскиваемость
         DragHandler {//Шаговое управление свайпом/мышью, «перехватывает» захват у MouseArea
             id: drhSvaip
             //Свойства
@@ -285,7 +285,7 @@ Item {
             z: PathView.z//Номер отображаемого элемента списка
             scale: PathView.masshtab//Масштаб
 			*/
-			//Защита от значений undefine, когда значения ещё не определены.
+		    //Защита от значений undefine, когда значения ещё не определены.
 		    opacity: PathView.prozrachnost !== undefined ? PathView.prozrachnost : 1.0//Прозрачность
             z: PathView.z !== undefined ? PathView.z : 0//Номер отображаемого элемента списка
             scale: PathView.masshtab !== undefined ? PathView.masshtab : 1.0//Масштаб
@@ -304,7 +304,7 @@ Item {
             }
             Component.onCompleted:{//Когда текст отрисовался, нужно выставить размер шрифта.
 				if (!rctStroka || !txtText) return;//Если объект уничтожен, выходим
-				if (rctStroka.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctStroka.height <= 0) return;//от отрицательного или нулевого размера
                 if(rctStroka.width > txtText.width){//Если длина строки больше длины текста, то...
                     for(var ltShag=txtText.font.pixelSize; ltShag<rctStroka.height-root.ntCoff; ltShag++){
                         if(txtText.width < rctStroka.width){//Если длина текста меньше динны строки
@@ -326,7 +326,7 @@ Item {
             }
             onWidthChanged: {//Если длина строки изменилась, то...
 				if (!rctStroka || !txtText) return;//Если объект уничтожен, выходим
-				if (rctStroka.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctStroka.height <= 0) return;//от отрицательного или нулевого размера
                 if(rctStroka.width > txtText.width){//Если длина строки больше длины текста, то...
                     for(var ltShag=txtText.font.pixelSize; ltShag<rctStroka.height-root.ntCoff; ltShag++){
                         if(txtText.width < rctStroka.width){//Если длина текста меньше динны строки
@@ -350,8 +350,8 @@ Item {
 				let ltCoff = root.ntCoff
                 Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться высота!
 					if (!rctStroka || !txtText) return;//Если объект уничтожен, выходим
-					if (rctStroka.height <= 0) return; //от отрицательного или нулевого размера
-                    //Сброс на новый масштаб перед подгонкой (issue #382):
+					if (rctStroka.height <= 0) return;//от отрицательного или нулевого размера
+//Сброс на новый масштаб перед подгонкой
                     //иначе уменьшение шрифта не доходило до строк карусели.
                     txtText.font.pixelSize = rctStroka.height-ltCoff;
                     if(rctStroka.width > txtText.width){//Если длина строки больше длины текста, то...
@@ -378,7 +378,7 @@ Item {
                 id: maStroka
                 anchors.fill: rctStroka
                 preventStealing: false
-				propagateComposedEvents: true //ЭТА СТРОКА для Linux Wayland, чтоб захват мышью работал
+				propagateComposedEvents: true//ЭТА СТРОКА для Linux Wayland, чтоб захват мышью работал
                 //Если DragHandler уже активировался — не перехватываем события MouseArea
                 onPressed: (mouse) => {
                     if(drhSvaip.active)
@@ -417,7 +417,7 @@ Item {
     import QtQuick 2.15
     WheelArea {//Для Qt5.15 WheelArea для прокрутки модели колесиком мыши
         id: wheelArea
-        anchors.fill: pvwKarusel // чтобы ловить колесо по всей области PathView
+        anchors.fill: pvwKarusel//чтобы ловить колесо по всей области PathView
         onWheel: function(event) {
             if (event.angleDelta.y > 0)
 				pvwKarusel.incrementCurrentIndex()//Прокрутка вниз

@@ -8,7 +8,7 @@ PoiskModelSkanirovannyj::PoiskModelSkanirovannyj(QObject* proditel)
       m_ntTekushijResulta(-1){//Конструктор.
 /////////////////////////////////////////////////////////////////////////
 
-    //Темп как у штатного сканирования PdfMultiPageView: одна страница за тик,
+//Темп как у штатного сканирования PdfMultiPageView: одна страница за тик
     //чтобы поисковая модель интерфейса успевала заполнять список боковой панели.
     m_tmrTik.setInterval(100);
     connect(&m_tmrTik, &QTimer::timeout, this, &PoiskModelSkanirovannyj::proskanirovatStranicyTik);
@@ -69,7 +69,7 @@ QPdfLink PoiskModelSkanirovannyj::currentResultLink() const{//Ссылка вы�
 ////////////////////////////////////////////////
 
     if(m_ntTekushijResulta < 0 || m_ntTekushijResulta >= ntVsegoStrok())//Выбора нет.
-        return QPdfLink();//Пустая ссылка: jump() её проигнорирует.
+        return QPdfLink();//Пустая ссылка: jump её проигнорирует.
     return resultAtIndex(m_ntTekushijResulta);//Штатная ссылка базовой модели на строку.
 }
 QList<QPolygonF> PoiskModelSkanirovannyj::currentResultBoundingPolygons() const{//Полигон выбора.
@@ -388,7 +388,7 @@ void DCPdfPoisk::konchilPoisk(const char* strPrichina){//Состояние: п�
     }
     Q_UNUSED(strPrichina)//Причина окончания оставлена в сигнатуре для чтения кода.
 }
-void DCPdfPoisk::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DCPdfPoisk::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////

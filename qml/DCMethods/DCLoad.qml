@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 //Виджет анимации загрузки.
 Item{
     id: root
@@ -11,7 +11,7 @@ Item{
     //Настройки.
     height: ntHeight*ntCoff
     width: ntHeight*ntCoff*2//Длина в два раза больше чем высота.
-    //Функции. 
+    ///Функции.
     Rectangle {
         id: rctLoad
         property int ntHeight: root.width/3//Делим длину на три квадрата

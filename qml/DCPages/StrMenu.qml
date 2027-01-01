@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
 //StrMenu.qml - Страница отображающая Меню.
@@ -161,7 +161,7 @@ Item {
     Item {
         id: tmZona
         property int currentIndex: 0//Индекс, который будет указывать на ту кнопку, которая сейчас активна.
-        clip: true//Обрезаем всё что выходит за пределы этой области. Это для листания нужно. 
+        clip: true//Обрезаем всё что выходит за пределы этой области. Это для листания нужно.
         Flickable {//Рабочая Зона скроллинга
             id: flcZona
             property int kolichestvoKnopok: rctZona.children.length//Количество детей прямоуголиника rctZona
@@ -171,14 +171,14 @@ Item {
             TapHandler {//Нажимаем не на Кнопки, а на пустую область.
                 //ВАЖНО, срабатывает и при нажатии на кнопки!!! Сменяет фокус на root при нажатии на кнопки.
                 onPressedChanged: {//Если изменён статус зажатия кнопки, то...
-					//Если нажата область и не нажато на pvShrift и pvYazik, то...
+                    //Если нажата область и не нажато на pvShrift и pvYazik, то...
                     if(pressed && !pvShrift.pressed && !pvYazik.pressed) fnClickedEscape();//Функция Escape.
                 }
             }
             Rectangle {//Прямоугольник, в которм будут собраны все кнопки.
                 id: rctZona
                 //Свойства
-                property int counter: 0//Счётчик вызова функции fnScrollKnopok()
+                property int counter: 0//Счётчик вызова функции fnScrollKnopok
                 width: tmZona.width; height: flcZona.contentHeight
                 color: "transparent"
                 //Функции
@@ -220,7 +220,7 @@ Item {
                 }
                 DCKnopkaOriginal {
                     id: knopkaMentorPDF
-                    //В мобильной платформе пункт скрыт, просмотрщик всегда включён (#816).
+                    //В мобильной платформе пункт скрыт, просмотрщик всегда включён .
                     visible: (root.isAdmin && !root.isMobile) ? true : false;
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: rctZona.top
@@ -239,7 +239,7 @@ Item {
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
                     }
                     Component.onCompleted:{//Когда отрисуется Кнопка, то...
-                        if(!visible)//Мобильная платформа или режим Работника (#816).
+                        if(!visible)//Мобильная платформа или режим Работника .
                             flcZona.kolichestvoKnopok -= 1;//Не учитываем её в высоте листания.
                     }
                 }
@@ -273,7 +273,7 @@ Item {
                     id: knopkaShrift
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: {
-                        if(root.isMobile)//Мобильная: менторPDF скрыт (#816), кнопка идёт первой.
+                        if(root.isMobile)//Мобильная: менторPDF скрыт, кнопка идёт первой.
                             return rctZona.top
                         else//Если не мобильная платформа, то...
                             return knopkaHotKey.bottom
@@ -284,7 +284,7 @@ Item {
                     clrTexta: root.clrTexta
                     clrKnopki: (tmZona.currentIndex === 2) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
                     text: {
-                        let ltShrift = qsTr("шрифт ");//
+                        let ltShrift = qsTr("шрифт ");
                         if(root.untShrift === 0)
                             ltShrift = ltShrift + qsTr("маленький")
                         else
@@ -331,9 +331,9 @@ Item {
                         root.clickedAnimaciya();//Сигнал нажатия кнопки Анимация.
                     }
                     onPressedChanged: {//Если изменилось состояние Нажать, то...
-                        if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка 
+                        if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
                     }
-                    Component.onCompleted: {//Режим Работника: кнопка невидима (#820).
+                    Component.onCompleted: {//Режим Работника: кнопка невидима .
                         if(!visible) flcZona.kolichestvoKnopok -= 1;//Не учитываем в высоте листания.
                     }
                 }
@@ -357,7 +357,7 @@ Item {
                     onPressedChanged: {//Если изменилось состояние Нажать, то...
                         if (pressed && !pvShrift.pressed && !pvYazik.pressed) fnPress()//Если нажата кнопка
                     }
-                    Component.onCompleted: {//Режим Работника: кнопка невидима (#820).
+                    Component.onCompleted: {//Режим Работника: кнопка невидима .
                         if(!visible) flcZona.kolichestvoKnopok -= 1;//Не учитываем в высоте листания.
                     }
                 }
@@ -403,8 +403,8 @@ Item {
                 }
                 DCKnopkaOriginal {
                     id: knopkaKatalog
-                    //В режиме Работника кнопка недоступна и невидима (#820), на
-                    //мобильной платформе Администратора отображается и работает (#822).
+//В режиме Работника кнопка недоступна и невидима, на
+                    //мобильной платформе Администратора отображается и работает .
                     visible: root.isAdmin
                     ntHeight: root.ntWidth; ntCoff: root.ntCoff
                     anchors.top: knopkaQt.bottom
@@ -438,7 +438,7 @@ Item {
                     clrTexta: root.clrTexta
                     clrKnopki: (tmZona.currentIndex === 8) ? Qt.darker(root.clrMenuFon, 1.3) : root.clrMenuFon
                     text: {
-                        let ltYazik = qsTr("язык ");//
+                        let ltYazik = qsTr("язык ");
 						if(root.strYazik === "ru")
 							ltYazik = ltYazik + qsTr("русский")
                         else {

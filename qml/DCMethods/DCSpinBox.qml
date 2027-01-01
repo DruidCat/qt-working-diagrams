@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //DCSpinBox - ШАБЛОН ДЛЯ РАБОТЫ С ЧИСЛАМИ И ИХ УВЕЛИЧЕНИЕМ И УМЕНЬШЕНИЕМ КНОПКАМИ [+] И [-].
@@ -134,7 +134,7 @@ Item {
 	function fnClickedEnter(){//Функция нажатия Enter/
 		if(txnSpinBox.text){//Если не пустая строка, то...
             root.value = parseInt(txnSpinBox.text);//Приравниваем обязательно.
-            root.valueModified();//Отправляем Сигнал, как в оригинальном  виджете SpinBox.
+            root.valueModified();//Отправляем Сигнал, как в оригинальном виджете SpinBox.
 		}
 		else//Если пустая строка, пользователь удалил число, то...
 			fnClickedEscape();//Функция нажатия Escape, запонить пустое значение последним значением.
@@ -143,13 +143,13 @@ Item {
 		if(txnSpinBox.text){//Если не пустая строка, то...
             if(root.value !== parseInt(txnSpinBox.text)){//Если нет равенства, значит число вручную ввели.
                 root.value = parseInt(txnSpinBox.text);//Приравниваем, чтоб не застрять в этом неравенстве.
-                root.valueModified();//Отправляем Сигнал, как в оригинальном  виджете SpinBox.
+                root.valueModified();//Отправляем Сигнал, как в оригинальном виджете SpinBox.
             }
-			else{//Если есть равенство, значит изменение идёт через + или -
+			else{//Если есть равенство, значит изменение идёт через + или
                 if(root.value !== root.from){//Если нет равенства с минимальным значением, то..
                     root.value = root.value - root.stepSize;//Уменьшаем.
-					//А отображение value в txnSpinBox.text произойдет в слоте onValueChanged
-                    root.valueModified();//Отправляем Сигнал, как в оригинальном  виджете SpinBox.
+                    //А отображение value в txnSpinBox.text произойдет в слоте onValueChanged
+                    root.valueModified();//Отправляем Сигнал, как в оригинальном виджете SpinBox.
 				}
 			}
 		}
@@ -161,13 +161,13 @@ Item {
 		if(txnSpinBox.text){//Если не пустая строка, то...
             if(root.value !== parseInt(txnSpinBox.text)){//Если нет равенства, значит число вручную ввели.
                 root.value = parseInt(txnSpinBox.text);//Приравниваем, чтоб не застрять в этом неравенстве.
-                root.valueModified();//Отправляем Сигнал, как в оригинальном  виджете SpinBox.
+                root.valueModified();//Отправляем Сигнал, как в оригинальном виджете SpinBox.
 			}
-			else{//Если есть равенство, значит изменение идёт через + или -
+			else{//Если есть равенство, значит изменение идёт через + или
                 if(root.value !== root.to){//Если нет равенства с максимальным значением, то.
                     root.value = root.value + root.stepSize;//Увеличиваем.
-					//А отображение value в txnSpinBox.text произойдет в слоте onValueChanged
-                    root.valueModified();//Отправляем Сигнал, как в оригинальном  виджете SpinBox.
+                    //А отображение value в txnSpinBox.text произойдет в слоте onValueChanged
+                    root.valueModified();//Отправляем Сигнал, как в оригинальном виджете SpinBox.
 				}
 			}
 		}
@@ -202,8 +202,8 @@ Item {
                 color: root.clrTexta
                 horizontalAlignment: TextInput.AlignHCenter; verticalAlignment: TextInput.AlignVCenter
                 validator: IntValidator {//Вводим только цифры.
-                    bottom: 0  // Минимальное значение
-                    top: root.to // Максимальное значение
+                    bottom: 0//Минимальное значение
+                    top: root.to//Максимальное значение
                 }
                 inputMethodHints: Qt.ImhDigitsOnly//Подсказка для клавиатуры, чтобы показывать только цифры
                 text: root.value
@@ -212,7 +212,7 @@ Item {
 				selectByMouse: true//пользователь может использовать мышь/палец для выделения текста.
                 cursorPosition: text.length;//Курсор в конец текста
 				cursorVisible: true//Курсор сделать видимым
-                onActiveFocusChanged: if(activeFocus) selectAll()//При фокусе выделяем всё число (#797).
+                onActiveFocusChanged: if(activeFocus) selectAll()//При фокусе выделяем всё число .
 				Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
 					if((event.key === 16777220)||(event.key === 16777221)){//Код 16777220 и 16777221 - Enter
 						fnClickedEnter();//Функция нажатия Enter.
@@ -221,7 +221,7 @@ Item {
 					if(event.key === Qt.Key_Escape){
 						fnClickedEscape();//функция нажатия Escape
 					}
-					//console.error(event.key);
+				//console.error(event.key)
 				}
 				onFocusChanged: {//Если фокус изменился...
                     if(focus)//Если фокус на вводе текста, то...

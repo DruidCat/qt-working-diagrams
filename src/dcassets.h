@@ -15,4 +15,4 @@ public:
     static QString polPosledneyayaOshestka();//Ошибка распаковки пакета ('' если всё хорошо).
 };
 
-#endif // DCASSETS_H
+#endif//DCASSETS_H

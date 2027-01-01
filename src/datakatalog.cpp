@@ -215,7 +215,7 @@ bool DataKatalog::sozdatTitul(){//Создаём каталог Титул.
         if(m_pdrPut->mkdir(m_strTitul)){//Если папка с именем Титула создалась, то...
             if(m_pdrPut->cd(m_strTitul)){//Если получилось перейти в папку с именем Титула, то...
                 m_untCd -= 1;//Минус слой, переходим в папку Титула, где Списки.
-                if(!sozdatOpisanie())//Описание Списка не создалось ,то...
+                if(!sozdatOpisanie())//Описание Списка не создалось,то...
                     qdebug(tr("Ошибка создания описания Титула."));
             }
             else{//Если не получилось перейти в папку с именем Титула, то...
@@ -260,7 +260,7 @@ bool DataKatalog::sozdatSpisok(const uint untSpisokNomer){//Слот созда�
                 m_untSpisokMax = 0;//ОБЯЗАТЕЛЬНО ОБНУЛЯЕМ!!!
             }
             QString strSpisok = m_pdbSpisok->SELECT("Номер", QString::number(untShag), "Список");
-            m_strSpisok = strSpisok;//
+            m_strSpisok = strSpisok;
             if(!strSpisok.isEmpty()){//Если элемент списка не пустой, то...
                 QString strSpisokNomer = QString("%1").arg(untShag, 3, 10, QLatin1Char('0'));//№ Списка
                 strSpisok = strSpisokNomer + " " + strSpisok;//Собираем имя Списка с номером его.
@@ -268,7 +268,7 @@ bool DataKatalog::sozdatSpisok(const uint untSpisokNomer){//Слот созда�
                     if(m_pdrPut->cd(strSpisok)){//Если получилось перейти в папку с именем Списка, то...
                         m_untCd -= 1;//Минус слой, переходим в папку Элемента Списка.
                         m_untSpisokKod=m_pdbSpisok->SELECT("Номер",QString::number(untShag),"Код").toUInt();
-                        if(!sozdatOpisanie(m_untSpisokKod))//Описание Списка не создалось ,то...
+                        if(!sozdatOpisanie(m_untSpisokKod))//Описание Списка не создалось,то...
                             qdebug(tr("Ошибка создания описания списка."));
                         return true;//Выходим из цикла, успех.
                     }
@@ -441,7 +441,8 @@ bool DataKatalog::sozdatOpisanie(){//Создаём ОПИСАНИЕ Титул�
 ///////////////////////////////////////////////////////
 
     QString strImyaFaila = tr("ОПИСАНИЕ ") + m_strTitul + ".txt";//имя файла ОПИСАНИЯ Титула.
-    QString strFailCopyKuda = QDir(m_pdrPut->absolutePath()).filePath(strImyaFaila);//Соединяем каталог + файл.
+    //Соединяем каталог + файл.
+    QString strFailCopyKuda = QDir(m_pdrPut->absolutePath()).filePath(strImyaFaila);
     QFile flOpisanie(strFailCopyKuda);//Файл, в который мы хотим записать данные...
     if(flOpisanie.open(QIODevice::WriteOnly | QIODevice::Text)){//Если файл открылся в режиме записи, то...
         QTextStream out(&flOpisanie);//Создаём текстовый поток для записи.
@@ -452,7 +453,8 @@ bool DataKatalog::sozdatOpisanie(){//Создаём ОПИСАНИЕ Титул�
         qdebug(tr("Не удалось создать файл: ") + flOpisanie.errorString());
         return false;//Ошибка.
     }
-    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFailCopyKuda));//Излучаем сигнал с абсолютным путём скопированного документа.
+    //Излучаем сигнал с абсолютным путём скопированного документа.
+    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFailCopyKuda));
     return true;//Успех создания Описания.
 }
 bool DataKatalog::sozdatOpisanie(const uint untSpisokKod){//Создание Описания Списка.
@@ -472,7 +474,8 @@ bool DataKatalog::sozdatOpisanie(const uint untSpisokKod){//Создание О�
         qdebug(tr("Не удалось создать файл: ") + flOpisanie.errorString());
         return false;//Ошибка.
     }
-    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFailCopyKuda));//Излучаем сигнал с абсолютным путём скопированного документа.
+    //Излучаем сигнал с абсолютным путём скопированного документа.
+    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFailCopyKuda));
     return true;//Успех создания Описания.
 }
 bool DataKatalog::sozdatOpisanie(const uint untSpisokKod, const uint untElementKod){//Создаём ОПИСАНИЕ.
@@ -499,7 +502,8 @@ bool DataKatalog::sozdatOpisanie(const uint untSpisokKod, const uint untElementK
         qdebug(tr("Не удалось создать файл: ") + flOpisanie.errorString());
         return false;//Ошибка.
     }
-    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFialCopyKuda));//Излучаем сигнал с абсолютным путём скопированного документа.
+    //Излучаем сигнал с абсолютным путём скопированного документа.
+    emit signalKatalogDocCopy(QDir::toNativeSeparators(strFialCopyKuda));
     return true;//Успех создания файла Описания.
 }
 bool DataKatalog::nazadSpisok(){//Переходим назад в папку со Списками.
@@ -532,7 +536,7 @@ bool DataKatalog::nazadElement(){//Переходим назад в папку �
     }
     return true;//Успех
 }
-void DataKatalog::qdebug(QString strDebug){//Метод отладки, излучающий строчку  Лог
+void DataKatalog::qdebug(QString strDebug){//Метод отладки, излучающий строчку Лог
 /////////////////////
 //---Q D E B U G---//
 /////////////////////
@@ -566,7 +570,7 @@ void DataKatalog::slotCopyDannie(bool blCopyStatus){//Слот получающ�
                         if(sozdatSpisok(m_untSpisokNomer)){//Запускаем цикл создания каталогов и коп. докум.
                             if(sozdatElement(1)){//Переходим по Коду Списка и Номеру Элемента.
                                 if(!sozdatDannie(0)){//Если ошибка Копирования документа по Номеру, то
-                                    emit signalKatalogCopy(false);//Сигнал , что авария при копировании док.
+                                    emit signalKatalogCopy(false);//Сигнал, что авария при копировании док.
                                 }
                             }
                             else

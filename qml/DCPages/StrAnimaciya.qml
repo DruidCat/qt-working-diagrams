@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -38,11 +38,11 @@ Item {
 	focus: true//Обязательно, иначе на Андроид экранная клавиатура не открывается.
     //Сигналы.
     signal clickedNazad();//Сигнал нажатия кнопки Назад
-    signal clickedInfo();//Сигнал  нажатия кнопки Инструкция.
+    signal clickedInfo();//Сигнал нажатия кнопки Инструкция.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
-    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
-    //Функции. 
-    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка .
+    ///Функции.
+    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
 		if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if(event.key === Qt.Key_N){//Если нажата клавиша N, то...
                 if(knopkaSozdat.visible)//Если кнопка Созать видимая, то...
@@ -73,7 +73,7 @@ Item {
                         event.accepted = true;//Завершаем обработку эвента.
                     }
                 }
-                else{//
+                else{
                     if(event.key === Qt.Key_Escape){//Если нажата на странице кнопка Escape, то...
                         root.signalToolbar("");//Делаем пустую строку в Toolbar.
                         fnClickedEscape();//Функция нажатия кнопки Escape.
@@ -95,7 +95,7 @@ Item {
                 }
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     } 
     MouseArea {//Если кликнуть на пустую зону, свернётся Меню. Объявлять в начале Item. До других MouseArea.
         anchors.fill: root
@@ -108,7 +108,7 @@ Item {
         txtAnimaciya.opacity = 1;//Непрозрачный текст.
         imgTMK.opacity = 1;//Непрозрачный логотип.
         txnZagolovok.visible = false;//Делаем невидимой строку, остальное onVisibleChanged сделает
-        menuSpisok.visible = false;//Делаем невидимым всплывающее меню. 
+        menuSpisok.visible = false;//Делаем невидимым всплывающее меню.
     }
     function fnClickedNazad() {//Функция нажатия кнопки Назад.
         txtZona.visible = false;//Невидимый текст.
@@ -124,7 +124,7 @@ Item {
 		root.clickedInfo();//Сигнал излучаем, что нажата кнопка Описание.
 	}
     function fnClickedZakrit(){//Функция обрабатывающая кнопку Закрыть.
-        root.signalToolbar("");//Делаем пустую строку в Toolbar. 
+        root.signalToolbar("");//Делаем пустую строку в Toolbar.
         fnClickedEscape();//Функция нажатия кнопки Escape.
     }
     function fnClickedOk(){//Нажимаем на Ок
@@ -166,7 +166,8 @@ Item {
     function fnClickedSozdat(){//Функция обработки нажатия меню Добавить.
         root.signalToolbar("");//Делаем пустую строку в Toolbar.
         menuSpisok.visible = false;//Делаем невидимым меню.
-        txnZagolovok.placeholderText = qsTr("ВВЕДИТЕ ТЕКСТ АНИМАЦИИ");//Подсказка пользователю,что вводить нужн
+        //Подсказка пользователю, что вводить нужно.
+        txnZagolovok.placeholderText = qsTr("ВВЕДИТЕ ТЕКСТ АНИМАЦИИ");
         txnZagolovok.visible = true;//Режим добавления текста Анимации ТОЛЬКО ПОСЛЕ НАЗНАЧЕНИЯ ТЕКСТА!!!
         root.signalToolbar(qsTr("Введите текст анимации.")) 
         txtZona.visible = false;//Невидимый текст.
@@ -179,7 +180,7 @@ Item {
         interval: 1000; running: false; repeat: true
         property int ntSec: root.startSec;//Секунды обратного отсчёта.
         onTriggered: {//Если таймер сработал, то...
-            ntSec--;//-1 сек.
+            ntSec--;//1 сек.
             if(ntSec === 0)//Если 0, то...
                 running = false;//Отключаем таймер.
             else//Если не 0, то...
@@ -224,7 +225,7 @@ Item {
                 if(tmrLogo.ntShag)//Если коэффициент не ноль, то...
                     txtAnimaciya.font.pixelSize = 1;//Устанавливаем стартовый размер шрифта минимальный.
                 else{//Если ноль, то...
-                    signalToolbar(qsTr("Слишком длинный текст."));//
+                    signalToolbar(qsTr("Слишком длинный текст."));
                     txtAnimaciya.font.pixelSize = txtZona.font.pixelSize;//Расчётный для красоты, без анимации
                 }
                 imgTMK.ntCoff = 1;//Задаём размер логотипа.
@@ -296,7 +297,7 @@ Item {
             clrFona: root.clrFona
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff
             tapWidth: tapHeight*root.tapZagolovokLevi
-			onClicked: fnClickedInfo();//Функция нажатия Информации. 
+			onClicked: fnClickedInfo();//Функция нажатия Информации.
         }
         DCKnopkaOk {
             id: knopkaOk
@@ -334,7 +335,7 @@ Item {
                 //textInput.inputMethodHints: Qt.ImhUppercaseOnly//Буквы в виртуальной клавиатуре заглавные
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
-                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта .
                     if(visible){//Если DCTextInput видим, то...
                         knopkaNazad.visible = false;//Кнопка Назад Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.
@@ -438,7 +439,7 @@ Item {
                                 }
                             }
                             else{//Если длина строки меньше длины текста, то...
-                                for(let ltShag = txtZona.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+                                for(let ltShag = txtZona.font.pixelSize; ltShag > 0; ltShag--){//Цикл
                                     if(txtZona.width > rctZona.width)//Если текст дилиннее строки,то
                                         txtZona.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
                                 }
@@ -462,7 +463,7 @@ Item {
                         }
                     }
                     else{//Если длина строки меньше длины текста, то...
-                        for(let ltShag = txtZona.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+                        for(let ltShag = txtZona.font.pixelSize; ltShag > 0; ltShag--){//Цикл
                             if(txtZona.width > rctZona.width)//Если текст дилиннее строки,то
                                 txtZona.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
                         }

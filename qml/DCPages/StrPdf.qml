@@ -1,4 +1,4 @@
-﻿import QtQuick //2.15
+﻿import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 import DCMethods 1.0//Импортируем методы написанные мной.
@@ -38,9 +38,9 @@ Item {
     //Сигналы.
 	signal clickedNazad();//Сигнал нажатия кнопки Назад
     signal clickedInfo();//Сигнал нажатия кнопки Информация
-    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка .
     //Функции.
-    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
+    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
 		if (event.modifiers & Qt.ControlModifier && event.modifiers & Qt.ShiftModifier){//Если "Ctrl + Shift"
             if(event.key === 43){//Если нажата клавиша "+", то...
                 if(knopkaPovorotPo.visible && knopkaPovorotPo.enabled)//Если кнопка видимая, и активная то...
@@ -150,14 +150,14 @@ Item {
                 event.accepted = true;//Завершаем обработку эвента.
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     }
     function fnPdfSource(urlPdfPut){//управление свойствами загруженного компонента
         spbPdfPage.value = 1;//Задаём первую страницу в DCSpinBox до открытия документа по умолчанию, ВАЖНО!
         let uniqueUrl = urlPdfPut + "?t=" + Date.now();//Уникальный путь, чтоб не кешировался документ в Qml
         pdfLoader.strPdfPut = uniqueUrl;//Устанавливаем уникальный путь.
         if(urlPdfPut){//Если путь не пустая строка, то...
-            spbPdfPage.spinBox.focus = false//Фокус ввода страницы как при первом открытии (#797).
+            spbPdfPage.spinBox.focus = false//Фокус ввода страницы как при первом открытии .
             pdfLoader.blClose = false;//Не закрываем Загрузчик.
             pdfLoader.active = true;//Активируем загрузчик, загружаем pdf документ.
         }
@@ -168,7 +168,7 @@ Item {
             pdfLoader.item.source = "qrc:///workingdata/base.pdf";//Чтоб можно было удалить предыдущий doc.pdf
             pdfLoader.blClose = true;//Закрываем Загрузчик.
             pdfLoader.active = false;//Деактивируем загрузчик, уничтожаем всё его содержимое.
-            spbPdfPage.spinBox.focus = false//Сброс фокуса ввода при закрытии, гасим клавиатуру (#797).
+            spbPdfPage.spinBox.focus = false//Сброс фокуса ввода при закрытии, гасим клавиатуру .
             Qt.callLater(fnGarbageCollector);//Принудительно вызываем сборщик мусора
             root.clickedNazad();//Сигнал нажатия кнопки Назад. А потом обнуление.
         }
@@ -335,7 +335,7 @@ Item {
 				if(pdfLoader.isPoisk) prgPoisk.visible = false;//Делаем невидимую полосу загрузки.
             }
             else{//Если таймер выключен, то...
-                ldrProgress.active = false;//Отключаем прогресс.  
+                ldrProgress.active = false;//Отключаем прогресс.
                 if(pskPoisk.visible){//Если видим виджет поиска, то...
                     knopkaVidelit.visible = false;//Делаем невидимым кнопку Выделить текст.
                     knopkaSidebar.visible = false;//Делаем невидимой кнопку боковой панели.
@@ -415,7 +415,7 @@ Item {
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
-                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта .
                     if(txnZagolovok.visible){//Если DCTextInput видимый, то...
                         knopkaNazad.visible = false;//Кнопка назад Невидимая.
                         knopkaVidelit.visible = false;//Делаем невидимым кнопку Выделить текст.
@@ -467,13 +467,13 @@ Item {
             //Свойства
             sumPoisk: pdfLoader.item ? pdfLoader.item.searchCount : 0
             nichegoNet: cppqml.pdfPoisk.netSovpadenij//Из C++: поиск закончен, совпадений 0.
-            isMobile: root.isMobile//На мобилке кнопка Выделения в поиске прячется (#800).
+            isMobile: root.isMobile//На мобилке кнопка Выделения в поиске прячется .
             //Настройки
             anchors.top: tmZagolovok.top; anchors.bottom: tmZagolovok.bottom
             anchors.left: tmZagolovok.left; anchors.right: tmZagolovok.right
             ntWidth: root.ntWidth; ntCoff: root.ntCoff
 			visible: false//Невидимый виджет.
-			onVisibleChanged://Поиск тоже прячет надпись Заголовка (#791).
+			onVisibleChanged://Поиск тоже прячет надпись Заголовка .
 			    root.signalTextZagolovok(!(pskPoisk.visible || txnZagolovok.visible));
 			clrFona: root.clrFona; clrTexta: root.clrPoisk; clrKnopki: root.clrPoisk; clrBorder: root.clrTexta
             tapKnopkaZakrit: 1.3; tapKnopkaVniz: 1.3; tapKnopkaVverh: 1.3
@@ -511,7 +511,7 @@ Item {
             anchors.verticalCenter: tmZagolovok.verticalCenter; anchors.right: tmZagolovok.right
             clrKnopki: root.clrTexta; clrFona: root.clrFona
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapZagolovokPravi
-            onClicked: fnClickedPoisk();//Запускаем режим поиска 
+            onClicked: fnClickedPoisk();//Запускаем режим поиска
         }
         DCKnopkaPovorotPo {
             id: knopkaPovorotPo
@@ -519,7 +519,7 @@ Item {
             anchors.verticalCenter: tmZagolovok.verticalCenter; anchors.right: knopkaPoisk.left
             clrKnopki: root.clrTexta
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapZagolovokPravi
-            onClicked: fnClickedPovorotPo();//Функция нажатия кнопки поворота по часовой стрелке. 
+            onClicked: fnClickedPovorotPo();//Функция нажатия кнопки поворота по часовой стрелке.
         }
         DCKnopkaPovorotProtiv {
             id: knopkaPovorotProtiv
@@ -527,7 +527,7 @@ Item {
             anchors.verticalCenter: tmZagolovok.verticalCenter; anchors.right: knopkaPovorotPo.left
             clrKnopki: root.clrTexta
             tapHeight: root.ntWidth*root.ntCoff+root.ntCoff; tapWidth: tapHeight*root.tapZagolovokPravi
-            onClicked: fnClickedPovorotProtiv();//Функция нажатия кнопки поворота против часовой стрелке. 
+            onClicked: fnClickedPovorotProtiv();//Функция нажатия кнопки поворота против часовой стрелке.
         }
         DCPassword{
             id: pssPassword
@@ -553,7 +553,8 @@ Item {
                         pssPassword.password = "";//Обнуляем вводимый пароль в TextInput.
                         //pssPassword.passTrue = false;//Делаем крассным, если пароль верный, никто не увидит.
                         spbPdfPage.from = 1;//1 страница, это минимум.
-                        spbPdfPage.to = pdfLoader.item.pageCount;//Задаём максимальное кол-во страниц в DCSpinBox
+                        //Задаём максимальное кол-во страниц в DCSpinBox.
+                        spbPdfPage.to = pdfLoader.item.pageCount;
                     }
                     else//Если пароли совпадают, то...
                         pssPassword.password = "";//Обнуляем вводимый пароль в TextInput.
@@ -574,7 +575,7 @@ Item {
 	}
 	Item {
 		id: tmZona
-		clip: true//Обрезаем всё что выходит за пределы этой области. Это для листания нужно.	
+		clip: true//Обрезаем всё что выходит за пределы этой области. Это для листания нужно.
         DCLogo {//Логотип
             id: lgLogo
             anchors.centerIn: tmZona
@@ -614,10 +615,11 @@ Item {
             }
             onLoaded: { 
                 if(isDannie)//Если открывается из Данных документ, то...
-                    pdfLoader.item.currentPage = cppqml.strDannieStr;//Считываем из БД номер странцы документа.
+                    //Считываем из БД номер страницы документа.
+                    pdfLoader.item.currentPage = cppqml.strDannieStr;
                 if(isKatalog)//Если открывается из Каталога документ, то...
                     pdfLoader.item.currentPage = 0;//Всегда с 1 страницы.
-                pdfLoader.item.source = pdfLoader.strPdfPut;// Устанавливаем путь к PDF
+                pdfLoader.item.source = pdfLoader.strPdfPut;//Устанавливаем путь к PDF
                 pdfLoader.fnNastroiki();//Передаём настройки в загрузчик.
 				pdfScale.from = 1//При открытии нового документа обязательно обновляем данные
     			pdfScale.value = item.renderScale * 100//При открытии нового документа обновляем данные
@@ -632,7 +634,7 @@ Item {
                     var strPdfUrl = cppqml.strDannieUrl;//Считываем путь+документ.pdf
                     pdfLoader.isDannie = true; pdfLoader.isKatalog = false;
                     fnPdfSource(strPdfUrl);//Передаём путь к pdf документу и тем самым его открываем.
-                    //console.error("446: Url: " + strPdfUrl);
+                    //console.error("446: Url: " + strPdfUrl)
                     spbPdfPage.to = pdfLoader.item.pageCount;//Максимальное количество страниц в DCSpinBox
                 }
             }
@@ -643,7 +645,7 @@ Item {
                     var strPdfUrl = cppqml.strKatalogUrl;//Считываем путь+документ.pdf
                     pdfLoader.isKatalog = true; pdfLoader.isDannie = false;
                     fnPdfSource(strPdfUrl);//Передаём путь к pdf документу и тем самым его открываем.
-                    //console.error("456: Url: " + strPdfUrl);
+                    //console.error("456: Url: " + strPdfUrl)
                     spbPdfPage.to = pdfLoader.item.pageCount;//Максимальное количество страниц в DCSpinBox
                 }
             } 
@@ -768,7 +770,7 @@ Item {
 			radius: root.ntCoff/2
             from: 1; to: 300; value: 100; stepSize: 25
             tapKnopkaMinus: root.tapToolbarPravi; tapKnopkaPlus: root.tapToolbarPravi
-			onValueModified: root.fnSetScale(value)//Масштабируем документ по значению value, со ступенью.	
+			onValueModified: root.fnSetScale(value)//Масштабируем документ по значению value, со ступенью.
 		}
         DCProgress {//Полоса прогресса поиска: видна только пока идёт поиск (isSearch).
             id: prgPoisk

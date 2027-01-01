@@ -13,7 +13,7 @@ Item {
     property bool blDovodIdet: false//true - движок доводит страницу до начала, клавиши игнорируются.
     readonly property int ntDovodIdleMs: 120//Сколько мс contentX/contentY стоят неподвижно: довод окончен.
     //Слушатели движущегося контента через биндинг-свойства: Connections с поздним
-    //var-target печатает ложное предупреждение движка (issue #792), здесь его нет.
+    //var-target печатает ложное предупреждение движка, здесь его нет.
     readonly property real fkContentX: flickable ? flickable.contentX : 0//Зеркало contentX скрытого вида.
     readonly property real fkContentY: flickable ? flickable.contentY : 0//Зеркало contentY скрытого вида.
     onFkContentXChanged: { if(blDovodIdet) tmrDovodIdle.restart() }//Движение - взводим сторожа.

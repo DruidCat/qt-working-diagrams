@@ -1,13 +1,13 @@
-import QtQuick //2.15
+import QtQuick//2.15
 //DCTextInput - ШАБЛОН ДЛЯ РАБОТЫ СО СТРОКОЙ ТЕКСТА. (33 БУКВЫ, работает ESCAPE и ENTER)
 Item {
     id: root
     //Свойства.
-    property alias text: txnTextInput.text //Текст
+    property alias text: txnTextInput.text//Текст
 	property alias textInput: txnTextInput//Передаём в виде свойства весь объект TextInput
     property alias radius: rctTextInput.radius//Радиус рабочей зоны
     property color clrFona: "transparent"//Цвет фона.
-    property alias clrTexta: txnTextInput.color //цвет текста
+    property alias clrTexta: txnTextInput.color//цвет текста
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
 		property bool mobileFocus: false//Мобильный автозахват фокуса при явном вызове ввода.
@@ -27,24 +27,24 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
     signal sgnDebug(string strDebug);//Сигнал, излучающий ошибку из виджета.
     //Функции.
 	function ustText (strText){//Функция вставления текста, нужна для Android и обновления вирт клавиатуры.
-        var blBylFokus = txnTextInput.activeFocus//Запоминаем, был ли фокус активен (issue #373).
+        var blBylFokus = txnTextInput.activeFocus//Запоминаем, был ли фокус активен.
         txnTextInput.focus = false//Убрать фокус.
         txnTextInput.text = strText//Вставить текст.
         Qt.callLater(function() {//Пауза в такт.
             if (!rctTextInput || !txnTextInput) return;//Объект уничтожен (страница закрыта).
             //Фокус возвращаем только если он был: иначе заполнение формы значениями
             //само тянет активный фокус на последнее поле и на мобильном раскрывает
-            //вирт клавиатуру поверх страницы (issue #373).
+            //вирт клавиатуру поверх страницы.
             if (blBylFokus)
                 txnTextInput.focus = true//Установить фокус.
             Qt.inputMethod.reset();//Сбросить виртуальную клавиатуру, чтоб при удалении обновлялся текст.
         })
 	}
-	// Issue #444: onTextChanged/onWidthChanged экземпляра (привязка текста к
-	// полям бэкенда в формах Предприятие/Контрагенты) перезаписывает
-	// однотипные обработчики root и автомасштаб молча отключался. Connections
-	// внутреннему TextInput экземпляром не перезаписывается - масштабирование
-	// живёт здесь при любом обработчике текста на экземпляре.
+//onTextChanged/onWidthChanged экземпляра (привязка текста к
+//полям бэкенда в формах Предприятие/Контрагенты) перезаписывает
+//однотипные обработчики root и автомасштаб молча отключался. Connections
+//внутреннему TextInput экземпляром не перезаписывается - масштабирование
+	//живёт здесь при любом обработчике текста на экземпляре.
 	Connections {
 		target: txnTextInput
 		//callLater - чтоб успела пересчитаться ширина вставленного текста.
@@ -56,31 +56,31 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 		//Смена высоты поля (зум шрифта) меняет базовый размер шрифта значения.
 		function onHeightChanged() { Qt.callLater(fnAvtoMasshtab) }
 	}
-	// Защита от рекурсии: смена pixelSize меняет implicitWidth текста и
-	// повторно дёргает onWidthChanged, пока цикл масштабирования не завершён.
+//Защита от рекурсии: смена pixelSize меняет implicitWidth текста и
+	//повторно дёргает onWidthChanged, пока цикл масштабирования не завершён.
 	property bool blMasshtabiruem: false
-	// Issue #452 (возврат после регресса синка Mentor): width у TextInput
-	// прижимается к ширине поля, сравнение с шириной поля никогда не
-	// срабатывает и автомасштаб молча умирает. Меряем естественную ширину
-	// строки отдельным TextMetrics.
+//(возврат после регресса синка Mentor): width у TextInput
+//прижимается к ширине поля, сравнение с шириной поля никогда не
+//срабатывает и автомасштаб молча умирает. Меряем естественную ширину
+	//строки отдельным TextMetrics.
 	TextMetrics {
 		id: tmIzmerenieTeksta
 		font.family: txnTextInput.font.family
 		font.bold: txnTextInput.font.bold
 		font.italic: txnTextInput.font.italic
 		font.weight: txnTextInput.font.weight
-		// Формы Предприятие/Контрагент печатают caps - метрика обязана
-		// учитывать капитализацию, иначе измерение занижено и текст обрезан.
+//Формы Предприятие/Контрагент печатают caps - метрика обязана
+		//учитывать капитализацию, иначе измерение занижено и текст обрезан.
 		font.capitalization: txnTextInput.font.capitalization
 		text: txnTextInput.text
 	}
-	// Ширина текстовой строки при текущем кегле value (естественная, без клипа).
+	//Ширина текстовой строки при текущем кегле value (естественная, без клипа).
 	function ntShirinaTeksta(ntKeglya) {
 		tmIzmerenieTeksta.font.pixelSize = ntKeglya
 		return tmIzmerenieTeksta.width
 	}
-	// Приводит размер шрифта значения к ширине поля: длинное значение
-	// уменьшает шрифт, освободившееся место - возвращает к базовому размеру.
+//Приводит размер шрифта значения к ширине поля: длинное значение
+	//уменьшает шрифт, освободившееся место - возвращает к базовому размеру.
 	function fnAvtoMasshtab() {
 		if (!rctTextInput || !txnTextInput) return//Объект уничтожен (страница закрыта).
 		if (blMasshtabiruem) return//Не входить повторно из onWidthChanged.
@@ -122,7 +122,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 			if(root.visible){//Если видимый виджет, то...
 				txnTextInput.readOnly = false;//Можно редактировать.
 				//Автозахват фокуса при видимости только на ПК: при открытии страницы на
-				//мобильном вирт клавиатура раскрывается поверх и поле не видно (#373).
+//мобильном вирт клавиатура раскрывается поверх и поле не видно .
 				//Но когда ввод явно вызвал пользователь (mobileFocus), фокус берём
 				//и на мобильном, с паузой, чтобы клавиатура успела развернуться.
 				if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
@@ -154,14 +154,14 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 			//TODO Qt6 интерфейс. Закоментировать не нужный.
 
 			validator: RegularExpressionValidator {//Чтоб не было SQL инъекции, запрещены символы ';*%_?\
-                //regularExpression: /[0-9a-zA-Zа-яА-ЯёЁ ~`!@#№$^:&<>,./"(){}|=+-]+/
+//regularExpression: /[0-9a-zA-Zа-яА-ЯёЁ ~`!@#№$^:&<>,./"{}|=+-]+/
                 //Если код начинается с ^ [^.....] то это запретить вводить и перечисляются символы.\\ - это \
 				regularExpression: blSqlProtect ? /[^';*%_\\?]+/ : /.*/
             }
 
 			//TODO Qt5 Интерфейс. Закоментировать не нужный.
             //validator: RegExpValidator {//Чтоб не было SQL инъекции, запрещены символы ';*%_?\
-                //regExp: /[0-9a-zA-Zа-яА-ЯёЁ ~`!@#№$^:&<>,./"(){}|=+-]+/
+//regExp: /[0-9a-zA-Zа-яА-ЯёЁ ~`!@#№$^:&<>,./"{}|=+-]+/
                 //Если код начинается с ^ [^.....] то это запретить вводить и перечисляются символы.\\ - это \
                 //regExp: blSqlProtect ? /[^';*%_\\?]+/ : /.*/
             //}
@@ -184,14 +184,15 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
                 }
                 else{
                     if((event.key === 16777220)||(event.key === 16777221)){//Код 16777220 и 16777221 - Enter
-                        //Preedit-буфер клавиатуры коммитим в поле до сигнала Enter (#805).
+                        //Preedit-буфер клавиатуры коммитим в поле до сигнала Enter .
                         if (txnTextInput.preeditText) {
                             var pos = txnTextInput.cursorPosition
                             txnTextInput.insert(pos, pos, txnTextInput.preeditText)
                             Qt.inputMethod.reset()
                         }
                         root.clickedEnter();//Излучаем сигнал о том, что нажат Enter.
-                        event.accepted = true;//Enter не использовался в качестве сочетания клавишь с другими клав
+                        //Enter не использовался в качестве сочетания клавиш с другими клавишами.
+                        event.accepted = true;
                     }
                     if(event.key === Qt.Key_Escape){
                         root.clickedEscape();//Излучаем сигнал о том, что нажат Ecape
@@ -201,7 +202,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
                         root.sgnDebug("Нельза использовать символы % ? ' ; * _ \\ ");//Сигнал ошибки
                     }
                 }
-                //console.log(event.key);
+            //console.log(event.key)
             }
             Text {//Текст, подсказывающий пользователю, что нужно вводить.
                 id: txtTextInput
@@ -213,14 +214,14 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
                 color: "#aaa"//Светло серый цвет по умолчанию.
                 //На Android экранная клавиатура набирает слово в preedit-буфер
                 //и text пуст до коммита: подсказка должна прятаться при наборе.
-                //Свойства item.inputMethod в QML не существует (ошибка движка);
+//Свойства item.inputMethod в QML не существует (ошибка движка)
                 //у TextInput preeditText есть начиная с Qt 6.7 (наша база сборок).
                 visible: !txnTextInput.text && !txnTextInput.preeditText
 				onVisibleChanged: {//Если изменилась видимость, то...
 					if(text){//(Защита от пустого текста) Если не пустой текст, то...
 						if(visible){//Если подсказка становится видимой, то...
 							if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-							if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+							if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 							if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста,то
                                 for(var ltShag = txtTextInput.font.pixelSize;
 												ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -234,7 +235,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 								}
 							}
 							else{//Если длина строки меньше длины текста, то...
-								for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+								for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл
 									if(txtTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
 										txtTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 									else break;//Для выхода из цикла, как только условие выполнено
@@ -250,7 +251,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 		if(txtTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 			if(txtTextInput.visible){//Если подсказка становится видимой, то...
 				if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-				if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста,то
                     for(var ltShag = txtTextInput.font.pixelSize;
 									ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -264,7 +265,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 					}
 				}
 				else{//Если длина строки меньше длины текста, то...
-					for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+					for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл
 						if(txtTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
 							txtTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 						else break;//Для выхода из цикла, как только условие выполнено
@@ -277,7 +278,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 		if(txtTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
 			if(txtTextInput.visible){//Если подсказка становится видимой, то...
 				if (!rctTextInput || !txtTextInput) return;//Если объект уничтожен, выходим
-				if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
 				if(rctTextInput.width > txtTextInput.width){//Если длина строки > длины текста,то
                     for(var ltShag = txtTextInput.font.pixelSize;
 									ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -291,7 +292,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
 					}
 				}
 				else{//Если длина строки меньше длины текста, то...
-					for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+					for(let ltShag = txtTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл
 						if(txtTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
 							txtTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 						else break;//Для выхода из цикла, как только условие выполнено
@@ -306,7 +307,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
             if(txnTextInput.text){//(Защита от пустого текста) Если не пустой текст, то...
                 if(txnTextInput.visible){//Если текст становится видимым, то...
 					if (!rctTextInput || !txnTextInput) return;//Если объект уничтожен, выходим
-					if (rctTextInput.height <= 0) return; //от отрицательного или нулевого размера
+					if (rctTextInput.height <= 0) return;//от отрицательного или нулевого размера
                     if(rctTextInput.width > txnTextInput.width){//Если длина строки > длины текста,то
                         for(var ltShag = txnTextInput.font.pixelSize;
                                         ltShag < rctTextInput.height-root.ntCoff; ltShag++){
@@ -320,7 +321,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
                         }
                     }
                     else{//Если длина строки меньше длины текста, то...
-                        for(let ltShag = txnTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл --
+                        for(let ltShag = txnTextInput.font.pixelSize; ltShag > 0; ltShag--){//Цикл
                             if(txnTextInput.width > rctTextInput.width)//Если текст дилиннее строки,то
                                 txnTextInput.font.pixelSize = ltShag;//Уменьшаем размер шрифта.
 							else break;//Для выхода из цикла, как только условие выполнено
@@ -336,7 +337,7 @@ property bool blSqlProtect: false//true - защита от Sql инъекция
             if(root.visible){//Если виджет видимый, то...
                 var vrX = point.position.x//Координата клика по X в виджете.
                 var vrSeredina = root.width/2//Считаем середину клика
-                //Свойство focus уже истинно (выставлено императивно при создании),
+//Свойство focus уже истинно (выставлено императивно при создании)
                 //поэтому повторная запись focus = true - no-op и фокус не переходил.
                 //forceActiveFocus передаёт активный фокус надёжно в любом состоянии.
                 txnTextInput.forceActiveFocus(Qt.MouseFocusReason);

@@ -19,7 +19,7 @@ public:
     DCDB*		polPDB();//Получить указатель на БД Титула.
 
 private:
-    DCDB* 		m_pdbTitul = nullptr;//Указатель на базу данных таблицы 
+    DCDB* 		m_pdbTitul = nullptr;//Указатель на базу данных таблицы
 	DCClass* 	m_pdcclass = nullptr;//Указатель на мой класс с методами.
 	
 	QString 	m_strTitul;//Переменная хранящая в себе прочитаный из БД
@@ -34,4 +34,4 @@ private slots:
 signals:
 	void signalDebug(QString strDebug);//Испускаем сигнал со строчкой Лог
 };
-#endif // DATATITUL_H
+#endif//DATATITUL_H

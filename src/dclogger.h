@@ -34,4 +34,4 @@ private:
 signals:
 };
 
-#endif // DCLOGGER_H
+#endif//DCLOGGER_H

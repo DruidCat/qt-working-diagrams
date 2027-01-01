@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import "qrc:/js/jsJSON.js" as JSZona
 import DCButtons 1.0//Импортируем кнопки
@@ -32,7 +32,7 @@ Item {
     property real tapToolbarLevi: 1
     property real tapToolbarPravi: 1
     property bool pdfMentor: false//true - включить собственный pdf просмотрщик.
-    property bool appRedaktor: false//true - включить Редактор приложения. 
+    property bool appRedaktor: false//true - включить Редактор приложения.
 	property string strDannieRen: "";//Переменная хранит имя Документа, который нужно переименовать
     property int logoRazmer: 22//Размер Логотипа.
     property string logoImya: "mentor"//Имя логотипа в DCLogo
@@ -47,9 +47,9 @@ Item {
 	signal clickedDannie(var strDannie);//Сигнал когда нажат один из элементов Данных.
     signal signalToolbar(var strToolbar);//Сигнал, когда передаём новую надпись в Тулбар.
     signal signalZagolovok (var strZagolovok);//Сигнал излучающий имя каталога в Проводнике.
-    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка (#791).
+    signal signalTextZagolovok(var blVidim);//Сигнал: показывать/прятать надпись Заголовка .
     //Функции
-    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event => 
+    Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
         if(event.modifiers & Qt.ControlModifier){//Если нажат "Ctrl"
             if(event.key === Qt.Key_N){//Если нажата клавиша N, то...
                 if(knopkaSozdat.visible)//Если кнопка Созать видимая, то...
@@ -96,7 +96,7 @@ Item {
                 }
             }
         }
-        //cppqml.strDebug = event.key;
+    //cppqml.strDebug = event.key
     }
 	MouseArea {//Если кликнуть на tmZagolovok, свернётся Меню. Объявлять в начале Item.
         anchors.fill: tmZagolovok
@@ -306,13 +306,13 @@ Item {
                 clrTexta: root.clrTexta; clrFona: root.clrMenuFon
 				radius: root.ntCoff/2
 				textInput.font.capitalization: Font.AllUppercase//Отображает текст весь с заглавных букв.
-                //Буквы в виртуальной клавиатуре заглавные (#818): форсируем верхний регистр
+//Буквы в виртуальной клавиатуре заглавные: форсируем верхний регистр
                 //и его отображение (Gboard и maliit понимают ImhCapitalCharacters).
                 textInput.inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhCapitalCharacters
                 textInput.maximumLength: cppqml.untNastroikiMaxLength
                 onSgnDebug: function (strDebug) { signalToolbar(strDebug) }//Ошибка из виджета в программу.
                 onVisibleChanged: {//Если видимость DCTextInput изменился, то...
-                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта (#791).
+                root.signalTextZagolovok(!txnZagolovok.visible);//Надпись Заголовка при вводе скрыта .
                     if(txnZagolovok.visible){//Если DCTextInput видимый, то...
                         knopkaNazad.visible = false;//Кнопка назад Невидимая.
                         knopkaInfo.visible = false;//Конопка Информация Невидимая.
@@ -361,7 +361,7 @@ Item {
 				anchors.fill: rctZona
                 clrTexta: root.clrFaila; clrFona: root.clrMenuFon
                 model: JSZona.fnDannieJSON()
-                ntSortFixed: cppqml.blDanniePervi ? 1 : 0// Если первый элемент, то его нельзя таскать.
+                ntSortFixed: cppqml.blDanniePervi ? 1 : 0//Если первый элемент, то его нельзя таскать.
                 //Функции
                 onSignalSort: function(jsonDannie) {//Если произошла сортировка, то...
                     //jsonDannie — это QVariantList из QVariantMap'ов ({kod, nomer}) сторона C++
@@ -410,7 +410,7 @@ Item {
                     onTriggered: {//Открываем Pdf документ.
                         cppqml.strDannie = lsvDannie.dannie;//Присваиваем имя Документа к свойству Q_PROPERTY
                         if(root.pdfMentor){//Если настройка настроена на собственный pdf просмотрщик,то
-                            //root.signalToolbar("");
+                            //root.signalToolbar("")
                             cppqml.strDebug = "";
                             root.clickedDannie(lsvDannie.dannie);//сигнал с именем Документа.
                         }
@@ -453,7 +453,7 @@ Item {
             }
             DCMenu {
 				id: menuDannie
-				visible: false//Невидимое меню. 
+				visible: false//Невидимое меню.
 				ntWidth: root.ntWidth
 				ntCoff: root.ntCoff
 				anchors.left: rctZona.left

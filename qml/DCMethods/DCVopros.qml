@@ -1,4 +1,4 @@
-import QtQuick //2.15
+import QtQuick//2.15
 
 import DCButtons 1.0//Импортируем кнопки
 //Шаблон DCVopros.qml - Задаёт вопрос и предлагает его подтвердить или отменить.
@@ -12,7 +12,7 @@ Item {
     property alias clrTexta: txtVopros.color//цвет текста
     property color clrKnopki: "red"//цвет Кнопок
     property color clrBorder: "transparent"//цвет границы
-    property string text: "?" //Вопрос.
+    property string text: "?"//Вопрос.
     property alias bold: txtVopros.font.bold
     property alias italic: txtVopros.font.italic
     property alias textVopros: txtVopros//Передаём в виде свойства весь объект Text
@@ -46,7 +46,7 @@ Item {
                 fnClickedZakrit();//Функция закрытия виджета.
                 event.accepted = true;//Завершаем обработку эвента.
             }
-            //console.log(event.key);
+        //console.log(event.key)
         }
         DCKnopkaZakrit {//Кнопка Отмены.
             id: knopkaOtmena
@@ -83,7 +83,7 @@ Item {
                 text: root.text
 				onTextChanged: {//Если текст изменился, то...
 					if (!rctText || !txtVopros) return;//Если объект уничтожен, выходим
-					if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+					if (rctText.height <= 0) return;//от отрицательного или нулевого размера
                     if(rctText.width > txtVopros.width){//Если длина строки больше длины текста, то...
                         for(var ltShag=txtVopros.font.pixelSize;
                                                 ltShag<root.ntWidth*root.ntCoff; ltShag++){
@@ -107,7 +107,7 @@ Item {
 			}
 			onWidthChanged: {//Если длина строки измениасть, то...
 				if (!rctText || !txtVopros) return;//Если объект уничтожен, выходим
-				if (rctText.height <= 0) return; //от отрицательного или нулевого размера
+				if (rctText.height <= 0) return;//от отрицательного или нулевого размера
                 if(rctText.width > txtVopros.width){//Если длина строки больше длины текста, то...
                 	for(var ltShag=txtVopros.font.pixelSize;
                                                 ltShag<root.ntWidth*root.ntCoff; ltShag++){
