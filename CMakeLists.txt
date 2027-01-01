@@ -351,3 +351,11 @@ if(MENTOR_DB_MOBILE)
 elseif(MENTOR_DATA_ENCRYPTED)
     message(FATAL_ERROR "MENTOR_DATA_ENCRYPTED требует MENTOR_DB_MOBILE=ON")
 endif()
+
+# Юнит-тесты ядра (QTest, без БД и GUI). Выключены по умолчанию: основной
+# заход cmake и all-сборки их не трогают. Включить: cmake -DMENTOR_TESTS=ON,
+# запуск: ctest --test-dir build --output-on-failure (или t_dcclass напрямую).
+option(MENTOR_TESTS "Собирать юнит-тесты ядра (t_*)" OFF)
+if(MENTOR_TESTS)
+    add_subdirectory(tests)
+endif()
