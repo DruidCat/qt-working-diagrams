@@ -56,7 +56,7 @@ Drawer {
 			if(lsvNaideno.isMobileCloseStart){//Если была иннициализация перехода на Найдено в Мобилке, то..
 				lsvNaideno.isMobileCloseStart = false//сбрасываем флаг
 				if (root.pmpDoc){//Если указатель не null. то...
-						root.pmpDoc.searchModel.currentResult = lsvNaideno.ntResultIndex//Задаём № поиска
+					root.pmpDoc.searchModel.currentResult = lsvNaideno.ntResultIndex//Задаём № поиска
 				}
 			} else if(trvZakladki.isMobileCloseStart){//Если была иннициализация перехода на закладку в Мобиле
 				trvZakladki.isMobileCloseStart = false//сбрасываем флаг
@@ -147,9 +147,9 @@ Drawer {
 			Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event
 				if((event.key===Qt.Key_Enter)||(event.key===Qt.Key_Return)||(event.key===Qt.Key_Space)){
 					if(tbbNaideno.focus) fnNaidenoOpen()//Функция открытия и фокусировки Найдено
-					else if(tbbZakladki.focus) fnZakladkiOpen()//Функция открытия и фокусировки Закладках
-					else if(tbbPoster.focus) fnPosterOpen()//Функция открытия и фокусировки Страницы
-					event.accepted = true;//Завер обработку эвента
+						else if(tbbZakladki.focus) fnZakladkiOpen()//Функция открытия и фокусировки Закладках
+						else if(tbbPoster.focus) fnPosterOpen()//Функция открытия и фокусировки Страницы
+						event.accepted = true;//Завер обработку эвента
 				}
 				else{
 					if(event.key === Qt.Key_Down){//нажата "Стрелка вниз",то
@@ -445,11 +445,11 @@ Drawer {
                 }
                 highlighted: ListView.isCurrentItem
                 onClicked: lsvNaideno.fnClicedEnter(tmdResult.index)//Нажатие Enter или клика по элементу
-//Костя: здесь был хак — первый делегат сбрасывал currentResult в -1 и через
-//3 мс выбирал 0. Делегаты виртуализированного списка пересоздаются в любой
-//момент (скролл, дописывание строк поиска) и молча перебивали выбор
-//пользователя («нажал — ничего не произошло»). Теперь модель поиска сама
-//сбрасывает выбор при смене запроса (C++), а первый результат автовыбирается
+				//Костя: здесь был хак — первый делегат сбрасывал currentResult в -1 и через
+				//3 мс выбирал 0. Делегаты виртуализированного списка пересоздаются в любой
+				//момент (скролл, дописывание строк поиска) и молча перебивали выбор
+				//пользователя («нажал — ничего не произошло»). Теперь модель поиска сама
+				//сбрасывает выбор при смене запроса (C++), а первый результат автовыбирается
             //после завершения обхода в DCPdfMPV.qml.
             }
         }
@@ -534,10 +534,10 @@ Drawer {
 						event.accepted = true
 					} else if(event.key === Qt.Key_Up){
 						if(rows > 0) currentIndex = Math.max(0, currentIndex - 1)
-						event.accepted = true
+							event.accepted = true
 					} else if(event.key === Qt.Key_Down){
 						if(rows > 0) currentIndex = Math.min(rows - 1, currentIndex + 1)//Предел видимые строк
-						event.accepted = true
+							event.accepted = true
 					} else if(event.key === Qt.Key_F3){
 						if(cppqml.pdfPoisk.ntSchetchik)
 							root.pmpDoc.searchModel.currentResult += 1
@@ -575,14 +575,14 @@ Drawer {
 				const ntRow = trvZakladki.currentIndex
 				if(ntRow < 0 || ntRow >= trvZakladki.rows) return
 				if(fnHasChildren(ntRow)) trvZakladki.toggleExpanded(ntRow)//папка,то разворачиваем/сворачиваем
-				else fnGoToZakladka(ntRow)//Если это закладка, переходим на неё
+					else fnGoToZakladka(ntRow)//Если это закладка, переходим на неё
 			}
 			function fnExpandZakladka(blExpand){//Right/Left: развернуть или свернуть папку.
 				const ntRow = trvZakladki.currentIndex
 				if(ntRow < 0 || ntRow >= trvZakladki.rows) return
 				if(!fnHasChildren(ntRow)) return
 				if(blExpand && !trvZakladki.isExpanded(ntRow)) trvZakladki.expand(ntRow)
-				else if(!blExpand && trvZakladki.isExpanded(ntRow)) trvZakladki.collapse(ntRow)
+					else if(!blExpand && trvZakladki.isExpanded(ntRow)) trvZakladki.collapse(ntRow)
 			}
             onCurrentIndexChanged: {//Прокручиваем так, чтобы выбранная строка была видна.
 				if(currentIndex >= 0 && currentIndex < rows)

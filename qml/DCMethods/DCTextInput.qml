@@ -10,8 +10,8 @@ Item {
     property alias clrTexta: txnTextInput.color//цвет текста
     property alias bold: txnTextInput.font.bold
     property alias italic: txnTextInput.font.italic
-		property bool mobileFocus: false//Мобильный автозахват фокуса при явном вызове ввода.
-property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
+	property bool mobileFocus: false//Мобильный автозахват фокуса при явном вызове ввода.
+	property bool blSqlProtect: false//true - защита от Sql инъекция, прещён ввод определённых символов
     property int  ntWidth: 2
     property int ntCoff: 8
     property alias placeholderText: txtTextInput.text//Текст в строке, подсказывающий, что нужно вводить юзеру

@@ -52,7 +52,7 @@ Item {
 				tphKnopkaInfo.pressed 	? Qt.darker(isInvers ? clrKnopki
 										: clrFona, root.maxDarker) : isInvers ? clrKnopki : clrFona
 				//maKnopkaInfo.containsMouse ? Qt.darker(isInvers ? clrKnopki
-			//: clrFona, root.maxDarker) : isInvers ? clrKnopki : clrFona
+				//: clrFona, root.maxDarker) : isInvers ? clrKnopki : clrFona
 			} else Qt.darker(isInvers ? clrKnopki : clrFona, root.minDarker)
         }
         border.color: {
@@ -73,7 +73,7 @@ Item {
 					tphKnopkaInfo.pressed 	? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
 											: isInvers ? clrFona : clrKnopki
                     //maKnopkaInfo.containsMouse ? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
-				//: isInvers ? clrFona : clrKnopki
+					//: isInvers ? clrFona : clrKnopki
 				} else Qt.darker(isInvers ? clrFona : clrKnopki, root.minDarker)
             }
             radius: rctKnopkaInfo.width/4
@@ -87,7 +87,7 @@ Item {
 					tphKnopkaInfo.pressed 	? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
 											: isInvers ? clrFona : clrKnopki
                     //maKnopkaInfo.containsMouse ? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
-				//: isInvers ? clrFona : clrKnopki
+					//: isInvers ? clrFona : clrKnopki
 				} else Qt.darker(clrKnopki, root.minDarker)
             }
         }
@@ -100,7 +100,7 @@ Item {
 					tphKnopkaInfo.pressed 	? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
 											: isInvers ? clrFona : clrKnopki
 					//maKnopkaInfo.containsMouse ? Qt.darker(isInvers ? clrFona : clrKnopki, root.maxDarker)
-				//: isInvers ? clrFona : clrKnopki
+					//: isInvers ? clrFona : clrKnopki
 				} else Qt.darker(isInvers ? clrFona : clrKnopki, root.minDarker)
             }
         }

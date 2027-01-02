@@ -78,7 +78,7 @@ Item {
                 else root.sgnZakritSidebar()//Закрыть боковую панель
                 event.accepted = true;//Завершаем обработку эвента.
             }
-		//console.log(event.key)
+			//console.log(event.key)
 		}
         DCKnopkaZakrit {//Кнопка Отмены поиска.
             id: knopkaZakrit

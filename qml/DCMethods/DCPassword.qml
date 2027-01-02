@@ -92,7 +92,7 @@ Item {
 					if(event.key === Qt.Key_Escape){
 						root.clickedOtmena();//Излучаем сигнал о том, что нажат Ecape
 					}
-				//console.log(event.key)
+					//console.log(event.key)
 				}
 				Text {//Текст, подсказывающий пользователю, что нужно вводить.
 					id: txtTextInput
