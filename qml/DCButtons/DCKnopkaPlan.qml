@@ -58,7 +58,7 @@ Item {
         color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphKnopkaPlan.pressed ? Qt.darker(clrFona, root.maxDarker) : clrFona
-                //maKnopkaPlan.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
+            //maKnopkaPlan.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrFona, root.minDarker)
         }

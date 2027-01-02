@@ -12,7 +12,7 @@ Item {
     property real pctTexta: 1//Прозрачность текста меню.
     property real pctFona: 1//Прозрачность фона меню.
     property string imyaMenu: ""
-    //Сигналы.
+	//Сигналы.
 	signal clicked(int ntNomer, var strMenu)
     //Функции.
     ListView {

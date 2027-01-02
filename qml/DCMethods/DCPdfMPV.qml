@@ -34,7 +34,7 @@ Item {
     property bool isVidelit: isMobile ? true : false//true - режим выделения текста, false - режим движения
     property int ntScrollMargin: 0//Ширина/высота ползунка полосы прокрутки.
 	property int msWatchdog: 70000//Время сторожа открытия в миллисекундах (70000 = 1 мин 10 с).
-//Масштаб «ширина страницы = ширине окна»: у горизонтального документа это старт
+    //Масштаб «ширина страницы = ширине окна»: у горизонтального документа это старт
     //у вертикального - низ уменьшения. 0 - промежуточной ступени нет.
     property real renderScaleWidth: 0
     property real rlMaxScale: 0//Верх щипка (3 = 300%); 0 - щипок не ограничен сверху.
@@ -57,7 +57,7 @@ Item {
     signal clickedInfo();//Сигнал нажатия кнопки Информация
     signal sgnOpenedSidebar(bool blOpened)//Сигнал о том, что боковая панель открыта/закрыта
     signal sgnFocus()//Сигнал о том, что фокус на DCPdfMPV
-    //Функции.
+	//Функции.
 	Component.onCompleted: {//Когда полностью загрузился виджет PdfMultiPageView, то...
 		Qt.callLater( function () {//Пауза, чтоб успел прийти флаг isMobile
 			if(isMobile) ntScrollMargin = 3//Это 3 пикселя, чтоб было видно весь документ, правый край.
@@ -229,10 +229,10 @@ Item {
 	onWidthChanged: { if(width > 0) fnTimerAppSize() }
 	onHeightChanged: { if(height > 0) fnTimerAppSize() }
     function searchForward(){//Функция следующего поиска, пробрасываем вне виджета.
-//pmpDoc.searchForward
+        //pmpDoc.searchForward
         //Навигация доступна и во время поиска: идём по уже найденному.
         //Считаем по меньшему из двух: наш C++ счётчик и строки интерфейсной модели
-//(ей принадлежит подсветка currentResult), чтоб не провалиться в индекс
+        //(ей принадлежит подсветка currentResult), чтоб не провалиться в индекс
         //который ещё не долетел до модели.
         const cnCount = cppqml.pdfPoisk.ntSchetchik//Один источник: модель и счётчик теперь одна сущность.
         if(cnCount <= 0) return//Совпадений нет, переходить некуда.
@@ -240,7 +240,7 @@ Item {
         pmpDoc.searchModel.currentResult = (cnNext >= cnCount) ? 0 : cnNext//После последнего идёт первый.
     }
     function searchBack(){//Функция предыдущего поиска, пробрасываем вне виджета.
-//pmpDoc.searchBack
+        //pmpDoc.searchBack
         //Счёт по меньшему из двух счётчиков — см. поиск вперёд (без провалов в пустой индекс).
         const cnCount = cppqml.pdfPoisk.ntSchetchik//Один источник: модель и счётчик теперь одна сущность.
         if(cnCount <= 0) return
@@ -352,7 +352,7 @@ Item {
 			const cnW = (cnFl ? cnFl.width : pmpDoc.width) - root.ntScrollMargin//Область без полосы
 			const cnH = (cnFl ? cnFl.height : pmpDoc.height) - root.ntScrollMargin
 			const isRot90 = !((root.rotation === 0) || (root.rotation === 180))//Сцена повёрнута на 90/270.
-//Ступени выбираются по конфигурации окна, не по документу. Конфигурация
+			//Ступени выбираются по конфигурации окна, не по документу. Конфигурация
 			//в экранных осях, а масштабы считаются в осях содержимого: при повороте
 			//сцены на 90/270 ширина и высота окна меняются местами относительно контента.
 			const cnWc = isRot90 ? cnH : cnW//Ось содержимого: ширина окна.
@@ -409,7 +409,7 @@ Item {
 		const cnX = (cnFl && !pmpDoc.blRotation) ? cnFl.contentX / pmpDoc.renderScale : 0
 		pmpDoc.goToLocation(ntStranica, Qt.point(cnX, 0), pmpDoc.renderScale)
 		//Костя-центр: после ручного масштаба/щипка возвращаем запомненный центр окна
-//на то же место страницы. Цель отдаём самому TableView (как хиту поиска)
+		//на то же место страницы. Цель отдаём самому TableView (как хиту поиска)
 		//он применяет её нативно и повторяет при всех ленивых перестроениях сцены.
 		if(cnFl && pmpDoc.blTsentrValid){
 			pmpDoc.blTsentrValid = false//Один раз: обычная листка страниц центр не тянет.

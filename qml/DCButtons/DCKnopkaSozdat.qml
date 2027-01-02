@@ -3,7 +3,7 @@ import QtQuick//2.15
 
 Item {
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
 	property color clrKnopki: "black"
@@ -20,7 +20,7 @@ Item {
     height: tapHeight
     width: tapWidth
     opacity: 1
-    //Сигналы.
+	//Сигналы.
 	signal clicked();
     //Функции.
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
@@ -56,7 +56,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaSozdat.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaSozdat.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaSozdat.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -79,7 +79,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaSozdat.pressed ? Qt.darker(clrFona, root.maxDarker) : clrFona
-                    //maKnopkaSozdat.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
+                //maKnopkaSozdat.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrFona, root.minDarker)
             }
@@ -94,7 +94,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaSozdat.pressed ? Qt.darker(clrFona, root.maxDarker) : clrFona
-                    //maKnopkaSozdat.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
+                //maKnopkaSozdat.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrFona, root.minDarker)
             }

@@ -38,7 +38,7 @@ Drawer {
     //скруглением, выступающая выше панели (на десктопе её нет). Панель рисуется своими
     //Rectangle, поэтому стандартный фон отключён.
     background: Item {}//Отключаем фон стиля, рисуем сами.
-//Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз
+    //Стилевые отступы (Material topPadding=roundedScale) сдвигают contentItem вниз
     //на десктопе они почти нулевые. Обнуляем, панель вровень с tmZona на всех ОС.
     topPadding: 0//Верхний отступ контента.
     bottomPadding: 0//Нижний отступ контента.
@@ -50,7 +50,7 @@ Drawer {
     //Сигналы
     signal clickedPoisk()//Сигнал запуска режима поиска.
     signal clickedInfo();//Сигнал нажатия кнопки Информация
-    //Функции
+	//Функции
 	onPositionChanged: {//Если позиция изменяется у боковой панели, то...
 		if(!position) {//Если боковая панель закрылась, то...
 			if(lsvNaideno.isMobileCloseStart){//Если была иннициализация перехода на Найдено в Мобилке, то..
@@ -309,7 +309,7 @@ Drawer {
             anchors.fill: parent
             hoverEnabled: true//При наведении изменение
             cursorShape: Qt.SizeHorCursor//Курсор в виде изменения горизонтального размера.
-            //Функции
+			//Функции
 			onPressed: (mouse) => {//Если нажали на ручку
 				if(root.isMobile){ mouse.accepted = false; return }//Если мобильное устройство, то выходим
 				startGX = mapToItem(null, mouse.x, 0).x//Координата в сцене, она не едет вместе с ручкой.
@@ -620,8 +620,8 @@ Drawer {
                     clip: true//обрезаем, чтобы текст не вылезал за правый край визуально
                     //Функции
                     function fnMaxOffset(){//Функция, которая обновляет глобальный maxHorizontalOffset
-//fullWidth — как вы определяете полную ширину строки
-//visibleWidth — сколько реально видно по X
+                        //fullWidth — как вы определяете полную ширину строки
+                        //visibleWidth — сколько реально видно по X
                         //over = fullWidth - visibleWidth — сколько нужно ещё «прокрутить» вправо.
                         //Сейчас эти три величины считаются и используются для настройки maxHorizontalOffset и
                         //соответственно, поведения горизонтального ScrollBar.

@@ -4,7 +4,7 @@ import QtQuick.Layouts//Размеры слота в Row/ColumnLayout.
 
 Item{
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
 	property color clrKnopki: "grey"
@@ -23,7 +23,7 @@ Item{
     //Без этого layout даёт нулевой слот и иконка наезжает на соседей.
     Layout.preferredWidth: tapWidth
     Layout.preferredHeight: tapHeight
-    //Сигналы.
+	//Сигналы.
 	signal clicked();
     //Функции.
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
@@ -55,14 +55,14 @@ Item{
         color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphKnopkaVpered.pressed ? Qt.darker(clrFona, root.maxDarker) : clrFona
-                //maKnopkaVpered.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
+            //maKnopkaVpered.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrFona, root.minDarker)
         }
         border.color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+            //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrKnopki, root.minDarker)
         }
@@ -82,7 +82,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -101,7 +101,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -119,7 +119,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaVpered.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaVpered.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }

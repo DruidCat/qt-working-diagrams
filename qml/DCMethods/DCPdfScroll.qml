@@ -25,7 +25,7 @@ Item {
 		if(flickable && !flickable.itemAtCell)
 			console.warn("DCPdfScroll: у flickable нет itemAtCell, скролл по страницам работать не будет.")
 	}
-    //Функции.
+	//Функции.
 	function fnDovodNachat(){//Перед каждой просьбой перелистнуть страницу взводим блокировку клавиш.
 		blDovodIdet = true//Клавиши игнорируются, пока движок доводит страницу до начала.
 		tmrDovodIdle.restart();//Если сдвига contentX/contentY не будет вовсе, сторож снимет блокировку.

@@ -2,7 +2,7 @@ import QtQuick//2.15
 //DCListView
 Item {
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
 	property color clrTexta: "orange"
@@ -166,7 +166,7 @@ Item {
                 property real ntDragPorogUmolch
                 //На тач-устройстве быстрый свайп = прокрутка списка: Flickable
                 //перехватывал жест до активации DragHandler, поэтому у верхнего
-//элемента перетаскивание не начиналось . После удержания
+                //элемента перетаскивание не начиналось . После удержания
                 //пальца без движения (longPressed) порог понижаем - жест за элементом.
                 //Мышь не затронута (ветвление по типу устройства).
                 DragHandler {//Перетаскивание

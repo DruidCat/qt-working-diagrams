@@ -49,20 +49,20 @@ Item{
         height: root.ntWidth*root.ntCoff
         width: height
         anchors.centerIn: root
-		//scale: -1 переворачивает объект по горизонтали вокруг его центра
+        //scale: -1 переворачивает объект по горизонтали вокруг его центра
         //(transformOrigin по умолчанию Item.Center)
         scale: root.isInvers ? -1 : 1
         color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphSidebar.pressed ? Qt.darker(clrFona, root.maxDarker) : clrFona
-                //maSidebar.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
+            //maSidebar.containsMouse ? Qt.darker(clrFona, root.maxDarker) : clrFona
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrFona, root.minDarker)
         }
         border.color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphSidebar.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+            //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrKnopki, root.minDarker)
         }
@@ -79,7 +79,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphSidebar.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -97,7 +97,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphSidebar.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -116,7 +116,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphSidebar.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -135,7 +135,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphSidebar.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maSidebar.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }

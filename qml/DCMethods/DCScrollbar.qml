@@ -5,7 +5,7 @@ Item {//Самодельный вертикальный скроллбар
     id: root
 	required property var flick//Обязательное свойство
     //Свойства
-//Настоящий объект прокрутки: у ScrollView в Qt6 свой contentY есть, но пассивен
+    //Настоящий объект прокрутки: у ScrollView в Qt6 свой contentY есть, но пассивен
     //колесом листает его contentItem, если тот Flickable/ListView (ползунок обязан
     //следить за внутренним). Если контент — обычный Item (форма с Column), листает
     //сам ScrollView — тогда берём его.
@@ -71,7 +71,7 @@ Item {//Самодельный вертикальный скроллбар
                 const maxY = root.height - rctPolzunok.height
                 if (kontentVisota <= flickVisota || maxY <= 0)//Если высота текста меньше зоны листания,то
                     return 0//То верхний левый угол ползунка растоложить на y = 0
-//Инерция/колёсо с RubberBand: contentY кратковременно вне диапазона
+                //Инерция/колёсо с RubberBand: contentY кратковременно вне диапазона
                 //ползунок Clamp'им, иначе он выезжает за границы Трека и зоны.
                 const raschet = flickable.contentY / (kontentVisota - flickVisota) * maxY
                 return Math.max(0, Math.min(raschet, maxY))

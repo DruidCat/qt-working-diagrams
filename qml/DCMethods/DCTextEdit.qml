@@ -25,9 +25,9 @@ Item {
     property bool _userScrolled: false
     //Сигналы
     signal pressed()
-    //Настройки
-    //anchors.fill: parent
-    //Методы
+	//Настройки
+	//anchors.fill: parent
+	//Методы
 	Connections {
         target: root
         function onReadOnlyChanged() {

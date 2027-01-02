@@ -4,7 +4,7 @@ import QtQuick.Layouts//Размеры слота в Row/ColumnLayout.
 
 Item {
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
 	property color clrKnopki: "grey"
@@ -25,7 +25,7 @@ Item {
     //Без этого layout даёт нулевой слот и иконка наезжает на соседей.
     Layout.preferredWidth: tapWidth
     Layout.preferredHeight: tapHeight
-    //Сигналы.
+	//Сигналы.
 	signal clicked();
     //Функции.
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
@@ -69,7 +69,7 @@ Item {
             border.color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaPoisk.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -101,7 +101,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaPoisk.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }
@@ -118,7 +118,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaPoisk.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                    //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+                //maKnopkaPoisk.containsMouse ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrKnopki, root.minDarker)
             }

@@ -4,7 +4,7 @@ import DCButtons 1.0//Импортируем кнопки
 //DCPathView - каруселька выбора трёх элементов.
 Item {
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 2
 	property int ntCoff: 8
     property color clrFona: "Black"//Цвет фона, на котором кнопки распологаются.
@@ -19,7 +19,7 @@ Item {
     property int currentIndex: 0//0-первый элемент отображается....2-третий элемент отображается по умолчанию.
     property alias karusel: pvwKarusel
 	property bool jdi: false//true - жди, только что открылся виджет
-    //Настройки.
+	//Настройки.
 	height: (ntWidth * ntCoff + ntCoff) * 3 * 1.2
     //Сигналы
     signal clicked(var strSpisok);//Сигнал нажатия на элемент
@@ -155,10 +155,10 @@ Item {
 		}
 	}
 	Path {//Петля для режима из двух элементов.
+		id: pthDva
 		//При count==2 Qt раскладывает delegate на 0.5 петли; в pthKarusel
 		//такой сдвиг приводит оба в центр. Здесь станции в 0.25 (центр)
 		//и 0.75 (верх), текущий элемент держим highlight'ом на 0.25.
-		id: pthDva
 		property real itemHeight: root.ntWidth * root.ntCoff + root.ntCoff
 		property real centerY: root.height / 2
 		startX: root.width / 2
@@ -351,7 +351,7 @@ Item {
                 Qt.callLater(function () {//Делаем паузу на такт,иначе не успеет пересчитаться высота!
 					if (!rctStroka || !txtText) return;//Если объект уничтожен, выходим
 					if (rctStroka.height <= 0) return;//от отрицательного или нулевого размера
-//Сброс на новый масштаб перед подгонкой
+                    //Сброс на новый масштаб перед подгонкой
                     //иначе уменьшение шрифта не доходило до строк карусели.
                     txtText.font.pixelSize = rctStroka.height-ltCoff;
                     if(rctStroka.width > txtText.width){//Если длина строки больше длины текста, то...

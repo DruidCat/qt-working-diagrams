@@ -3,7 +3,7 @@ import QtQuick//2.15
 
 Item{
     id: root
-    //Свойства.
+	//Свойства.
 	property int ntWidth: 8
 	property int ntCoff: 8
 	property color clrKnopki: "grey"
@@ -23,7 +23,7 @@ Item{
     height: tapHeight
     width: tapWidth
     opacity: 1
-    //Сигналы.
+	//Сигналы.
 	signal clicked();
     //Функции.
     //Для Авроры комментируем TapHandler, расскомментируем MouseArea и наоборот.
@@ -55,7 +55,7 @@ Item{
         color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphKnopkaKruglaya.pressed ?  Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                 //maKnopkaKruglaya.containsPress ?  Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+            //maKnopkaKruglaya.containsPress ?  Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrKnopki, root.minDarker)
         }
@@ -71,7 +71,7 @@ Item{
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaKruglaya.pressed ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
-                     //maKnopkaKruglaya.containsPress ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
+                //maKnopkaKruglaya.containsPress ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrTexta, root.minDarker)
             }

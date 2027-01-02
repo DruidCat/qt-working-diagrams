@@ -4,7 +4,7 @@ import DCButtons 1.0//Импортируем кнопки
 //DCSpinBox - ШАБЛОН ДЛЯ РАБОТЫ С ЧИСЛАМИ И ИХ УВЕЛИЧЕНИЕМ И УМЕНЬШЕНИЕМ КНОПКАМИ [+] И [-].
 Item {
     id: root
-    //Свойства
+	//Свойства
 	property alias spinBox: txnSpinBox//Передаём в виде свойства весь объект TextInput
     property alias radius: rctSpinBox.radius//Радиус рабочей зоны
     property color clrTexta: "Orange"//цвет текста
@@ -24,7 +24,7 @@ Item {
     //Настройки
     height: ntWidth*ntCoff
     width:	height*(tapKnopkaMinus+tapCentor+tapKnopkaPlus)
-    //Сигналы.
+	//Сигналы.
 	signal valueModified();//Сигнал нажатия [-],[+],Enter с изменением значения. А значение по value получить.
     //Функции.
     onValueChanged:{//Если значение номера пришло из вне или из нутри метода, то...

@@ -24,12 +24,12 @@ Item {
     //Настройки.
     height: ntHeight*ntCoff+ntCoff
 	opacity: 1
-	//Длина кнопки расчитывается автоматически в слоте onCompleted в конце файла.
+    //Длина кнопки расчитывается автоматически в слоте onCompleted в конце файла.
     //Максимальная ширина: для узких контейнеров (кнопка не должна вылезать за рамку).
     property int ntMaxShirina: 100000
 	//Сигналы.
 	signal clicked();
-    ///Функции.
+	///Функции.
 	//В layout binding ширины разрывается менеджером и размер берётся из
 	//implicitWidth: задаём его без родителя (иначе цикл связывания с Flow).
 	//Сжатие в layout обеспечивает Layout.minimumWidth у инстансов.
@@ -91,7 +91,7 @@ Item {
         color: {
             if(root.enabled)//Если активирована кнопка, то...
                 tphKnopkaOriginal.pressed ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
-                //maKnopkaOriginal.containsPress ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
+            //maKnopkaOriginal.containsPress ? Qt.darker(clrKnopki, root.maxDarker) : clrKnopki
             else//Если деактивирована кнопка, то...
                 Qt.darker(clrKnopki, root.minDarker)
         }
@@ -114,7 +114,7 @@ Item {
             color: {
                 if(root.enabled)//Если активирована кнопка, то...
                     tphKnopkaOriginal.pressed ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
-                    //maKnopkaOriginal.containsPress ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
+                //maKnopkaOriginal.containsPress ? Qt.darker(clrTexta, root.maxDarker) : clrTexta
                 else//Если деактивирована кнопка, то...
                     Qt.darker(clrTexta, root.minDarker)
             }
@@ -172,9 +172,9 @@ Item {
 	onHeightChanged: {//Если изменился ntHeight или ntCoff (размер шрифта), то...
 		if (!rctKnopka || !txtText) return;//Если объект уничтожен, выходим
 		if (rctKnopka.height <= 0) return;//от отрицательного или нулевого размера
-//Как в Менторе шрифт наследует высоту (font.pixelSize: root.height - ntCoff)
-//но onTextChanged/imperative цикл снимают это связывание. Восстанавливаем
-//формулу при каждой смене высоты: иначе при «средний -> маленький» высота
+		//Как в Менторе шрифт наследует высоту (font.pixelSize: root.height - ntCoff)
+		//но onTextChanged/imperative цикл снимают это связывание. Восстанавливаем
+		//формулу при каждой смене высоты: иначе при «средний -> маленький» высота
 		//падает, текст в ширину влезает и цикл его не уменьшал (баг 18.12).
 		txtText.font.pixelSize = rctKnopka.height - root.ntCoff
         if(rctKnopka.width > txtText.width){//Если длина строки больше длины текста, то...

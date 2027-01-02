@@ -21,10 +21,10 @@ Item {
     property string placeholderTextTrue: ""//Текст в строке, подсказывающий, что нужно вводить юзеру
     property string placeholderTextFalse: ""//Текст в строке,подсказывающий,что нужно вводить юзеру при ошибке
     property alias placeholderColor: txtTextInput.color//Цвет текста подсказки
-    //Сигналы
+	//Сигналы
 	signal clickedOk(var strPassword);//Сигнал нажатия Enter
 	signal clickedOtmena();//Сигнал нажатия Escape
-    //Функции
+	//Функции
 	Rectangle {
 		id: rctPassword
 		anchors.fill: root
