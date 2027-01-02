@@ -214,15 +214,15 @@ Item {
 				cursorVisible: true//Курсор сделать видимым
                 onActiveFocusChanged: if(activeFocus) selectAll()//При фокусе выделяем всё число .
 					Keys.onPressed: (event) => {//Это запись для Qt6, для Qt5 нужно удалить event =>
-					if((event.key === 16777220)||(event.key === 16777221)){//Код 16777220 и 16777221 - Enter
-						fnClickedEnter();//Функция нажатия Enter.
-						event.accepted = true;//Enter не использовался в сочетании клавишь с другими клавишами
+						if((event.key === 16777220)||(event.key === 16777221)){//Код 16777220 и 16777221 - Enter
+							fnClickedEnter();//Функция нажатия Enter.
+							event.accepted = true;//Enter не использовался в сочетании клавишь с другими клавишами
+						}
+						if(event.key === Qt.Key_Escape){
+							fnClickedEscape();//функция нажатия Escape
+						}
+						//console.error(event.key)
 					}
-					if(event.key === Qt.Key_Escape){
-						fnClickedEscape();//функция нажатия Escape
-					}
-					//console.error(event.key)
-				}
 				onFocusChanged: {//Если фокус изменился...
                     if(focus)//Если фокус на вводе текста, то...
                         rctTextInput.color = root.clrFonaActive

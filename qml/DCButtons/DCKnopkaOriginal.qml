@@ -78,12 +78,12 @@ Item {
     }
     */
    Timer {//Таймер оставляет флаг pressed взведённым на интервал,чтоб обработчики сигнала страболи в програме
-		id: tmrPressed
-		interval: 550; running: false; repeat: false
+	id: tmrPressed
+	interval: 550; running: false; repeat: false
         onTriggered: {
 			root.pressedTmr550 = false
 		}
-	}
+}
     Rectangle {
         id: rctKnopka
         anchors.fill: root

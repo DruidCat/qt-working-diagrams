@@ -148,8 +148,8 @@ Drawer {
 				if((event.key===Qt.Key_Enter)||(event.key===Qt.Key_Return)||(event.key===Qt.Key_Space)){
 					if(tbbNaideno.focus) fnNaidenoOpen()//Функция открытия и фокусировки Найдено
 						else if(tbbZakladki.focus) fnZakladkiOpen()//Функция открытия и фокусировки Закладках
-						else if(tbbPoster.focus) fnPosterOpen()//Функция открытия и фокусировки Страницы
-						event.accepted = true;//Завер обработку эвента
+							else if(tbbPoster.focus) fnPosterOpen()//Функция открытия и фокусировки Страницы
+								event.accepted = true;//Завер обработку эвента
 				}
 				else{
 					if(event.key === Qt.Key_Down){//нажата "Стрелка вниз",то
